@@ -1,0 +1,964 @@
+{
+  "text": "Empezás con todo. Tres días después, nada. Y no es tu culpa: es el atajo que te vendieron. Nadie te avisó que iba a doler. Un hábito real no es un golpe de motivación. Es un sistema que sostiene los días en que no querés. Y se construye en chico, no en grande. Avanzá sin prisa, sin compararte, con constancia diaria. Un paso chico hoy vale más que un salto grande mañana. Y mañana no pesa si hoy hiciste lo tuyo. Pero cuando buscás resultado rápido, la distracción te gana. Bajas la guardia, el feed te come el minuto, y exigís lo mismo en la vida real. Ahí se rompe el sistema. Y volvés a empezar, otra vez, desde cero. Los días flojos no son fracaso. Son la prueba de que el sistema funciona. Seguí, aunque sea lento. Solo no pares. Un día flojo no te borra. Un hábito no se construye en un día. Se construye todos los días. Si querés el sistema completo, el e-book Hábitos Exitosos está en el enlace de mi perfil. Compartilo con alguien que lo necesite.",
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.8,
+      "end": 10.0,
+      "text": "Empezás con todo. Tres días después, nada. Y no es tu culpa: es el atajo que te vendieron. Nadie te avisó que iba a doler.",
+      "words": [
+        {
+          "word": "Empezás",
+          "start": 0.8,
+          "end": 1.377
+        },
+        {
+          "word": "con",
+          "start": 1.377,
+          "end": 1.665
+        },
+        {
+          "word": "todo.",
+          "start": 1.665,
+          "end": 2.184
+        },
+        {
+          "word": "Tres",
+          "start": 2.184,
+          "end": 2.545
+        },
+        {
+          "word": "días",
+          "start": 2.545,
+          "end": 2.905
+        },
+        {
+          "word": "después,",
+          "start": 2.905,
+          "end": 3.547
+        },
+        {
+          "word": "nada.",
+          "start": 3.547,
+          "end": 4.066
+        },
+        {
+          "word": "Y",
+          "start": 4.066,
+          "end": 4.21
+        },
+        {
+          "word": "no",
+          "start": 4.21,
+          "end": 4.427
+        },
+        {
+          "word": "es",
+          "start": 4.427,
+          "end": 4.643
+        },
+        {
+          "word": "tu",
+          "start": 4.643,
+          "end": 4.859
+        },
+        {
+          "word": "culpa:",
+          "start": 4.859,
+          "end": 5.357
+        },
+        {
+          "word": "es",
+          "start": 5.357,
+          "end": 5.573
+        },
+        {
+          "word": "el",
+          "start": 5.573,
+          "end": 5.789
+        },
+        {
+          "word": "atajo",
+          "start": 5.789,
+          "end": 6.222
+        },
+        {
+          "word": "que",
+          "start": 6.222,
+          "end": 6.51
+        },
+        {
+          "word": "te",
+          "start": 6.51,
+          "end": 6.727
+        },
+        {
+          "word": "vendieron.",
+          "start": 6.727,
+          "end": 7.606
+        },
+        {
+          "word": "Nadie",
+          "start": 7.606,
+          "end": 8.039
+        },
+        {
+          "word": "te",
+          "start": 8.039,
+          "end": 8.255
+        },
+        {
+          "word": "avisó",
+          "start": 8.255,
+          "end": 8.688
+        },
+        {
+          "word": "que",
+          "start": 8.688,
+          "end": 8.976
+        },
+        {
+          "word": "iba",
+          "start": 8.976,
+          "end": 9.265
+        },
+        {
+          "word": "a",
+          "start": 9.265,
+          "end": 9.409
+        },
+        {
+          "word": "doler.",
+          "start": 9.409,
+          "end": 10.0
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": 10.0,
+      "end": 25.0,
+      "text": "Un hábito real no es un golpe de motivación. Es un sistema que sostiene los días en que no querés. Y se construye en chico, no en grande.",
+      "words": [
+        {
+          "word": "Un",
+          "start": 10.0,
+          "end": 10.318
+        },
+        {
+          "word": "hábito",
+          "start": 10.318,
+          "end": 11.06
+        },
+        {
+          "word": "real",
+          "start": 11.06,
+          "end": 11.59
+        },
+        {
+          "word": "no",
+          "start": 11.59,
+          "end": 11.908
+        },
+        {
+          "word": "es",
+          "start": 11.908,
+          "end": 12.226
+        },
+        {
+          "word": "un",
+          "start": 12.226,
+          "end": 12.544
+        },
+        {
+          "word": "golpe",
+          "start": 12.544,
+          "end": 13.18
+        },
+        {
+          "word": "de",
+          "start": 13.18,
+          "end": 13.498
+        },
+        {
+          "word": "motivación.",
+          "start": 13.498,
+          "end": 14.898
+        },
+        {
+          "word": "Es",
+          "start": 14.898,
+          "end": 15.216
+        },
+        {
+          "word": "un",
+          "start": 15.216,
+          "end": 15.534
+        },
+        {
+          "word": "sistema",
+          "start": 15.534,
+          "end": 16.382
+        },
+        {
+          "word": "que",
+          "start": 16.382,
+          "end": 16.806
+        },
+        {
+          "word": "sostiene",
+          "start": 16.806,
+          "end": 17.76
+        },
+        {
+          "word": "los",
+          "start": 17.76,
+          "end": 18.184
+        },
+        {
+          "word": "días",
+          "start": 18.184,
+          "end": 18.714
+        },
+        {
+          "word": "en",
+          "start": 18.714,
+          "end": 19.032
+        },
+        {
+          "word": "que",
+          "start": 19.032,
+          "end": 19.456
+        },
+        {
+          "word": "no",
+          "start": 19.456,
+          "end": 19.774
+        },
+        {
+          "word": "querés.",
+          "start": 19.774,
+          "end": 20.749
+        },
+        {
+          "word": "Y",
+          "start": 20.749,
+          "end": 20.961
+        },
+        {
+          "word": "se",
+          "start": 20.961,
+          "end": 21.279
+        },
+        {
+          "word": "construye",
+          "start": 21.279,
+          "end": 22.339
+        },
+        {
+          "word": "en",
+          "start": 22.339,
+          "end": 22.657
+        },
+        {
+          "word": "chico,",
+          "start": 22.657,
+          "end": 23.389
+        },
+        {
+          "word": "no",
+          "start": 23.389,
+          "end": 23.707
+        },
+        {
+          "word": "en",
+          "start": 23.707,
+          "end": 24.025
+        },
+        {
+          "word": "grande.",
+          "start": 24.025,
+          "end": 25.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 25.0,
+      "end": 40.0,
+      "text": "Avanzá sin prisa, sin compararte, con constancia diaria. Un paso chico hoy vale más que un salto grande mañana. Y mañana no pesa si hoy hiciste lo tuyo.",
+      "words": [
+        {
+          "word": "Avanzá",
+          "start": 25.0,
+          "end": 25.671
+        },
+        {
+          "word": "sin",
+          "start": 25.671,
+          "end": 26.055
+        },
+        {
+          "word": "prisa,",
+          "start": 26.055,
+          "end": 26.717
+        },
+        {
+          "word": "sin",
+          "start": 26.717,
+          "end": 27.1
+        },
+        {
+          "word": "compararte,",
+          "start": 27.1,
+          "end": 28.242
+        },
+        {
+          "word": "con",
+          "start": 28.242,
+          "end": 28.625
+        },
+        {
+          "word": "constancia",
+          "start": 28.625,
+          "end": 29.68
+        },
+        {
+          "word": "diaria.",
+          "start": 29.68,
+          "end": 30.563
+        },
+        {
+          "word": "Un",
+          "start": 30.563,
+          "end": 30.85
+        },
+        {
+          "word": "paso",
+          "start": 30.85,
+          "end": 31.33
+        },
+        {
+          "word": "chico",
+          "start": 31.33,
+          "end": 31.905
+        },
+        {
+          "word": "hoy",
+          "start": 31.905,
+          "end": 32.289
+        },
+        {
+          "word": "vale",
+          "start": 32.289,
+          "end": 32.769
+        },
+        {
+          "word": "más",
+          "start": 32.769,
+          "end": 33.152
+        },
+        {
+          "word": "que",
+          "start": 33.152,
+          "end": 33.536
+        },
+        {
+          "word": "un",
+          "start": 33.536,
+          "end": 33.824
+        },
+        {
+          "word": "salto",
+          "start": 33.824,
+          "end": 34.399
+        },
+        {
+          "word": "grande",
+          "start": 34.399,
+          "end": 35.07
+        },
+        {
+          "word": "mañana.",
+          "start": 35.07,
+          "end": 35.953
+        },
+        {
+          "word": "Y",
+          "start": 35.953,
+          "end": 36.145
+        },
+        {
+          "word": "mañana",
+          "start": 36.145,
+          "end": 36.816
+        },
+        {
+          "word": "no",
+          "start": 36.816,
+          "end": 37.104
+        },
+        {
+          "word": "pesa",
+          "start": 37.104,
+          "end": 37.583
+        },
+        {
+          "word": "si",
+          "start": 37.583,
+          "end": 37.871
+        },
+        {
+          "word": "hoy",
+          "start": 37.871,
+          "end": 38.254
+        },
+        {
+          "word": "hiciste",
+          "start": 38.254,
+          "end": 39.022
+        },
+        {
+          "word": "lo",
+          "start": 39.022,
+          "end": 39.309
+        },
+        {
+          "word": "tuyo.",
+          "start": 39.309,
+          "end": 40.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 40.0,
+      "end": 72.0,
+      "text": "Pero cuando buscás resultado rápido, la distracción te gana. Bajas la guardia, el feed te come el minuto, y exigís lo mismo en la vida real. Ahí se rompe el sistema. Y volvés a empezar, otra vez, desde cero.",
+      "words": [
+        {
+          "word": "Pero",
+          "start": 40.0,
+          "end": 40.754
+        },
+        {
+          "word": "cuando",
+          "start": 40.754,
+          "end": 41.809
+        },
+        {
+          "word": "buscás",
+          "start": 41.809,
+          "end": 42.864
+        },
+        {
+          "word": "resultado",
+          "start": 42.864,
+          "end": 44.371
+        },
+        {
+          "word": "rápido,",
+          "start": 44.371,
+          "end": 45.562
+        },
+        {
+          "word": "la",
+          "start": 45.562,
+          "end": 46.014
+        },
+        {
+          "word": "distracción",
+          "start": 46.014,
+          "end": 47.823
+        },
+        {
+          "word": "te",
+          "start": 47.823,
+          "end": 48.275
+        },
+        {
+          "word": "gana.",
+          "start": 48.275,
+          "end": 49.36
+        },
+        {
+          "word": "Bajas",
+          "start": 49.36,
+          "end": 50.265
+        },
+        {
+          "word": "la",
+          "start": 50.265,
+          "end": 50.717
+        },
+        {
+          "word": "guardia,",
+          "start": 50.717,
+          "end": 52.058
+        },
+        {
+          "word": "el",
+          "start": 52.058,
+          "end": 52.511
+        },
+        {
+          "word": "feed",
+          "start": 52.511,
+          "end": 53.264
+        },
+        {
+          "word": "te",
+          "start": 53.264,
+          "end": 53.716
+        },
+        {
+          "word": "come",
+          "start": 53.716,
+          "end": 54.47
+        },
+        {
+          "word": "el",
+          "start": 54.47,
+          "end": 54.922
+        },
+        {
+          "word": "minuto,",
+          "start": 54.922,
+          "end": 56.113
+        },
+        {
+          "word": "y",
+          "start": 56.113,
+          "end": 56.415
+        },
+        {
+          "word": "exigís",
+          "start": 56.415,
+          "end": 57.47
+        },
+        {
+          "word": "lo",
+          "start": 57.47,
+          "end": 57.922
+        },
+        {
+          "word": "mismo",
+          "start": 57.922,
+          "end": 58.826
+        },
+        {
+          "word": "en",
+          "start": 58.826,
+          "end": 59.278
+        },
+        {
+          "word": "la",
+          "start": 59.278,
+          "end": 59.731
+        },
+        {
+          "word": "vida",
+          "start": 59.731,
+          "end": 60.484
+        },
+        {
+          "word": "real.",
+          "start": 60.484,
+          "end": 61.569
+        },
+        {
+          "word": "Ahí",
+          "start": 61.569,
+          "end": 62.172
+        },
+        {
+          "word": "se",
+          "start": 62.172,
+          "end": 62.625
+        },
+        {
+          "word": "rompe",
+          "start": 62.625,
+          "end": 63.529
+        },
+        {
+          "word": "el",
+          "start": 63.529,
+          "end": 63.981
+        },
+        {
+          "word": "sistema.",
+          "start": 63.981,
+          "end": 65.519
+        },
+        {
+          "word": "Y",
+          "start": 65.519,
+          "end": 65.82
+        },
+        {
+          "word": "volvés",
+          "start": 65.82,
+          "end": 66.875
+        },
+        {
+          "word": "a",
+          "start": 66.875,
+          "end": 67.177
+        },
+        {
+          "word": "empezar,",
+          "start": 67.177,
+          "end": 68.518
+        },
+        {
+          "word": "otra",
+          "start": 68.518,
+          "end": 69.272
+        },
+        {
+          "word": "vez,",
+          "start": 69.272,
+          "end": 70.01
+        },
+        {
+          "word": "desde",
+          "start": 70.01,
+          "end": 70.915
+        },
+        {
+          "word": "cero.",
+          "start": 70.915,
+          "end": 72.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 72.0,
+      "end": 92.0,
+      "text": "Los días flojos no son fracaso. Son la prueba de que el sistema funciona. Seguí, aunque sea lento. Solo no pares. Un día flojo no te borra.",
+      "words": [
+        {
+          "word": "Los",
+          "start": 72.0,
+          "end": 72.548
+        },
+        {
+          "word": "días",
+          "start": 72.548,
+          "end": 73.234
+        },
+        {
+          "word": "flojos",
+          "start": 73.234,
+          "end": 74.193
+        },
+        {
+          "word": "no",
+          "start": 74.193,
+          "end": 74.605
+        },
+        {
+          "word": "son",
+          "start": 74.605,
+          "end": 75.153
+        },
+        {
+          "word": "fracaso.",
+          "start": 75.153,
+          "end": 76.551
+        },
+        {
+          "word": "Son",
+          "start": 76.551,
+          "end": 77.099
+        },
+        {
+          "word": "la",
+          "start": 77.099,
+          "end": 77.511
+        },
+        {
+          "word": "prueba",
+          "start": 77.511,
+          "end": 78.47
+        },
+        {
+          "word": "de",
+          "start": 78.47,
+          "end": 78.881
+        },
+        {
+          "word": "que",
+          "start": 78.881,
+          "end": 79.43
+        },
+        {
+          "word": "el",
+          "start": 79.43,
+          "end": 79.841
+        },
+        {
+          "word": "sistema",
+          "start": 79.841,
+          "end": 80.938
+        },
+        {
+          "word": "funciona.",
+          "start": 80.938,
+          "end": 82.473
+        },
+        {
+          "word": "Seguí,",
+          "start": 82.473,
+          "end": 83.419
+        },
+        {
+          "word": "aunque",
+          "start": 83.419,
+          "end": 84.378
+        },
+        {
+          "word": "sea",
+          "start": 84.378,
+          "end": 84.927
+        },
+        {
+          "word": "lento.",
+          "start": 84.927,
+          "end": 86.051
+        },
+        {
+          "word": "Solo",
+          "start": 86.051,
+          "end": 86.736
+        },
+        {
+          "word": "no",
+          "start": 86.736,
+          "end": 87.147
+        },
+        {
+          "word": "pares.",
+          "start": 87.147,
+          "end": 88.271
+        },
+        {
+          "word": "Un",
+          "start": 88.271,
+          "end": 88.683
+        },
+        {
+          "word": "día",
+          "start": 88.683,
+          "end": 89.231
+        },
+        {
+          "word": "flojo",
+          "start": 89.231,
+          "end": 90.053
+        },
+        {
+          "word": "no",
+          "start": 90.053,
+          "end": 90.465
+        },
+        {
+          "word": "te",
+          "start": 90.465,
+          "end": 90.876
+        },
+        {
+          "word": "borra.",
+          "start": 90.876,
+          "end": 92.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 92.0,
+      "end": 114.5,
+      "text": "Un hábito no se construye en un día. Se construye todos los días. Si querés el sistema completo, el e-book Hábitos Exitosos está en el enlace de mi perfil. Compartilo con alguien que lo necesite.",
+      "words": [
+        {
+          "word": "Un",
+          "start": 92.0,
+          "end": 92.338
+        },
+        {
+          "word": "hábito",
+          "start": 92.338,
+          "end": 93.127
+        },
+        {
+          "word": "no",
+          "start": 93.127,
+          "end": 93.465
+        },
+        {
+          "word": "se",
+          "start": 93.465,
+          "end": 93.803
+        },
+        {
+          "word": "construye",
+          "start": 93.803,
+          "end": 94.929
+        },
+        {
+          "word": "en",
+          "start": 94.929,
+          "end": 95.267
+        },
+        {
+          "word": "un",
+          "start": 95.267,
+          "end": 95.605
+        },
+        {
+          "word": "día.",
+          "start": 95.605,
+          "end": 96.304
+        },
+        {
+          "word": "Se",
+          "start": 96.304,
+          "end": 96.642
+        },
+        {
+          "word": "construye",
+          "start": 96.642,
+          "end": 97.769
+        },
+        {
+          "word": "todos",
+          "start": 97.769,
+          "end": 98.445
+        },
+        {
+          "word": "los",
+          "start": 98.445,
+          "end": 98.895
+        },
+        {
+          "word": "días.",
+          "start": 98.895,
+          "end": 99.707
+        },
+        {
+          "word": "Si",
+          "start": 99.707,
+          "end": 100.045
+        },
+        {
+          "word": "querés",
+          "start": 100.045,
+          "end": 100.833
+        },
+        {
+          "word": "el",
+          "start": 100.833,
+          "end": 101.171
+        },
+        {
+          "word": "sistema",
+          "start": 101.171,
+          "end": 102.073
+        },
+        {
+          "word": "completo,",
+          "start": 102.073,
+          "end": 103.188
+        },
+        {
+          "word": "el",
+          "start": 103.188,
+          "end": 103.526
+        },
+        {
+          "word": "e-book",
+          "start": 103.526,
+          "end": 104.202
+        },
+        {
+          "word": "Hábitos",
+          "start": 104.202,
+          "end": 105.103
+        },
+        {
+          "word": "Exitosos",
+          "start": 105.103,
+          "end": 106.117
+        },
+        {
+          "word": "está",
+          "start": 106.117,
+          "end": 106.681
+        },
+        {
+          "word": "en",
+          "start": 106.681,
+          "end": 107.019
+        },
+        {
+          "word": "el",
+          "start": 107.019,
+          "end": 107.357
+        },
+        {
+          "word": "enlace",
+          "start": 107.357,
+          "end": 108.145
+        },
+        {
+          "word": "de",
+          "start": 108.145,
+          "end": 108.483
+        },
+        {
+          "word": "mi",
+          "start": 108.483,
+          "end": 108.821
+        },
+        {
+          "word": "perfil.",
+          "start": 108.821,
+          "end": 109.858
+        },
+        {
+          "word": "Compartilo",
+          "start": 109.858,
+          "end": 111.097
+        },
+        {
+          "word": "con",
+          "start": 111.097,
+          "end": 111.548
+        },
+        {
+          "word": "alguien",
+          "start": 111.548,
+          "end": 112.449
+        },
+        {
+          "word": "que",
+          "start": 112.449,
+          "end": 112.9
+        },
+        {
+          "word": "lo",
+          "start": 112.9,
+          "end": 113.238
+        },
+        {
+          "word": "necesite.",
+          "start": 113.238,
+          "end": 114.5
+        }
+      ]
+    }
+  ],
+  "language": "es"
+}

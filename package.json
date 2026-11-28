@@ -1,0 +1,17 @@
+{
+  "name": "mi-video-vertical",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "assets": "python3 src/preparar_assets.py",
+    "studio": "npm run assets && remotion studio src/index.tsx",
+    "render": "npm run assets && remotion render src/index.tsx Short salida/short_final.mp4 --codec=h264 --crf=18 --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.507",
+    "@remotion/media-utils": "4.0.507",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.507"
+  }
+}

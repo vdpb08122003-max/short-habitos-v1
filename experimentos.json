@@ -1,0 +1,35 @@
+[
+  {
+    "id": "exp-001",
+    "fecha": "2026-11-27",
+    "tema": "regla-de-los-2-minutos",
+    "variante_hook": "A: Empezás con todo (clásico)",
+    "ritmo": "reflexivo",
+    "duracion_seg": 116,
+    "ruta_mp4": "/home/daniel/short_habitos_v1/salida/short_exp-001.mp4",
+    "estado": "pendiente",
+    "notas": "Hook clásico. Voz sintética opcional B."
+  },
+  {
+    "id": "exp-002",
+    "fecha": "2026-11-27",
+    "tema": "regla-de-los-2-minutos",
+    "variante_hook": "B: ¿Por qué abandonás a los 3 días? No es falta de voluntad.",
+    "ritmo": "directo",
+    "duracion_seg": 116,
+    "ruta_mp4": "/home/daniel/short_habitos_v1/salida/short_exp-002.mp4",
+    "estado": "pendiente",
+    "notas": "Hook frontal, pregunta al espectador."
+  },
+  {
+    "id": "exp-003",
+    "fecha": "2026-11-27",
+    "tema": "regla-de-los-2-minutos",
+    "variante_hook": "C: El atajo no dura. La prisa te rompe el sistema.",
+    "ritmo": "provocativo",
+    "duracion_seg": 116,
+    "ruta_mp4": "/home/daniel/short_habitos_v1/salida/short_exp-003.mp4",
+    "estado": "pendiente",
+    "notas": "Hook de advertencia, énfasis en ilusión del cambio inmediato."
+  }
+]
