@@ -2,6 +2,7 @@ import os
 import re
 import json
 import glob
+import shutil
 import subprocess
 import urllib.request
 from datetime import datetime, timezone
@@ -9,18 +10,22 @@ from datetime import datetime, timezone
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MEMORIA_DIR = os.path.join(BASE_DIR, "memoria")
 PUBLIC_DIR = os.path.join(BASE_DIR, "public")
+AUDIO_DIR = os.path.join(BASE_DIR, "audio")
 OPENVERSE_DIR = os.path.join(PUBLIC_DIR, "openverse")
 SUBTITULOS_DIR = os.path.join(BASE_DIR, "subtitulos")
 
-os.makedirs(MEMORIA_DIR, exist_ok=True)
-os.makedirs(PUBLIC_DIR, exist_ok=True)
-os.makedirs(OPENVERSE_DIR, exist_ok=True)
-os.makedirs(SUBTITULOS_DIR, exist_ok=True)
+for d in (MEMORIA_DIR, PUBLIC_DIR, AUDIO_DIR, OPENVERSE_DIR, SUBTITULOS_DIR):
+    os.makedirs(d, exist_ok=True)
 
 VOCES_CANDIDATAS = {
     "es-MX-DaliaNeural": {"rate": "-4%", "pitch": "-1Hz"},
     "es-CO-GonzaloNeural": {"rate": "-5%", "pitch": "-2Hz"},
     "es-MX-JorgeNeural": {"rate": "-5%", "pitch": "-2Hz"},
+}
+
+COMMON_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+    "Content-Type": "application/json",
 }
 
 
@@ -46,7 +51,7 @@ def extraer_json(texto):
     return json.loads(bloque.group(0))
 
 
-def llamar_openai_compatible(url, api_key, model, prompt):
+def llamar_openai_compatible(url, api_key, model, prompt, extra_headers=None):
     payload = {
         "model": model,
         "messages": [
@@ -61,15 +66,15 @@ def llamar_openai_compatible(url, api_key, model, prompt):
         ],
         "temperature": 0.75,
     }
+    headers = dict(COMMON_HEADERS)
+    headers["Authorization"] = f"Bearer {api_key}"
+    if extra_headers:
+        headers.update(extra_headers)
+
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/vdpb08122003-max/short-habitos-v1",
-            "X-Title": "short-habitos-v1",
-        },
+        headers=headers,
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode("utf-8"))
@@ -77,19 +82,26 @@ def llamar_openai_compatible(url, api_key, model, prompt):
 
 
 def llamar_gemini(api_key, prompt):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.75, "responseMimeType": "application/json"},
-    }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data["candidates"][0]["content"]["parts"][0]["text"]
+    modelos = ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash"]
+    ultimo_error = None
+    for m in modelos:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.75, "responseMimeType": "application/json"},
+            }
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers=COMMON_HEADERS,
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+        except Exception as e:
+            ultimo_error = f"{m}: {e}"
+    raise RuntimeError(ultimo_error)
 
 
 def generar_guion_con_fallback():
@@ -126,35 +138,42 @@ Devuelve EXCLUSIVAMENTE un JSON con estas claves exactas:
 }}
 """
 
+    or_headers = {
+        "HTTP-Referer": "https://github.com/vdpb08122003-max/short-habitos-v1",
+        "X-Title": "short-habitos-v1",
+    }
+
     proveedores = []
-    if os.getenv("OPENROUTER_API_KEY_1"):
-        proveedores.append((
-            "OpenRouter #1",
-            lambda: llamar_openai_compatible(
-                "https://openrouter.ai/api/v1/chat/completions",
-                os.getenv("OPENROUTER_API_KEY_1"),
-                "meta-llama/llama-3.3-70b-instruct:free",
-                prompt,
-            ),
-        ))
-    if os.getenv("OPENROUTER_API_KEY_2"):
-        proveedores.append((
-            "OpenRouter #2",
-            lambda: llamar_openai_compatible(
-                "https://openrouter.ai/api/v1/chat/completions",
-                os.getenv("OPENROUTER_API_KEY_2"),
-                "google/gemma-3-27b-it:free",
-                prompt,
-            ),
-        ))
     if os.getenv("GROQ_API_KEY"):
         proveedores.append((
-            "Groq",
+            "Groq (Llama 3.3 70B)",
             lambda: llamar_openai_compatible(
                 "https://api.groq.com/openai/v1/chat/completions",
                 os.getenv("GROQ_API_KEY"),
                 "llama-3.3-70b-versatile",
                 prompt,
+            ),
+        ))
+    if os.getenv("OPENROUTER_API_KEY_1"):
+        proveedores.append((
+            "OpenRouter #1 (openrouter/free)",
+            lambda: llamar_openai_compatible(
+                "https://openrouter.ai/api/v1/chat/completions",
+                os.getenv("OPENROUTER_API_KEY_1"),
+                "openrouter/free",
+                prompt,
+                or_headers,
+            ),
+        ))
+    if os.getenv("OPENROUTER_API_KEY_2"):
+        proveedores.append((
+            "OpenRouter #2 (openrouter/free)",
+            lambda: llamar_openai_compatible(
+                "https://openrouter.ai/api/v1/chat/completions",
+                os.getenv("OPENROUTER_API_KEY_2"),
+                "openrouter/free",
+                prompt,
+                or_headers,
             ),
         ))
     if os.getenv("GEMINI_API_KEY"):
@@ -176,6 +195,7 @@ Devuelve EXCLUSIVAMENTE un JSON con estas claves exactas:
             data["guion"] = limpiar_moneda(data["guion"])
             if data.get("voz") not in VOCES_CANDIDATAS:
                 data["voz"] = "es-MX-DaliaNeural"
+            print(f"  -> Guion generado con {nombre}: {data['titulo']}")
             return data
         except Exception as e:
             print(f"  -> Falló {nombre}: {e}")
@@ -188,7 +208,8 @@ def sintetizar_voz_natural(texto, voz):
     print(f"[2/6] Sintetizando voz natural ({voz})...")
     cfg = VOCES_CANDIDATAS[voz]
     mp3_path = os.path.join(PUBLIC_DIR, "voz.mp3")
-    wav_path = os.path.join(PUBLIC_DIR, "voz.wav")
+    wav_public = os.path.join(PUBLIC_DIR, "voz.wav")
+    wav_audio = os.path.join(AUDIO_DIR, "voz.wav")
 
     with open(os.path.join(BASE_DIR, "guion.txt"), "w", encoding="utf-8") as f:
         f.write(texto + "\n")
@@ -209,65 +230,42 @@ def sintetizar_voz_natural(texto, voz):
         [
             "ffmpeg", "-y", "-i", mp3_path,
             "-af", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11",
-            "-ar", "16000", "-ac", "1", wav_path,
+            "-ar", "16000", "-ac", "1", wav_public,
         ],
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
-    return wav_path
+    shutil.copy2(wav_public, wav_audio)
+    return wav_public
 
 
 def generar_subtitulos_whisper(wav_path):
     print("[3/6] Generando marcas de tiempo por palabra con Whisper...")
     salida_json = os.path.join(SUBTITULOS_DIR, "voz.json")
 
-    try:
-        from faster_whisper import WhisperModel
-        model = WhisperModel("base", device="cpu", compute_type="int8")
-        segments_iter, _ = model.transcribe(wav_path, language="es", word_timestamps=True)
-        segments = []
-        for idx, seg in enumerate(segments_iter):
-            words = [
-                {
-                    "word": w.word.strip(),
-                    "start": round(float(w.start), 3),
-                    "end": round(float(w.end), 3),
-                }
-                for w in (seg.words or [])
-                if w.word.strip()
-            ]
-            segments.append({
-                "id": idx,
-                "start": round(float(seg.start), 3),
-                "end": round(float(seg.end), 3),
-                "text": seg.text.strip(),
-                "words": words,
-            })
-        payload = {"language": "es", "segments": segments}
-    except ImportError:
-        import whisper
-        model = whisper.load_model("base")
-        result = model.transcribe(wav_path, language="es", word_timestamps=True)
-        segments = []
-        for idx, seg in enumerate(result.get("segments", [])):
-            words = [
-                {
-                    "word": w["word"].strip(),
-                    "start": round(float(w["start"]), 3),
-                    "end": round(float(w["end"]), 3),
-                }
-                for w in seg.get("words", [])
-                if w.get("word", "").strip()
-            ]
-            segments.append({
-                "id": idx,
-                "start": round(float(seg["start"]), 3),
-                "end": round(float(seg["end"]), 3),
-                "text": seg.get("text", "").strip(),
-                "words": words,
-            })
-        payload = {"language": "es", "segments": segments}
+    from faster_whisper import WhisperModel
+    model = WhisperModel("base", device="cpu", compute_type="int8")
+    segments_iter, _ = model.transcribe(wav_path, language="es", word_timestamps=True)
+    segments = []
+    for idx, seg in enumerate(segments_iter):
+        words = [
+            {
+                "word": w.word.strip(),
+                "start": round(float(w.start), 3),
+                "end": round(float(w.end), 3),
+            }
+            for w in (seg.words or [])
+            if w.word.strip()
+        ]
+        segments.append({
+            "id": idx,
+            "start": round(float(seg.start), 3),
+            "end": round(float(seg.end), 3),
+            "text": seg.text.strip(),
+            "words": words,
+        })
+    payload = {"language": "es", "segments": segments}
 
     with open(salida_json, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
@@ -337,12 +335,13 @@ def actualizar_memoria(data, auditoria_txt, duracion):
 
 
 def main():
+    data = generar_guion_con_fallback()
+    wav_path = sintetizar_voz_natural(data["guion"], data["voz"])
+
     sfx_script = os.path.join(BASE_DIR, "src", "preparar_assets.py")
     if os.path.exists(sfx_script):
         subprocess.run(["python3", sfx_script], check=False)
 
-    data = generar_guion_con_fallback()
-    wav_path = sintetizar_voz_natural(data["guion"], data["voz"])
     duracion = generar_subtitulos_whisper(wav_path)
     auditoria = auditar_con_earshot(wav_path)
     descargar_visuales_openverse(data.get("queries_openverse", ["minimalist workspace focus"]))
