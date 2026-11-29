@@ -44,11 +44,80 @@ def limpiar_moneda(texto):
 
 
 def extraer_json(texto):
+    if not isinstance(texto, str) or not texto.strip():
+        raise ValueError("La respuesta del modelo vino vacía o nula.")
     texto = texto.strip()
     bloque = re.search(r"\{.*\}", texto, flags=re.DOTALL)
     if not bloque:
         raise ValueError("La respuesta del modelo no contiene un objeto JSON válido.")
     return json.loads(bloque.group(0))
+
+
+def extraer_contenido_chat(data):
+    choices = data.get("choices") or []
+    if not choices:
+        raise ValueError("Respuesta sin choices.")
+    msg = choices[0].get("message") or {}
+    contenido = msg.get("content")
+    if isinstance(contenido, list):
+        partes = [p.get("text", "") for p in contenido if isinstance(p, dict)]
+        contenido = "\n".join(partes)
+    if not contenido:
+        contenido = msg.get("reasoning") or msg.get("reasoning_content") or ""
+    if not str(contenido).strip():
+        raise ValueError("El modelo devolvió contenido vacío (None).")
+    return str(contenido)
+
+
+def listar_modelos_groq(api_key):
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/models",
+        headers={
+            "User-Agent": COMMON_HEADERS["User-Agent"],
+            "Authorization": f"Bearer {api_key}",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    ids = [m.get("id", "") for m in (data.get("data") or []) if m.get("id")]
+    preferidos = [m for m in ids if any(k in m.lower() for k in ("llama-3.3", "llama-3.1", "qwen", "gemma", "deepseek")) and "whisper" not in m.lower() and "guard" not in m.lower()]
+    return preferidos[:4] or [m for m in ids if "whisper" not in m.lower() and "guard" not in m.lower()][:3]
+
+
+def llamar_groq_dinamico(api_key, prompt):
+    modelos = listar_modelos_groq(api_key)
+    if not modelos:
+        raise RuntimeError("Groq no devolvió modelos disponibles.")
+    ultimo_err = None
+    for modelo in modelos:
+        try:
+            payload = {
+                "model": modelo,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": (
+                            "Eres un guionista experto en YouTube Shorts de hábitos, psicología práctica y productividad. "
+                            "Respondes ÚNICAMENTE con JSON válido, sin markdown ni texto adicional."
+                        ),
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": 0.75,
+            }
+            headers = dict(COMMON_HEADERS)
+            headers["Authorization"] = f"Bearer {api_key}"
+            req = urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            return extraer_contenido_chat(data)
+        except Exception as e:
+            ultimo_err = f"{modelo}: {e}"
+    raise RuntimeError(ultimo_err)
 
 
 def llamar_openai_compatible(url, api_key, model, prompt, extra_headers=None):
@@ -78,11 +147,27 @@ def llamar_openai_compatible(url, api_key, model, prompt, extra_headers=None):
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return data["choices"][0]["message"]["content"]
+    return extraer_contenido_chat(data)
+
+
+def listar_modelos_gemini(api_key):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    req = urllib.request.Request(url, headers={"User-Agent": COMMON_HEADERS["User-Agent"]})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    candidatos = []
+    for m in (data.get("models") or []):
+        nombre = m.get("name", "").replace("models/", "")
+        metodos = m.get("supportedGenerationMethods") or []
+        if "generateContent" in metodos and "flash" in nombre.lower():
+            candidatos.append(nombre)
+    return candidatos[:4]
 
 
 def llamar_gemini(api_key, prompt):
-    modelos = ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash"]
+    modelos = listar_modelos_gemini(api_key)
+    if not modelos:
+        modelos = ["gemini-2.5-flash", "gemini-2.0-flash"]
     ultimo_error = None
     for m in modelos:
         try:
@@ -146,13 +231,8 @@ Devuelve EXCLUSIVAMENTE un JSON con estas claves exactas:
     proveedores = []
     if os.getenv("GROQ_API_KEY"):
         proveedores.append((
-            "Groq (Llama 3.3 70B)",
-            lambda: llamar_openai_compatible(
-                "https://api.groq.com/openai/v1/chat/completions",
-                os.getenv("GROQ_API_KEY"),
-                "llama-3.3-70b-versatile",
-                prompt,
-            ),
+            "Groq",
+            lambda: llamar_groq_dinamico(os.getenv("GROQ_API_KEY"), prompt),
         ))
     if os.getenv("OPENROUTER_API_KEY_1"):
         proveedores.append((
