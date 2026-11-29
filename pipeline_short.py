@@ -244,9 +244,18 @@ def generar_subtitulos_whisper(wav_path):
     print("[3/6] Generando marcas de tiempo por palabra con Whisper...")
     salida_json = os.path.join(SUBTITULOS_DIR, "voz.json")
 
+    import numpy as np
     from faster_whisper import WhisperModel
+
+    pcm = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", wav_path, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+        capture_output=True,
+        check=True,
+    ).stdout
+    audio_np = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+
     model = WhisperModel("base", device="cpu", compute_type="int8")
-    segments_iter, _ = model.transcribe(wav_path, language="es", word_timestamps=True)
+    segments_iter, _ = model.transcribe(audio_np, language="es", word_timestamps=True)
     segments = []
     for idx, seg in enumerate(segments_iter):
         words = [
