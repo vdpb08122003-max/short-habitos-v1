@@ -6,3 +6,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-11-29 03:51 UTC] **El hábito de los 5 minutos que cambia tu mes**: Aplicar la regla de los 5 minutos para iniciar tareas complejas y vencer la procrastinación
 - [2026-11-29 13:58 UTC] **La regla de la pausa de 10 segundos**: Aplicar una pausa deliberada de 10 segundos antes de reaccionar a estímulos para mejorar la toma de decisiones y reducir el estrés.
 - [2026-11-29 17:35 UTC] **La regla del ancla: cierra tu día y gana mañana**: La regla del ancla de dos minutos y el cierre nocturno para sostener hábitos sin depender de la motivación.
+- [2026-11-29 21:38 UTC] **El costo real de la indecisión**: Aplicar la regla de los 7 segundos para reducir el costo de oportunidad y tomar decisiones rápidas en lo cotidiano.
