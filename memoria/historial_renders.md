@@ -10,3 +10,4 @@
 - [2026-11-30 05:56 UTC] `El error de la lista de pendientes` | Voz: `es-AR-TomasNeural` | Duración: 67.14s | Auditoría: Duracion: 68.02s | Actividad de voz: 68.3%
 - [2026-11-30 06:26 UTC] `El truco del 2% que multiplica tu productividad` | Voz: `es-AR-TomasNeural` | Duración: 75.42s | Auditoría: Duracion: 76.30s | Actividad de voz: 67.3%
 - [2026-11-30 12:58 UTC] `La trampa de la motivación tóxica` | Voz: `es-AR-TomasNeural` | Duración: 96.42s | Auditoría: Duracion: 97.30s | Actividad de voz: 67.5%
+- [2026-11-30 13:07 UTC] `La trampa del domingo por la noche` | Voz: `es-AR-TomasNeural` | Duración: 67.08s | Auditoría: Duracion: 67.99s | Actividad de voz: 66.3%
