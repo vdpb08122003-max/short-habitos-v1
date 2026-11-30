@@ -7,9 +7,15 @@ import urllib.request
 token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-if not token or not chat_id:
-    print("Faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID en el entorno.")
-    sys.exit(1)
+faltantes = []
+if not token:
+    faltantes.append("TELEGRAM_BOT_TOKEN")
+if not chat_id:
+    faltantes.append("TELEGRAM_CHAT_ID")
+
+if faltantes:
+    print("Aviso: faltan en entorno ->", ", ".join(faltantes))
+    sys.exit(0)
 
 videos = glob.glob("**/*.mp4", recursive=True)
 video_path = videos[0] if videos else None
@@ -32,5 +38,9 @@ req = urllib.request.Request(
     method="POST",
 )
 
-with urllib.request.urlopen(req, timeout=30) as resp:
-    print("Respuesta Telegram:", resp.status, resp.read().decode("utf-8"))
+try:
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        print("Respuesta Telegram:", resp.status, resp.read().decode("utf-8"))
+except Exception as e:
+    print("Aviso: fallo al enviar a Telegram:", e)
+    sys.exit(0)
