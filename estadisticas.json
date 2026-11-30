@@ -23,6 +23,18 @@
       "vistas": null,
       "retencion_pct": null,
       "completado_pct": null
+    },
+    {
+      "fecha_utc": "2026-11-30T13:12:05.869185+00:00",
+      "titulo": "La trampa del domingo por la noche",
+      "resultados_publicacion": {
+        "youtube_shorts": "omitido (faltan YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN)",
+        "instagram_reels": "omitido (faltan IG_USER_ID / IG_ACCESS_TOKEN / IG_VIDEO_PUBLIC_URL)",
+        "tiktok": "omitido (falta TIKTOK_ACCESS_TOKEN)"
+      },
+      "vistas": null,
+      "retencion_pct": null,
+      "completado_pct": null
     }
   ],
   "notas_rendimiento": "Sin estadísticas cargadas todavía; priorizar ganchos de alto contraste, ejemplos prácticos y retención temprana."
