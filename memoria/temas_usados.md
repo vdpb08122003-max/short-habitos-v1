@@ -12,3 +12,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-11-30 12:58 UTC] **La trampa de la motivación tóxica**: Dejar de depender de la motivación emocional y confiar en la disciplina estructural para sostener hábitos a largo plazo sin agotarse.
 - [2026-11-30 13:07 UTC] **La trampa del domingo por la noche**: Implementar el protocolo de cierre del fin de semana para prevenir la ansiedad de inicio y asegurar el cumplimiento de metas semanales.
 - [2026-11-30 17:03 UTC] **Por qué tu agenda está matando tu foco**: Sustituir la multitarea fragmentada por bloques de inmersión profunda para recuperar el estado de flujo y mejorar la calidad del trabajo
+- [2026-11-30 20:47 UTC] **El hábito nocturno que te roba el dinero**: Aplicar el protocolo de apagado digital nocturno para reducir la fatiga decisional y proteger el ahorro y la productividad del día siguiente.

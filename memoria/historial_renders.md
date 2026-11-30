@@ -12,3 +12,4 @@
 - [2026-11-30 12:58 UTC] `La trampa de la motivación tóxica` | Voz: `es-AR-TomasNeural` | Duración: 96.42s | Auditoría: Duracion: 97.30s | Actividad de voz: 67.5%
 - [2026-11-30 13:07 UTC] `La trampa del domingo por la noche` | Voz: `es-AR-TomasNeural` | Duración: 67.08s | Auditoría: Duracion: 67.99s | Actividad de voz: 66.3%
 - [2026-11-30 17:03 UTC] `Por qué tu agenda está matando tu foco` | Voz: `es-AR-TomasNeural` | Duración: 73.52s | Auditoría: Duracion: 74.40s | Actividad de voz: 67.2%
+- [2026-11-30 20:47 UTC] `El hábito nocturno que te roba el dinero` | Voz: `es-AR-TomasNeural` | Duración: 83.76s | Auditoría: Duracion: 84.62s | Actividad de voz: 70.3%
