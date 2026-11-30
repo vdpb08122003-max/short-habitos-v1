@@ -7,3 +7,4 @@
 - [2026-11-29 13:58 UTC] `La regla de la pausa de 10 segundos` | Voz: `es-CO-GonzaloNeural` | Duración: 108.64s | Auditoría: Duracion: 109.63s | Actividad de voz: 62.3%
 - [2026-11-29 17:35 UTC] `La regla del ancla: cierra tu día y gana mañana` | Voz: `es-MX-DaliaNeural` | Duración: 97.12s | Auditoría: Duracion: 98.04s | Actividad de voz: 65.8%
 - [2026-11-29 21:38 UTC] `El costo real de la indecisión` | Voz: `es-MX-JorgeNeural` | Duración: 126.86s | Auditoría: Duracion: 127.87s | Actividad de voz: 57.9%
+- [2026-11-30 05:56 UTC] `El error de la lista de pendientes` | Voz: `es-AR-TomasNeural` | Duración: 67.14s | Auditoría: Duracion: 68.02s | Actividad de voz: 68.3%
