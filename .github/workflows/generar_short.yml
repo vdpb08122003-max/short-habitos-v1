@@ -3,10 +3,11 @@ name: Generar Short Automático
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 13,17,21 * * *"
+    - cron: "0 0,4,8,12,16,20 * * *"
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   producir-short:
@@ -44,20 +45,61 @@ jobs:
         run: |
           python3 pipeline_short.py
           mkdir -p out
-          npx remotion render src/index.tsx Short out/short.mp4
+          npx remotion render src/index.tsx Short out/short.mp4 --codec=h264 --crf=18 --concurrency=1
 
-      - name: Subir video renderizado como Artifact
+      - name: Subir paquete del Short como Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: short-renderizado-${{ github.run_number }}
+          name: short-paquete-${{ github.run_number }}-${{ github.run_attempt }}
           path: |
             out/short.mp4
+            guion.txt
             ultimo_short_meta.json
           retention-days: 7
 
-      - name: Guardar memoria actualizada en el repo
+      - name: Guardar memoria y estadísticas actualizadas en el repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add memoria/
-          git diff --staged --quiet || (git commit -m "chore: actualizar memoria del canal" && git push)
+          git add memoria/ estadisticas.json 2>/dev/null || git add memoria/
+          git diff --staged --quiet || (git commit -m "chore: actualizar memoria y estadísticas del canal" && git push)
+
+  aprobar-y-publicar:
+    needs: producir-short
+    runs-on: ubuntu-latest
+    environment: aprobacion-celular
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar paquete del Short aprobado
+        uses: actions/download-artifact@v4
+        with:
+          name: short-paquete-${{ github.run_number }}-${{ github.run_attempt }}
+          path: .
+
+      - name: Publicar en redes sociales aprobadas
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY_STATUS: ${{ vars.YT_PRIVACY_STATUS || 'public' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_VIDEO_PUBLIC_URL: ${{ secrets.IG_VIDEO_PUBLIC_URL }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'SELF_ONLY' }}
+        run: |
+          python3 publicar_redes.py out/short.mp4
+
+      - name: Guardar registro de publicación en estadisticas.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add estadisticas.json
+          git diff --staged --quiet || (git commit -m "chore: registrar publicación aprobada" && git push)

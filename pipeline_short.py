@@ -18,9 +18,7 @@ for d in (MEMORIA_DIR, PUBLIC_DIR, AUDIO_DIR, OPENVERSE_DIR, SUBTITULOS_DIR):
     os.makedirs(d, exist_ok=True)
 
 VOCES_CANDIDATAS = {
-    "es-MX-DaliaNeural": {"rate": "-4%", "pitch": "-1Hz"},
-    "es-CO-GonzaloNeural": {"rate": "-5%", "pitch": "-2Hz"},
-    "es-MX-JorgeNeural": {"rate": "-5%", "pitch": "-2Hz"},
+    "es-AR-TomasNeural": {"rate": "+5%", "pitch": "-3Hz"},
 }
 
 COMMON_HEADERS = {
@@ -193,6 +191,12 @@ def generar_guion_con_fallback():
     temas_usados = leer_archivo(os.path.join(MEMORIA_DIR, "temas_usados.md"), "Ninguno todavía.")
     decisiones = leer_archivo(os.path.join(MEMORIA_DIR, "decisiones_canal.md"), "")
 
+    stats_path = os.path.join(BASE_DIR, "estadisticas.json")
+    if not os.path.exists(stats_path):
+        with open(stats_path, "w", encoding="utf-8") as f:
+            f.write('{\n  "videos_evaluados": [],\n  "notas_rendimiento": "Sin estadísticas cargadas todavía; priorizar ganchos de alto contraste, ejemplos prácticos y retención temprana."\n}\n')
+    estadisticas_txt = leer_archivo(stats_path, "{}")
+
     prompt = f"""
 Genera un guion original para un YouTube Short vertical de hábitos exitosos en español neutro.
 
@@ -203,12 +207,16 @@ REGLAS OBLIGATORIAS:
 {temas_usados}
 4. Contexto del canal:
 {decisiones}
-5. Estructura narrativa:
-   - Gancho de contraste en los primeros 8 segundos (sin saludos ni "en este video").
-   - Desarrollo claro en 3 bloques accionables con ejemplos cotidianos.
-   - Cierre contundente que invite a aplicar hoy mismo.
+5. Estructura narrativa de alta retención y valor real:
+    - Modo automejorable y creativo: analizá las estadísticas y el historial del canal; podés cambiar libremente el ángulo, el ritmo, la estructura o el estilo del guion si conviene para mejorar la retención o el rendimiento, PERO SIEMPRE cerrá invitando a buscar el libro del enlace de mi perfil y usá siempre la palabra "dinero" (nunca "guaraní").
+- Estadísticas recientes del canal:
+{estadisticas_txt}
+- Gancho de contraste o verdad incómoda en los primeros 5 segundos (sin saludos ni "en este video"; que la gente no pueda deslizar).
+    - Valor real y accionable en el desarrollo: explicar un mecanismo concreto o error práctico que sirva hoy mismo con ejemplos cotidianos claros.
+    - Puente natural hacia el libro: mostrar que esto es solo una pieza del sistema y que el método completo y ordenado está en el libro "Hábitos Exitosos".
+    - Cierre magnético: invitar a aplicar hoy mismo y a buscar el libro "Hábitos Exitosos" en el enlace del perfil como el siguiente paso lógico para no quedarse a medias.
 6. Elige la voz más natural de esta lista según el tono del guion:
-   - "es-MX-DaliaNeural" (cálida, clara y reflexiva)
+   - "es-AR-TomasNeural" (cercana, natural y directa)
    - "es-CO-GonzaloNeural" (serena, firme y cercana)
    - "es-MX-JorgeNeural" (directa y enérgica sin sonar exagerada)
 
@@ -216,7 +224,7 @@ Devuelve EXCLUSIVAMENTE un JSON con estas claves exactas:
 {{
   "titulo": "Título corto atractivo del Short",
   "tema_resumen": "Resumen de 1 línea para registrar en temas_usados.md",
-  "voz": "es-MX-DaliaNeural",
+  "voz": "es-AR-TomasNeural",
   "guion": "Texto completo limpio para locución, usando puntos y comas para pausas naturales, sin emojis ni etiquetas entre corchetes.",
   "queries_openverse": ["english visual query 1", "english visual query 2", "english visual query 3", "english visual query 4"],
   "hashtags": ["#habitos", "#productividad", "#crecimientopersonal", "#shorts"]
@@ -274,7 +282,7 @@ Devuelve EXCLUSIVAMENTE un JSON con estas claves exactas:
             data["titulo"] = limpiar_moneda(data["titulo"])
             data["guion"] = limpiar_moneda(data["guion"])
             if data.get("voz") not in VOCES_CANDIDATAS:
-                data["voz"] = "es-MX-DaliaNeural"
+                data["voz"] = "es-AR-TomasNeural"
             print(f"  -> Guion generado con {nombre}: {data['titulo']}")
             return data
         except Exception as e:
@@ -296,7 +304,7 @@ def sintetizar_voz_natural(texto, voz):
 
     subprocess.run(
         [
-            "edge-tts",
+            shutil.which("edge-tts") or "/home/daniel/venv/bin/edge-tts",
             "--voice", voz,
             f"--rate={cfg['rate']}",
             f"--pitch={cfg['pitch']}",
