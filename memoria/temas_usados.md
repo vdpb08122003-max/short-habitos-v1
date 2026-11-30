@@ -9,3 +9,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-11-29 21:38 UTC] **El costo real de la indecisión**: Aplicar la regla de los 7 segundos para reducir el costo de oportunidad y tomar decisiones rápidas en lo cotidiano.
 - [2026-11-30 05:56 UTC] **El error de la lista de pendientes**: Sustituir la lista de tareas infinita por un sistema de bloques de tiempo para evitar la parálisis por análisis y mejorar la ejecución diaria
 - [2026-11-30 06:26 UTC] **El truco del 2% que multiplica tu productividad**: Aplicar la regla del 2% para mejorar hábitos existentes y evitar la parálisis por la perfección
+- [2026-11-30 12:58 UTC] **La trampa de la motivación tóxica**: Dejar de depender de la motivación emocional y confiar en la disciplina estructural para sostener hábitos a largo plazo sin agotarse.
