@@ -11,3 +11,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-11-30 06:26 UTC] **El truco del 2% que multiplica tu productividad**: Aplicar la regla del 2% para mejorar hábitos existentes y evitar la parálisis por la perfección
 - [2026-11-30 12:58 UTC] **La trampa de la motivación tóxica**: Dejar de depender de la motivación emocional y confiar en la disciplina estructural para sostener hábitos a largo plazo sin agotarse.
 - [2026-11-30 13:07 UTC] **La trampa del domingo por la noche**: Implementar el protocolo de cierre del fin de semana para prevenir la ansiedad de inicio y asegurar el cumplimiento de metas semanales.
+- [2026-11-30 17:03 UTC] **Por qué tu agenda está matando tu foco**: Sustituir la multitarea fragmentada por bloques de inmersión profunda para recuperar el estado de flujo y mejorar la calidad del trabajo
