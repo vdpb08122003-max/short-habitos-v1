@@ -57,6 +57,11 @@ jobs:
             ultimo_short_meta.json
           retention-days: 7
 
+      - name: Enviar notificación a Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 enviar_telegram.py
       - name: Guardar memoria y estadísticas actualizadas en el repo
         run: |
           git config user.name "github-actions[bot]"
