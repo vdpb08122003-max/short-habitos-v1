@@ -1,0 +1,63 @@
+name: Generar Short Automático
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13,17,21 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  producir-short:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js y Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg y dependencias del proyecto
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npm ci
+          python3 -m pip install --upgrade pip
+          pip install -q edge-tts faster-whisper numpy
+          python3 -m venv ~/.earshot-venv
+          ~/.earshot-venv/bin/pip install -q earshot numpy
+
+      - name: Ejecutar pipeline de producción y auditoría
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY_1: ${{ secrets.OPENROUTER_API_KEY_1 }}
+          OPENROUTER_API_KEY_2: ${{ secrets.OPENROUTER_API_KEY_2 }}
+        run: |
+          python3 pipeline_short.py
+          mkdir -p out
+          npx remotion render src/index.tsx Short out/short.mp4
+
+      - name: Subir video renderizado como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-renderizado-${{ github.run_number }}
+          path: |
+            out/short.mp4
+            ultimo_short_meta.json
+          retention-days: 7
+
+      - name: Guardar memoria actualizada en el repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add memoria/
+          git diff --staged --quiet || (git commit -m "chore: actualizar memoria del canal" && git push)
