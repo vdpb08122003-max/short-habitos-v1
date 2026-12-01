@@ -579,37 +579,71 @@ export const Short: React.FC = () => {
       {(() => {
         const items = Array.isArray((mediaManifest as any)?.items) ? (mediaManifest as any).items : [];
         if (items.length === 0) return null;
-        const cutSec = Math.max(2, Number((mediaManifest as any)?.duracion_corte_seg) || 3.5);
+        const cutSec = Math.max(1.8, Number((mediaManifest as any)?.duracion_corte_seg) || 2.5);
         const slot = Math.floor(seconds / cutSec);
         const current = items[slot % items.length];
-        const localCutFrame = frame - Math.round(slot * cutSec * fps);
-        const zoom = interpolate(localCutFrame, [0, Math.round(cutSec * fps)], [1.0, 1.07], {
+        const cutFrames = Math.max(1, Math.round(cutSec * fps));
+        const localFrame = frame - slot * cutFrames;
+        const p = interpolate(localFrame, [0, cutFrames], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+        const mode = slot % 6;
+        const scale =
+          mode === 0 ? interpolate(p, [0, 1], [1.02, 1.2]) :
+          mode === 1 ? interpolate(p, [0, 1], [1.2, 1.02]) :
+          mode === 2 ? interpolate(p, [0, 1], [1.08, 1.18]) :
+          mode === 3 ? interpolate(p, [0, 1], [1.16, 1.06]) :
+          mode === 4 ? interpolate(p, [0, 1], [1.04, 1.17]) :
+          interpolate(p, [0, 1], [1.15, 1.04]);
+        const tx =
+          mode === 0 ? interpolate(p, [0, 1], [-45, 45]) :
+          mode === 1 ? interpolate(p, [0, 1], [45, -45]) :
+          mode === 2 ? interpolate(p, [0, 1], [-35, 25]) :
+          mode === 3 ? interpolate(p, [0, 1], [35, -25]) :
+          mode === 4 ? interpolate(p, [0, 1], [-50, 30]) :
+          interpolate(p, [0, 1], [50, -30]);
+        const ty =
+          mode === 0 ? interpolate(p, [0, 1], [-30, 35]) :
+          mode === 1 ? interpolate(p, [0, 1], [30, -35]) :
+          mode === 2 ? interpolate(p, [0, 1], [40, -40]) :
+          mode === 3 ? interpolate(p, [0, 1], [-40, 40]) :
+          mode === 4 ? interpolate(p, [0, 1], [25, -35]) :
+          interpolate(p, [0, 1], [-25, 35]);
+        const rot =
+          mode === 0 ? interpolate(p, [0, 1], [-1.8, 1.8]) :
+          mode === 1 ? interpolate(p, [0, 1], [1.8, -1.8]) :
+          mode === 2 ? interpolate(p, [0, 1], [-1.4, 1.4]) :
+          mode === 3 ? interpolate(p, [0, 1], [1.4, -1.4]) :
+          mode === 4 ? interpolate(p, [0, 1], [-2.0, 1.2]) :
+          interpolate(p, [0, 1], [2.0, -1.2]);
+        const alpha = interpolate(localFrame, [0, 6, Math.max(7, cutFrames - 5), cutFrames], [0.2, 0.62, 0.62, 0.25], {
           extrapolateLeft: 'clamp',
           extrapolateRight: 'clamp',
         });
         return (
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              overflow: 'hidden',
-              opacity: 0.42,
-              transform: `scale(${zoom})`,
-            }}
-          >
-            {current.tipo === 'video' ? (
-              <OffthreadVideo
-                src={staticFile(current.archivo)}
-                muted
-                style={{width: '100%', height: '100%', objectFit: 'cover'}}
-              />
-            ) : (
-              <Img
-                src={staticFile(current.archivo)}
-                style={{width: '100%', height: '100%', objectFit: 'cover'}}
-              />
-            )}
-            <div style={{position: 'absolute', inset: 0, background: 'rgba(6, 10, 18, 0.45)'}} />
+          <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: alpha}}>
+            <div
+              style={{
+                width: '100%',
+                height: '100%',
+                transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale}) rotate(${rot}deg)`,
+              }}
+            >
+              {current.tipo === 'video' ? (
+                <OffthreadVideo
+                  src={staticFile(current.archivo)}
+                  muted
+                  style={{width: '100%', height: '100%', objectFit: 'cover'}}
+                />
+              ) : (
+                <Img
+                  src={staticFile(current.archivo)}
+                  style={{width: '100%', height: '100%', objectFit: 'cover'}}
+                />
+              )}
+            </div>
+            <div style={{position: 'absolute', inset: 0, background: 'rgba(6, 10, 18, 0.30)'}} />
           </div>
         );
       })()}

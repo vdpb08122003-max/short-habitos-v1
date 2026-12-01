@@ -401,8 +401,8 @@ def descargar_visuales_openverse(queries):
 
 
 def preparar_medios_mixtos(data, imgs_openverse):
-    import urllib.parse, urllib.request
-    print("[5b/6] Preparando mezcla de videos reales libres y dibujos IA...")
+    import hashlib, random, time, urllib.parse, urllib.request
+    print("[5b/6] Preparando mezcla variada de videos reales y dibujos IA...")
     estilo_path = os.path.join(BASE_DIR, "memoria", "estilo_produccion.json")
     estilo = {}
     if os.path.isfile(estilo_path):
@@ -412,118 +412,145 @@ def preparar_medios_mixtos(data, imgs_openverse):
         except Exception:
             estilo = {}
 
-    dur_corte = float(estilo.get("duracion_corte_seg", 3.5) or 3.5)
-    queries = (
-        data.get("queries_openverse")
-        or estilo.get("queries_video_default")
-        or ["person working focused morning light", "minimalist desk notebook coffee", "calm walk city street habits", "writing journal planning goals"]
-    )
+    raw_corte = float(estilo.get("duracion_corte_seg", 2.5) or 2.5)
+    dur_corte = max(2.0, min(raw_corte, 2.8))
+
+    seed_str = f"{data.get('titulo', '')}-{time.time()}"
+    seed_int = int(hashlib.md5(seed_str.encode("utf-8")).hexdigest()[:8], 16)
+    rng = random.Random(seed_int)
+
+    pool = ["focus", "morning", "coffee", "notebook", "walking", "city", "sunlight", "writing", "mindset", "habits", "night", "desk"]
+    queries = []
+    for q in (data.get("queries_openverse") or []):
+        w = q.strip().split()[0] if q.strip() else ""
+        if w and w.lower() not in [x.lower() for x in queries]:
+            queries.append(w)
+    for w in pool:
+        if w not in queries:
+            queries.append(w)
+    rng.shuffle(queries)
 
     clips_dir = os.path.join(PUBLIC_DIR, "clips_reales")
     ia_dir = os.path.join(PUBLIC_DIR, "dibujos_ia")
     os.makedirs(clips_dir, exist_ok=True)
     os.makedirs(ia_dir, exist_ok=True)
-
-    for folder in (clips_dir, ia_dir):
-        for f in glob.glob(os.path.join(folder, "*")):
+    for d in (clips_dir, ia_dir):
+        for f in glob.glob(os.path.join(d, "*")):
             if os.path.isfile(f):
                 os.remove(f)
 
     videos_rel = []
-    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
 
-    for idx, q in enumerate(queries[:4]):
-        if len(videos_rel) >= 3:
+    for q in queries:
+        if len(videos_rel) >= 4:
             break
+        idx = len(videos_rel)
         raw_mp4 = os.path.join(clips_dir, f"raw_{idx}.mp4")
         out_mp4 = os.path.join(clips_dir, f"clip_{idx}.mp4")
-        descargado = False
+        ok_dl = False
 
-        if pexels_key and not descargado:
+        if pixabay_key:
             try:
-                url = f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&orientation=portrait&per_page=3"
-                req = urllib.request.Request(url, headers={"Authorization": pexels_key, "User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=20) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                for v in payload.get("videos", []):
-                    vfiles = [vf for vf in v.get("video_files", []) if vf.get("file_type") == "video/mp4" and vf.get("link")]
-                    vfiles.sort(key=lambda x: abs((x.get("width") or 720) - 720))
-                    if vfiles:
-                        urllib.request.urlretrieve(vfiles[0]["link"], raw_mp4)
-                        descargado = True
-                        break
-            except Exception as e:
-                print(f"Aviso Pexels ({q}): {e}")
-
-        if pixabay_key and not descargado:
-            try:
-                url = f"https://pixabay.com/api/videos/?key={urllib.parse.quote(pixabay_key)}&q={urllib.parse.quote(q)}&per_page=3"
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=20) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                for h in payload.get("hits", []):
+                u = f"https://pixabay.com/api/videos/?key={urllib.parse.quote(pixabay_key)}&q={urllib.parse.quote(q)}&per_page=8"
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    hits = json.loads(r.read().decode("utf-8")).get("hits", [])
+                rng.shuffle(hits)
+                for h in hits:
                     vids = h.get("videos", {})
-                    cand = vids.get("medium") or vids.get("small") or vids.get("tiny")
-                    if cand and cand.get("url"):
-                        urllib.request.urlretrieve(cand["url"], raw_mp4)
-                        descargado = True
+                    for sz in ("medium", "small", "tiny", "large"):
+                        c = vids.get(sz)
+                        if c and c.get("url"):
+                            urllib.request.urlretrieve(c["url"], raw_mp4)
+                            ok_dl = True
+                            break
+                    if ok_dl:
                         break
             except Exception as e:
                 print(f"Aviso Pixabay ({q}): {e}")
 
-        if descargado and os.path.isfile(raw_mp4):
+        if not ok_dl and pexels_key:
+            try:
+                u = f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&per_page=6"
+                req = urllib.request.Request(u, headers={"Authorization": pexels_key, "User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    vlist = json.loads(r.read().decode("utf-8")).get("videos", [])
+                rng.shuffle(vlist)
+                for v in vlist:
+                    vf = [x for x in v.get("video_files", []) if x.get("file_type") == "video/mp4" and x.get("link")]
+                    if vf:
+                        urllib.request.urlretrieve(vf[0]["link"], raw_mp4)
+                        ok_dl = True
+                        break
+            except Exception as e:
+                print(f"Aviso Pexels ({q}): {e}")
+
+        if ok_dl and os.path.isfile(raw_mp4) and os.path.getsize(raw_mp4) > 10000:
             cmd = [
                 "ffmpeg", "-y", "-v", "error", "-i", raw_mp4,
-                "-t", str(max(4.0, dur_corte + 1.5)),
+                "-t", str(dur_corte + 0.8),
                 "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
-                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
                 out_mp4
             ]
             res = subprocess.run(cmd, check=False)
             if os.path.isfile(raw_mp4):
                 os.remove(raw_mp4)
-            if res.returncode == 0 and os.path.isfile(out_mp4):
+            if res.returncode == 0 and os.path.isfile(out_mp4) and os.path.getsize(out_mp4) > 10000:
                 videos_rel.append(f"clips_reales/clip_{idx}.mp4")
+        elif os.path.isfile(raw_mp4):
+            os.remove(raw_mp4)
+
+    estilos = [
+        "vibrant neon cyberpunk comic illustration, bold colors, magenta cyan and yellow, dynamic angle",
+        "colorful watercolor and ink sketch illustration, bright warm oranges teals and purples, expressive brush strokes",
+        "energetic retro pop art vector illustration, vivid primary colors, halftone accents, playful composition",
+        "lively colorful anime cel-shaded art, rich daylight colors, dynamic perspective, crisp details",
+        "bold abstract geometric digital art, bright coral mint and gold hues, high contrast visual rhythm"
+    ]
+    rng.shuffle(estilos)
 
     dibujos_rel = []
-    for idx, q in enumerate(queries[:4]):
-        if len(dibujos_rel) >= 3:
-            break
+    for idx in range(5):
+        tema = queries[idx % len(queries)]
+        est = estilos[idx % len(estilos)]
         out_img = os.path.join(ia_dir, f"dibujo_{idx}.jpg")
-        prompt_ia = f"minimalist editorial digital illustration, clean flat vector art style, warm moody lighting, {q}, vertical 9:16 composition, no text"
+        prompt = f"{est}, about {tema} and daily habits, vertical 9:16, no text"
         try:
-            url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_ia)}?width=768&height=1344&nologo=true&seed={100 + idx}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                img_bytes = resp.read()
-            if img_bytes and len(img_bytes) > 4096:
+            u = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}?width=768&height=1344&nologo=true&seed={rng.randint(1, 999999)}"
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raw_img = r.read()
+            if raw_img and len(raw_img) > 4096:
                 with open(out_img, "wb") as f:
-                    f.write(img_bytes)
+                    f.write(raw_img)
                 dibujos_rel.append(f"dibujos_ia/dibujo_{idx}.jpg")
         except Exception as e:
-            print(f"Aviso dibujo IA ({q}): {e}")
+            print(f"Aviso IA #{idx} ({tema}): {e}")
 
-    if not dibujos_rel and imgs_openverse:
-        for p_img in imgs_openverse[:4]:
-            dibujos_rel.append(f"openverse/{os.path.basename(p_img)}")
+    extras = []
+    if imgs_openverse:
+        ov = list(imgs_openverse)
+        rng.shuffle(ov)
+        for p in ov[:4]:
+            extras.append(f"openverse/{os.path.basename(p)}")
 
     items = []
-    max_len = max(len(videos_rel), len(dibujos_rel))
-    for i in range(max_len):
+    n_max = max(len(videos_rel), len(dibujos_rel), len(extras))
+    for i in range(n_max):
         if i < len(videos_rel):
             items.append({"tipo": "video", "archivo": videos_rel[i]})
         if i < len(dibujos_rel):
             items.append({"tipo": "imagen", "archivo": dibujos_rel[i]})
+        if i < len(extras):
+            items.append({"tipo": "imagen", "archivo": extras[i]})
 
-    manifest = {
-        "duracion_corte_seg": dur_corte,
-        "items": items,
-    }
-    manifest_path = os.path.join(PUBLIC_DIR, "media_manifest.json")
-    with open(manifest_path, "w", encoding="utf-8") as f:
+    manifest = {"duracion_corte_seg": dur_corte, "items": items}
+    with open(os.path.join(PUBLIC_DIR, "media_manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-    print(f"  -> Manifiesto mixto guardado: {len(videos_rel)} videos reales + {len(dibujos_rel)} dibujos/imagenes")
+    print(f"  -> Manifiesto variado: {len(videos_rel)} videos + {len(dibujos_rel)} dibujos IA + {len(extras)} extras (corte {dur_corte}s)")
 
 def actualizar_memoria(data, auditoria_txt, duracion):
     print("[6/6] Actualizando palacio mental en memoria/...")
