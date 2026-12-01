@@ -74,7 +74,6 @@ jobs:
   aprobar-y-publicar:
     needs: producir-short
     runs-on: ubuntu-latest
-    environment: aprobacion-celular
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
