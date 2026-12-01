@@ -180,6 +180,18 @@
       "vistas": null,
       "retencion_pct": null,
       "completado_pct": null
+    },
+    {
+      "fecha_utc": "2026-12-01T20:19:29.643091+00:00",
+      "titulo": "El hábito del silencio estratégico",
+      "resultados_publicacion": {
+        "youtube_shorts": "publicado (id=RwdXoVl7WSk)",
+        "instagram_reels": "omitido (faltan IG_USER_ID / IG_ACCESS_TOKEN / IG_VIDEO_PUBLIC_URL)",
+        "tiktok": "omitido (falta TIKTOK_ACCESS_TOKEN)"
+      },
+      "vistas": null,
+      "retencion_pct": null,
+      "completado_pct": null
     }
   ],
   "notas_rendimiento": "Sin estadísticas cargadas todavía; priorizar ganchos de alto contraste, ejemplos prácticos y retención temprana."
