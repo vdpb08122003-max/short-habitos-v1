@@ -399,6 +399,132 @@ def descargar_visuales_openverse(queries):
     return imgs
 
 
+
+def preparar_medios_mixtos(data, imgs_openverse):
+    import urllib.parse, urllib.request
+    print("[5b/6] Preparando mezcla de videos reales libres y dibujos IA...")
+    estilo_path = os.path.join(BASE_DIR, "memoria", "estilo_produccion.json")
+    estilo = {}
+    if os.path.isfile(estilo_path):
+        try:
+            with open(estilo_path, "r", encoding="utf-8") as f:
+                estilo = json.load(f)
+        except Exception:
+            estilo = {}
+
+    dur_corte = float(estilo.get("duracion_corte_seg", 3.5) or 3.5)
+    queries = (
+        data.get("queries_openverse")
+        or estilo.get("queries_video_default")
+        or ["person working focused morning light", "minimalist desk notebook coffee", "calm walk city street habits", "writing journal planning goals"]
+    )
+
+    clips_dir = os.path.join(PUBLIC_DIR, "clips_reales")
+    ia_dir = os.path.join(PUBLIC_DIR, "dibujos_ia")
+    os.makedirs(clips_dir, exist_ok=True)
+    os.makedirs(ia_dir, exist_ok=True)
+
+    for folder in (clips_dir, ia_dir):
+        for f in glob.glob(os.path.join(folder, "*")):
+            if os.path.isfile(f):
+                os.remove(f)
+
+    videos_rel = []
+    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
+    pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+
+    for idx, q in enumerate(queries[:4]):
+        if len(videos_rel) >= 3:
+            break
+        raw_mp4 = os.path.join(clips_dir, f"raw_{idx}.mp4")
+        out_mp4 = os.path.join(clips_dir, f"clip_{idx}.mp4")
+        descargado = False
+
+        if pexels_key and not descargado:
+            try:
+                url = f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&orientation=portrait&per_page=3"
+                req = urllib.request.Request(url, headers={"Authorization": pexels_key, "User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                for v in payload.get("videos", []):
+                    vfiles = [vf for vf in v.get("video_files", []) if vf.get("file_type") == "video/mp4" and vf.get("link")]
+                    vfiles.sort(key=lambda x: abs((x.get("width") or 720) - 720))
+                    if vfiles:
+                        urllib.request.urlretrieve(vfiles[0]["link"], raw_mp4)
+                        descargado = True
+                        break
+            except Exception as e:
+                print(f"Aviso Pexels ({q}): {e}")
+
+        if pixabay_key and not descargado:
+            try:
+                url = f"https://pixabay.com/api/videos/?key={urllib.parse.quote(pixabay_key)}&q={urllib.parse.quote(q)}&per_page=3"
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                for h in payload.get("hits", []):
+                    vids = h.get("videos", {})
+                    cand = vids.get("medium") or vids.get("small") or vids.get("tiny")
+                    if cand and cand.get("url"):
+                        urllib.request.urlretrieve(cand["url"], raw_mp4)
+                        descargado = True
+                        break
+            except Exception as e:
+                print(f"Aviso Pixabay ({q}): {e}")
+
+        if descargado and os.path.isfile(raw_mp4):
+            cmd = [
+                "ffmpeg", "-y", "-v", "error", "-i", raw_mp4,
+                "-t", str(max(4.0, dur_corte + 1.5)),
+                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
+                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                out_mp4
+            ]
+            res = subprocess.run(cmd, check=False)
+            if os.path.isfile(raw_mp4):
+                os.remove(raw_mp4)
+            if res.returncode == 0 and os.path.isfile(out_mp4):
+                videos_rel.append(f"clips_reales/clip_{idx}.mp4")
+
+    dibujos_rel = []
+    for idx, q in enumerate(queries[:4]):
+        if len(dibujos_rel) >= 3:
+            break
+        out_img = os.path.join(ia_dir, f"dibujo_{idx}.jpg")
+        prompt_ia = f"minimalist editorial digital illustration, clean flat vector art style, warm moody lighting, {q}, vertical 9:16 composition, no text"
+        try:
+            url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_ia)}?width=768&height=1344&nologo=true&seed={100 + idx}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                img_bytes = resp.read()
+            if img_bytes and len(img_bytes) > 4096:
+                with open(out_img, "wb") as f:
+                    f.write(img_bytes)
+                dibujos_rel.append(f"dibujos_ia/dibujo_{idx}.jpg")
+        except Exception as e:
+            print(f"Aviso dibujo IA ({q}): {e}")
+
+    if not dibujos_rel and imgs_openverse:
+        for p_img in imgs_openverse[:4]:
+            dibujos_rel.append(f"openverse/{os.path.basename(p_img)}")
+
+    items = []
+    max_len = max(len(videos_rel), len(dibujos_rel))
+    for i in range(max_len):
+        if i < len(videos_rel):
+            items.append({"tipo": "video", "archivo": videos_rel[i]})
+        if i < len(dibujos_rel):
+            items.append({"tipo": "imagen", "archivo": dibujos_rel[i]})
+
+    manifest = {
+        "duracion_corte_seg": dur_corte,
+        "items": items,
+    }
+    manifest_path = os.path.join(PUBLIC_DIR, "media_manifest.json")
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    print(f"  -> Manifiesto mixto guardado: {len(videos_rel)} videos reales + {len(dibujos_rel)} dibujos/imagenes")
+
 def actualizar_memoria(data, auditoria_txt, duracion):
     print("[6/6] Actualizando palacio mental en memoria/...")
     fecha = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -441,7 +567,8 @@ def main():
 
     duracion = generar_subtitulos_whisper(wav_path)
     auditoria = auditar_con_earshot(wav_path)
-    descargar_visuales_openverse(data.get("queries_openverse", ["minimalist workspace focus"]))
+    imgs_ov = descargar_visuales_openverse(data.get("queries_openverse", ["minimalist workspace focus"]))
+    preparar_medios_mixtos(data, imgs_ov)
     actualizar_memoria(data, auditoria, duracion)
     print("Pipeline completado correctamente.")
 

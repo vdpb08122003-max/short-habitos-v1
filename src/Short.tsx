@@ -9,8 +9,11 @@ import {
   Sequence,
   useCurrentFrame,
   useVideoConfig,
+  Img,
+  OffthreadVideo,
 } from 'remotion';
 import subtitleJson from '../subtitulos/voz.json';
+import mediaManifest from '../public/media_manifest.json';
 import {PALETTES, mixPalette, Palette, PaletteName, FONTS, withAlpha} from './theme';
 
 type Word = {word: string; start: number; end: number};
@@ -573,6 +576,43 @@ export const Short: React.FC = () => {
     >
       <Audio src={staticFile('voz.wav')} />
       <Sfx />
+      {(() => {
+        const items = Array.isArray((mediaManifest as any)?.items) ? (mediaManifest as any).items : [];
+        if (items.length === 0) return null;
+        const cutSec = Math.max(2, Number((mediaManifest as any)?.duracion_corte_seg) || 3.5);
+        const slot = Math.floor(seconds / cutSec);
+        const current = items[slot % items.length];
+        const localCutFrame = frame - Math.round(slot * cutSec * fps);
+        const zoom = interpolate(localCutFrame, [0, Math.round(cutSec * fps)], [1.0, 1.07], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+        return (
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              overflow: 'hidden',
+              opacity: 0.42,
+              transform: `scale(${zoom})`,
+            }}
+          >
+            {current.tipo === 'video' ? (
+              <OffthreadVideo
+                src={staticFile(current.archivo)}
+                muted
+                style={{width: '100%', height: '100%', objectFit: 'cover'}}
+              />
+            ) : (
+              <Img
+                src={staticFile(current.archivo)}
+                style={{width: '100%', height: '100%', objectFit: 'cover'}}
+              />
+            )}
+            <div style={{position: 'absolute', inset: 0, background: 'rgba(6, 10, 18, 0.45)'}} />
+          </div>
+        );
+      })()}
       <ParticleField frame={frame} color={pal.text} accent={pal.accent} />
 
       <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
