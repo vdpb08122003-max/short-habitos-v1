@@ -400,6 +400,32 @@ def descargar_visuales_openverse(queries):
 
 
 
+def _buscar_video_wikimedia(query, rng):
+    import urllib.parse, urllib.request
+    try:
+        q = urllib.parse.quote(f"{query} filetype:mp4")
+        api_url = (
+            "https://commons.wikimedia.org/w/api.php"
+            f"?action=query&generator=search&gsrsearch={q}&gsrnamespace=6"
+            "&gsrlimit=6&prop=videoinfo&viprop=url|size&format=json"
+        )
+        req = urllib.request.Request(api_url, headers={"User-Agent": "ShortsHabitosBot/1.0 (https://github.com)"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            pages = json.loads(r.read().decode("utf-8")).get("query", {}).get("pages", {})
+        cands = []
+        for pg in pages.values():
+            vinfo = pg.get("videoinfo") or []
+            for vi in vinfo:
+                u = vi.get("url", "")
+                sz = vi.get("size") or 0
+                if u.lower().endswith(".mp4") and 50000 < sz < 35000000:
+                    cands.append(u)
+        rng.shuffle(cands)
+        return cands[0] if cands else None
+    except Exception as e:
+        print(f"Aviso Wikimedia video ({query}): {e}")
+        return None
+
 def preparar_medios_mixtos(data, imgs_openverse):
     import hashlib, random, time, urllib.parse, urllib.request
     print("[5b/6] Preparando mezcla variada de videos reales y dibujos IA...")
@@ -470,6 +496,15 @@ def preparar_medios_mixtos(data, imgs_openverse):
                         break
             except Exception as e:
                 print(f"Aviso Pixabay ({q}): {e}")
+
+        if not ok_dl:
+            w_url = _buscar_video_wikimedia(q, rng)
+            if w_url:
+                try:
+                    urllib.request.urlretrieve(w_url, raw_mp4)
+                    ok_dl = True
+                except Exception as e:
+                    print(f"Aviso descarga Wikimedia ({q}): {e}")
 
         if not ok_dl and pexels_key:
             try:
