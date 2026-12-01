@@ -20,24 +20,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Ejecutar automejora de metricas y notas
+      - name: Ejecutar automejora de metricas, estilo y notas
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python3 automejora_shorts.py
 
       - name: Guardar cambios en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add estadisticas.json
+          git add estadisticas.json memoria/estilo_produccion.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: actualizar metricas y notas de automejora"
+            git commit -m "chore: actualizar metricas, estilo de produccion y notas"
             git pull --rebase origin main
             git push origin main
           else
-            echo "Sin cambios en estadisticas.json"
+            echo "Sin cambios en estadisticas.json ni estilo_produccion.json"
           fi
