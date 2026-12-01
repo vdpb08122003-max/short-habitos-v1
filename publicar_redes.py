@@ -1,6 +1,26 @@
+
+import sys as _sys, os as _os
+if len(_sys.argv) > 1 and _sys.argv[1].endswith(".mp4"):
+    _os.environ.setdefault("SHORT_VIDEO_PATH", _sys.argv[1])
+
+
+from pathlib import Path as _Path
+import os as _os
+_env = _Path(__file__).resolve().parent / ".env"
+if _env.exists():
+    for _line in _env.read_text(encoding="utf-8").splitlines():
+        _s = _line.strip()
+        if not _s or _s.startswith("#") or "=" not in _s:
+            continue
+        _k, _v = _s.split("=", 1)
+        _k = _k.strip()
+        _v = _v.strip().strip('"').strip("'")
+        _os.environ.setdefault(_k, _v)
+
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -24,10 +44,20 @@ def construir_metadata() -> dict:
             meta = {}
 
     titulo = meta.get("titulo") or "Hábitos que cambian tu día"
+    raw_tags = meta.get("hashtags") or []
+    tags_limpios = []
+    for t in raw_tags:
+        t_str = str(t).strip()
+        if not t_str:
+            continue
+        if not t_str.startswith("#"):
+            t_str = "#" + t_str
+        tags_limpios.append(t_str)
+    tags_texto = " ".join(tags_limpios) if tags_limpios else "#habitos #productividad #mentalidad #crecimientopersonal #shorts"
     descripcion = (
         f"{guion_txt}\n\n"
         "Encontrá el libro en el enlace de mi perfil.\n"
-        "#habitos #productividad #mentalidad #crecimientopersonal #shorts"
+        f"{tags_texto}"
     ).strip()
 
     return {
@@ -100,7 +130,7 @@ def subir_youtube(video_path: Path, titulo: str, descripcion: str) -> str:
         return f"publicado (id={res.get('id', 'ok')})"
 
 
-def subir_instagram_reels(titulo: str) -> str:
+def subir_instagram_reels(titulo: str, hashtags: list[str] | None = None) -> str:
     ig_user_id = os.getenv("IG_USER_ID", "").strip()
     ig_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
     video_url = os.getenv("IG_VIDEO_PUBLIC_URL", "").strip()
@@ -108,13 +138,20 @@ def subir_instagram_reels(titulo: str) -> str:
     if not (ig_user_id and ig_token and video_url):
         return "omitido (faltan IG_USER_ID / IG_ACCESS_TOKEN / IG_VIDEO_PUBLIC_URL)"
 
-    caption = f"{titulo}\n\nEncontrá el libro en el enlace de mi perfil. #habitos #reels #mentalidad"
+    tags = [
+        (t.strip() if t.strip().startswith("#") else f"#{t.strip()}")
+        for t in (hashtags or [])
+        if str(t).strip()
+    ]
+    tags_str = " ".join(tags) if tags else "#habitos #reels #mentalidad"
+    caption = f"{titulo}\n\nEncontrá el libro en el enlace de mi perfil.\n{tags_str}"[:2200]
+
     create_url = f"https://graph.facebook.com/v21.0/{ig_user_id}/media"
     payload = urllib.parse.urlencode(
         {
             "media_type": "REELS",
             "video_url": video_url,
-            "caption": caption[:2200],
+            "caption": caption,
             "access_token": ig_token,
         }
     ).encode("utf-8")
@@ -126,6 +163,21 @@ def subir_instagram_reels(titulo: str) -> str:
     if not container_id:
         return "error (no devolvió container_id)"
 
+    # Esperar a que Meta termine de procesar el video del contenedor
+    for _ in range(12):
+        time.sleep(5)
+        st_url = (
+            f"https://graph.facebook.com/v21.0/{container_id}"
+            f"?fields=status_code&access_token={urllib.parse.quote(ig_token)}"
+        )
+        with urllib.request.urlopen(st_url, timeout=30) as st_resp:
+            st_data = json.loads(st_resp.read().decode("utf-8"))
+        status_code = st_data.get("status_code")
+        if status_code == "FINISHED":
+            break
+        if status_code == "ERROR":
+            return f"error (contenedor en estado ERROR: {st_data})"
+
     publish_url = f"https://graph.facebook.com/v21.0/{ig_user_id}/media_publish"
     pub_payload = urllib.parse.urlencode(
         {"creation_id": container_id, "access_token": ig_token}
@@ -133,7 +185,7 @@ def subir_instagram_reels(titulo: str) -> str:
     req_pub = urllib.request.Request(publish_url, data=pub_payload, method="POST")
     with urllib.request.urlopen(req_pub, timeout=60) as resp:
         pub_res = json.loads(resp.read().decode("utf-8"))
-        return f"publicado (id={pub_res.get('id', container_id)})"
+    return f"publicado (id={pub_res.get('id', 'ok')})"
 
 
 def subir_tiktok(video_path: Path, titulo: str) -> str:
@@ -232,7 +284,7 @@ def main() -> int:
 
     resultados = {
         "youtube_shorts": subir_youtube(video_path, meta["titulo"], meta["descripcion"]),
-        "instagram_reels": subir_instagram_reels(meta["titulo"]),
+        "instagram_reels": subir_instagram_reels(meta["titulo"], meta.get("hashtags")),
         "tiktok": subir_tiktok(video_path, meta["titulo"]),
     }
 
@@ -240,6 +292,12 @@ def main() -> int:
         print(f" - {red}: {estado}")
 
     registrar_en_estadisticas(meta, resultados)
+
+    try:
+        from reporte_telegram import analizar_y_reportar_estadisticas
+        analizar_y_reportar_estadisticas(BASE_DIR / "estadisticas.json")
+    except Exception as e:
+        print("Aviso reporte Telegram estadísticas:", e)
     return 0
 
 

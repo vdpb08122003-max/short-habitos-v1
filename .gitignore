@@ -5,3 +5,4 @@ __pycache__/
 *.wav
 .env
 .npm-cache/
+.env_telegram
