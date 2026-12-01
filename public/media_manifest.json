@@ -1,9 +1,25 @@
 {
-  "duracion_corte_seg": 3.5,
+  "duracion_corte_seg": 2.8,
   "items": [
     {
       "tipo": "imagen",
       "archivo": "dibujos_ia/dibujo_0.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/person_thinking_hard_5.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/person_writing_in_notebook_7.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/person_thinking_hard_1.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/person_writing_in_notebook_5.jpg"
     }
   ]
 }
