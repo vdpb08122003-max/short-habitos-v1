@@ -15,3 +15,4 @@
 - [2026-11-30 20:47 UTC] `El hábito nocturno que te roba el dinero` | Voz: `es-AR-TomasNeural` | Duración: 83.76s | Auditoría: Duracion: 84.62s | Actividad de voz: 70.3%
 - [2026-12-01 01:34 UTC] `Por qué tu cerebro te hace gastar de más` | Voz: `es-AR-TomasNeural` | Duración: 78.34s | Auditoría: Duracion: 79.22s | Actividad de voz: 67.6%
 - [2026-12-01 06:12 UTC] `El hábito de la deuda invisible` | Voz: `es-AR-TomasNeural` | Duración: 66.76s | Auditoría: Duracion: 67.70s | Actividad de voz: 70.3%
+- [2026-12-01 10:38 UTC] `El costo oculto de decir que sí` | Voz: `es-AR-TomasNeural` | Duración: 62.72s | Auditoría: Duracion: 63.65s | Actividad de voz: 68.2%

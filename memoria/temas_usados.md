@@ -15,3 +15,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-11-30 20:47 UTC] **El hábito nocturno que te roba el dinero**: Aplicar el protocolo de apagado digital nocturno para reducir la fatiga decisional y proteger el ahorro y la productividad del día siguiente.
 - [2026-12-01 01:34 UTC] **Por qué tu cerebro te hace gastar de más**: Aplicar la regla del enfriamiento de 24 horas para interrumpir compras impulsivas y proteger el ahorro mediante el control emocional.
 - [2026-12-01 06:12 UTC] **El hábito de la deuda invisible**: Identificar y eliminar micro-compromisos diarios que agotan la energía y reducen la productividad real a largo plazo.
+- [2026-12-01 10:38 UTC] **El costo oculto de decir que sí**: Aplicar la regla del 'no' estratégico para proteger la energía y el tiempo, evitando la sobrecarga de compromisos que impide el progreso real.
