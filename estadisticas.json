@@ -119,6 +119,18 @@
       "vistas": null,
       "retencion_pct": null,
       "completado_pct": null
+    },
+    {
+      "fecha_utc": "2026-12-01T15:07:19.068202+00:00",
+      "titulo": "La trampa del lunes por la mañana",
+      "resultados_publicacion": {
+        "youtube_shorts": "publicado (id=qe73v2AVFMs)",
+        "instagram_reels": "omitido (faltan IG_USER_ID / IG_ACCESS_TOKEN / IG_VIDEO_PUBLIC_URL)",
+        "tiktok": "omitido (falta TIKTOK_ACCESS_TOKEN)"
+      },
+      "vistas": null,
+      "retencion_pct": null,
+      "completado_pct": null
     }
   ],
   "notas_rendimiento": "Sin estadísticas cargadas todavía; priorizar ganchos de alto contraste, ejemplos prácticos y retención temprana."
