@@ -24,3 +24,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-01 19:39 UTC] **El hábito que ordena tu energía**: El hábito de la auditoría de energía para cuidar el dinero y ajustar hábitos.
 - [2026-12-01 19:58 UTC] **El hábito de las 3 preguntas**: Aplicar la técnica de las 3 preguntas para evitar decisiones impulsivas que dañan el bienestar y el dinero.
 - [2026-12-01 20:11 UTC] **El hábito del silencio estratégico**: Aplicar el hábito del silencio estratégico de 3 minutos para reducir el ruido cognitivo y mejorar la claridad en decisiones financieras y laborales.
+- [2026-12-01 21:55 UTC] **La regla del 10% que salva tu dinero**: Aplicar la regla del 10% para evitar la parálisis por la perfección y ejecutar mejoras financieras inmediatas sin agotamiento.
