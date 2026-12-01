@@ -168,6 +168,18 @@
       "vistas": null,
       "retencion_pct": null,
       "completado_pct": null
+    },
+    {
+      "fecha_utc": "2026-12-01T20:06:48.880516+00:00",
+      "titulo": "El hábito de las 3 preguntas",
+      "resultados_publicacion": {
+        "youtube_shorts": "publicado (id=ynA1koNLI6U)",
+        "instagram_reels": "omitido (faltan IG_USER_ID / IG_ACCESS_TOKEN / IG_VIDEO_PUBLIC_URL)",
+        "tiktok": "omitido (falta TIKTOK_ACCESS_TOKEN)"
+      },
+      "vistas": null,
+      "retencion_pct": null,
+      "completado_pct": null
     }
   ],
   "notas_rendimiento": "Sin estadísticas cargadas todavía; priorizar ganchos de alto contraste, ejemplos prácticos y retención temprana."
