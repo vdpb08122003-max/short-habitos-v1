@@ -20,3 +20,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-01 14:44 UTC] **La regla de los 90 segundos que frena tu ansiedad**: Aplicar la regla de los 90 segundos para dejar que la hormona de la emoción pase y responder con claridad en lugar de reaccionar.
 - [2026-12-01 15:03 UTC] **La trampa del lunes por la mañana**: Implementar el protocolo de la primera hora sagrada para proteger el enfoque y evitar la parálisis del inicio de la semana laboral.
 - [2026-12-01 17:23 UTC] **El error de planificar tu futuro ideal**: Aplicar la regla de los 30 días para evitar la parálisis por planificación excesiva y ejecutar hábitos pequeños de inmediato.
+- [2026-12-01 17:54 UTC] **La trampa del 'ya lo haré mañana'**: Aplicar la regla de la ejecución inmediata para vencer la inercia y evitar que las tareas pendientes se acumulen generando estrés y pérdida de oportunidades.
