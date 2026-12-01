@@ -91,6 +91,13 @@ jobs:
           name: short-paquete-${{ github.run_number }}-${{ github.run_attempt }}
           path: .
 
+      - name: Publicar MP4 temporal en Release para Meta API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest-short >/dev/null 2>&1 || gh release create latest-short --title "Latest Short Asset" --notes "Asset temporal para publicacion en redes"
+          gh release upload latest-short out/short.mp4 --clobber
+
       - name: Publicar en redes sociales aprobadas
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -99,7 +106,9 @@ jobs:
           YT_PRIVACY_STATUS: ${{ vars.YT_PRIVACY_STATUS || 'public' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_VIDEO_PUBLIC_URL: ${{ secrets.IG_VIDEO_PUBLIC_URL }}
+          IG_VIDEO_PUBLIC_URL: https://github.com/${{ github.repository }}/releases/download/latest-short/short.mp4
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'SELF_ONLY' }}
         run: |

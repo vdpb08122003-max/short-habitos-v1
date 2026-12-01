@@ -188,6 +188,29 @@ def subir_instagram_reels(titulo: str, hashtags: list[str] | None = None) -> str
     return f"publicado (id={pub_res.get('id', 'ok')})"
 
 
+def subir_facebook_video(titulo: str, descripcion: str) -> str:
+    fb_page_id = os.getenv("FB_PAGE_ID", "").strip()
+    fb_token = os.getenv("FB_PAGE_TOKEN", "").strip()
+    video_url = os.getenv("IG_VIDEO_PUBLIC_URL", "").strip()
+
+    if not (fb_page_id and fb_token and video_url):
+        return "omitido (faltan FB_PAGE_ID / FB_PAGE_TOKEN / IG_VIDEO_PUBLIC_URL)"
+
+    post_url = f"https://graph.facebook.com/v21.0/{fb_page_id}/videos"
+    payload = urllib.parse.urlencode(
+        {
+            "file_url": video_url,
+            "title": titulo[:100],
+            "description": descripcion[:2000],
+            "access_token": fb_token,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(post_url, data=payload, method="POST")
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+    return f"publicado (id={res.get('id', 'ok')})"
+
+
 def subir_tiktok(video_path: Path, titulo: str) -> str:
     token = os.getenv("TIKTOK_ACCESS_TOKEN", "").strip()
     if not token:
@@ -285,6 +308,7 @@ def main() -> int:
     resultados = {
         "youtube_shorts": subir_youtube(video_path, meta["titulo"], meta["descripcion"]),
         "instagram_reels": subir_instagram_reels(meta["titulo"], meta.get("hashtags")),
+        "facebook_page": subir_facebook_video(meta["titulo"], meta["descripcion"]),
         "tiktok": subir_tiktok(video_path, meta["titulo"]),
     }
 
