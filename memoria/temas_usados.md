@@ -22,3 +22,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-01 17:23 UTC] **El error de planificar tu futuro ideal**: Aplicar la regla de los 30 días para evitar la parálisis por planificación excesiva y ejecutar hábitos pequeños de inmediato.
 - [2026-12-01 17:54 UTC] **La trampa del 'ya lo haré mañana'**: Aplicar la regla de la ejecución inmediata para vencer la inercia y evitar que las tareas pendientes se acumulen generando estrés y pérdida de oportunidades.
 - [2026-12-01 19:39 UTC] **El hábito que ordena tu energía**: El hábito de la auditoría de energía para cuidar el dinero y ajustar hábitos.
+- [2026-12-01 19:58 UTC] **El hábito de las 3 preguntas**: Aplicar la técnica de las 3 preguntas para evitar decisiones impulsivas que dañan el bienestar y el dinero.
