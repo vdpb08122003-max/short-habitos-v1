@@ -18,3 +18,4 @@
 - [2026-12-01 10:38 UTC] `El costo oculto de decir que sí` | Voz: `es-AR-TomasNeural` | Duración: 62.72s | Auditoría: Duracion: 63.65s | Actividad de voz: 68.2%
 - [2026-12-01 14:04 UTC] `El efecto dominó de las microdecisiones` | Voz: `es-AR-TomasNeural` | Duración: 70.20s | Auditoría: Duracion: 71.09s | Actividad de voz: 69.8%
 - [2026-12-01 14:44 UTC] `La regla de los 90 segundos que frena tu ansiedad` | Voz: `es-AR-TomasNeural` | Duración: 69.24s | Auditoría: Duracion: 70.13s | Actividad de voz: 69.4%
+- [2026-12-01 15:03 UTC] `La trampa del lunes por la mañana` | Voz: `es-AR-TomasNeural` | Duración: 84.50s | Auditoría: Duracion: 85.44s | Actividad de voz: 67.9%

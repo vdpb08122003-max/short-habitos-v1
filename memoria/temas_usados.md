@@ -18,3 +18,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-01 10:38 UTC] **El costo oculto de decir que sí**: Aplicar la regla del 'no' estratégico para proteger la energía y el tiempo, evitando la sobrecarga de compromisos que impide el progreso real.
 - [2026-12-01 14:04 UTC] **El efecto dominó de las microdecisiones**: Aplicar el principio de la decisión reversible para reducir la fatiga mental y liberar capacidad cognitiva para tareas de alto impacto.
 - [2026-12-01 14:44 UTC] **La regla de los 90 segundos que frena tu ansiedad**: Aplicar la regla de los 90 segundos para dejar que la hormona de la emoción pase y responder con claridad en lugar de reaccionar.
+- [2026-12-01 15:03 UTC] **La trampa del lunes por la mañana**: Implementar el protocolo de la primera hora sagrada para proteger el enfoque y evitar la parálisis del inicio de la semana laboral.
