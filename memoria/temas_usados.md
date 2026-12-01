@@ -16,3 +16,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-01 01:34 UTC] **Por qué tu cerebro te hace gastar de más**: Aplicar la regla del enfriamiento de 24 horas para interrumpir compras impulsivas y proteger el ahorro mediante el control emocional.
 - [2026-12-01 06:12 UTC] **El hábito de la deuda invisible**: Identificar y eliminar micro-compromisos diarios que agotan la energía y reducen la productividad real a largo plazo.
 - [2026-12-01 10:38 UTC] **El costo oculto de decir que sí**: Aplicar la regla del 'no' estratégico para proteger la energía y el tiempo, evitando la sobrecarga de compromisos que impide el progreso real.
+- [2026-12-01 14:04 UTC] **El efecto dominó de las microdecisiones**: Aplicar el principio de la decisión reversible para reducir la fatiga mental y liberar capacidad cognitiva para tareas de alto impacto.
