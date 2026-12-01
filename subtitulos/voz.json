@@ -4,1135 +4,1280 @@
     {
       "id": 0,
       "start": 0.0,
-      "end": 4.98,
-      "text": "Dejas de hacer cosas importantes porque pasa semanas diseñando tu plan perfecto.",
+      "end": 1.32,
+      "text": "Deja de decir que mañana.",
       "words": [
         {
-          "word": "Dejas",
+          "word": "Deja",
           "start": 0.0,
-          "end": 0.5
+          "end": 0.42
         },
         {
           "word": "de",
-          "start": 0.5,
-          "end": 0.64
+          "start": 0.42,
+          "end": 0.54
         },
         {
-          "word": "hacer",
-          "start": 0.64,
-          "end": 0.84
+          "word": "decir",
+          "start": 0.54,
+          "end": 0.78
         },
         {
-          "word": "cosas",
-          "start": 0.84,
-          "end": 1.12
+          "word": "que",
+          "start": 0.78,
+          "end": 0.96
         },
         {
-          "word": "importantes",
-          "start": 1.12,
-          "end": 1.7
-        },
-        {
-          "word": "porque",
-          "start": 1.7,
-          "end": 2.06
-        },
-        {
-          "word": "pasa",
-          "start": 2.06,
-          "end": 2.34
-        },
-        {
-          "word": "semanas",
-          "start": 2.34,
-          "end": 2.76
-        },
-        {
-          "word": "diseñando",
-          "start": 2.76,
-          "end": 3.28
-        },
-        {
-          "word": "tu",
-          "start": 3.28,
-          "end": 3.44
-        },
-        {
-          "word": "plan",
-          "start": 3.44,
-          "end": 3.6
-        },
-        {
-          "word": "perfecto.",
-          "start": 3.6,
-          "end": 4.98
+          "word": "mañana.",
+          "start": 0.96,
+          "end": 1.32
         }
       ]
     },
     {
       "id": 1,
-      "start": 4.98,
-      "end": 12.06,
-      "text": "Tu cerebro temiente, te convence de que necesitas más información antes de actuar, pero esa espera es un impuesto culto a tu tiempo y a tu dinero.",
+      "start": 2.08,
+      "end": 5.16,
+      "text": "Tu cerebro está diseñado para posponer, no para ejecutar.",
       "words": [
         {
           "word": "Tu",
-          "start": 4.98,
-          "end": 5.18
+          "start": 2.08,
+          "end": 2.42
         },
         {
           "word": "cerebro",
-          "start": 5.18,
-          "end": 5.52
+          "start": 2.42,
+          "end": 2.74
         },
         {
-          "word": "temiente,",
-          "start": 5.52,
-          "end": 6.04
+          "word": "está",
+          "start": 2.74,
+          "end": 2.98
         },
         {
-          "word": "te",
-          "start": 6.38,
-          "end": 6.48
+          "word": "diseñado",
+          "start": 2.98,
+          "end": 3.42
         },
         {
-          "word": "convence",
-          "start": 6.48,
-          "end": 6.94
+          "word": "para",
+          "start": 3.42,
+          "end": 3.62
         },
         {
-          "word": "de",
-          "start": 6.94,
-          "end": 7.06
+          "word": "posponer,",
+          "start": 3.62,
+          "end": 4.06
         },
         {
-          "word": "que",
-          "start": 7.06,
-          "end": 7.18
+          "word": "no",
+          "start": 4.3,
+          "end": 4.44
         },
         {
-          "word": "necesitas",
-          "start": 7.18,
-          "end": 7.64
+          "word": "para",
+          "start": 4.44,
+          "end": 4.64
         },
         {
-          "word": "más",
-          "start": 7.64,
-          "end": 7.8
-        },
-        {
-          "word": "información",
-          "start": 7.8,
-          "end": 8.34
-        },
-        {
-          "word": "antes",
-          "start": 8.34,
-          "end": 8.64
-        },
-        {
-          "word": "de",
-          "start": 8.64,
-          "end": 8.76
-        },
-        {
-          "word": "actuar,",
-          "start": 8.76,
-          "end": 9.1
-        },
-        {
-          "word": "pero",
-          "start": 9.44,
-          "end": 9.58
-        },
-        {
-          "word": "esa",
-          "start": 9.58,
-          "end": 9.74
-        },
-        {
-          "word": "espera",
-          "start": 9.74,
-          "end": 9.98
-        },
-        {
-          "word": "es",
-          "start": 9.98,
-          "end": 10.12
-        },
-        {
-          "word": "un",
-          "start": 10.12,
-          "end": 10.24
-        },
-        {
-          "word": "impuesto",
-          "start": 10.24,
-          "end": 10.54
-        },
-        {
-          "word": "culto",
-          "start": 10.54,
-          "end": 10.96
-        },
-        {
-          "word": "a",
-          "start": 10.96,
-          "end": 11.04
-        },
-        {
-          "word": "tu",
-          "start": 11.04,
-          "end": 11.1
-        },
-        {
-          "word": "tiempo",
-          "start": 11.1,
-          "end": 11.4
-        },
-        {
-          "word": "y",
-          "start": 11.4,
-          "end": 11.6
-        },
-        {
-          "word": "a",
-          "start": 11.6,
-          "end": 11.68
-        },
-        {
-          "word": "tu",
-          "start": 11.68,
-          "end": 11.8
-        },
-        {
-          "word": "dinero.",
-          "start": 11.8,
-          "end": 12.06
+          "word": "ejecutar.",
+          "start": 4.64,
+          "end": 5.16
         }
       ]
     },
     {
       "id": 2,
-      "start": 12.96,
-      "end": 18.44,
-      "text": "Cuando pospones el inicio, pierdes la energía de la novedad y acumula culpa, lo que te paraliza aún más.",
+      "start": 5.98,
+      "end": 9.46,
+      "text": "Cada vez que aplazas una tarea, tu mente la etiqueta como una amenaza,",
       "words": [
         {
-          "word": "Cuando",
-          "start": 12.96,
-          "end": 13.26
+          "word": "Cada",
+          "start": 5.98,
+          "end": 6.24
         },
         {
-          "word": "pospones",
-          "start": 13.26,
-          "end": 13.7
-        },
-        {
-          "word": "el",
-          "start": 13.7,
-          "end": 13.92
-        },
-        {
-          "word": "inicio,",
-          "start": 13.92,
-          "end": 14.32
-        },
-        {
-          "word": "pierdes",
-          "start": 14.6,
-          "end": 14.86
-        },
-        {
-          "word": "la",
-          "start": 14.86,
-          "end": 15.0
-        },
-        {
-          "word": "energía",
-          "start": 15.0,
-          "end": 15.3
-        },
-        {
-          "word": "de",
-          "start": 15.3,
-          "end": 15.5
-        },
-        {
-          "word": "la",
-          "start": 15.5,
-          "end": 15.6
-        },
-        {
-          "word": "novedad",
-          "start": 15.6,
-          "end": 15.92
-        },
-        {
-          "word": "y",
-          "start": 15.92,
-          "end": 16.12
-        },
-        {
-          "word": "acumula",
-          "start": 16.12,
-          "end": 16.46
-        },
-        {
-          "word": "culpa,",
-          "start": 16.46,
-          "end": 16.88
-        },
-        {
-          "word": "lo",
-          "start": 17.24,
-          "end": 17.34
+          "word": "vez",
+          "start": 6.24,
+          "end": 6.4
         },
         {
           "word": "que",
-          "start": 17.34,
-          "end": 17.48
+          "start": 6.4,
+          "end": 6.56
         },
         {
-          "word": "te",
-          "start": 17.48,
-          "end": 17.6
+          "word": "aplazas",
+          "start": 6.56,
+          "end": 6.88
         },
         {
-          "word": "paraliza",
-          "start": 17.6,
-          "end": 18.02
+          "word": "una",
+          "start": 6.88,
+          "end": 7.08
         },
         {
-          "word": "aún",
-          "start": 18.02,
-          "end": 18.22
+          "word": "tarea,",
+          "start": 7.08,
+          "end": 7.36
         },
         {
-          "word": "más.",
-          "start": 18.22,
-          "end": 18.44
+          "word": "tu",
+          "start": 7.76,
+          "end": 7.84
+        },
+        {
+          "word": "mente",
+          "start": 7.84,
+          "end": 8.0
+        },
+        {
+          "word": "la",
+          "start": 8.0,
+          "end": 8.22
+        },
+        {
+          "word": "etiqueta",
+          "start": 8.22,
+          "end": 8.62
+        },
+        {
+          "word": "como",
+          "start": 8.62,
+          "end": 8.86
+        },
+        {
+          "word": "una",
+          "start": 8.86,
+          "end": 9.04
+        },
+        {
+          "word": "amenaza,",
+          "start": 9.04,
+          "end": 9.46
         }
       ]
     },
     {
       "id": 3,
-      "start": 19.4,
-      "end": 23.22,
-      "text": "La solución no es un mapa de 5 años, sino una prueba de 30 días.",
+      "start": 9.76,
+      "end": 12.64,
+      "text": "generando una ansiedad de fondo que te roba energía todo el día.",
       "words": [
         {
-          "word": "La",
-          "start": 19.4,
-          "end": 19.66
-        },
-        {
-          "word": "solución",
-          "start": 19.66,
-          "end": 20.08
-        },
-        {
-          "word": "no",
-          "start": 20.08,
-          "end": 20.26
-        },
-        {
-          "word": "es",
-          "start": 20.26,
-          "end": 20.42
-        },
-        {
-          "word": "un",
-          "start": 20.42,
-          "end": 20.54
-        },
-        {
-          "word": "mapa",
-          "start": 20.54,
-          "end": 20.66
-        },
-        {
-          "word": "de",
-          "start": 20.66,
-          "end": 20.88
-        },
-        {
-          "word": "5",
-          "start": 20.88,
-          "end": 21.16
-        },
-        {
-          "word": "años,",
-          "start": 21.16,
-          "end": 21.48
-        },
-        {
-          "word": "sino",
-          "start": 21.8,
-          "end": 22.04
+          "word": "generando",
+          "start": 9.76,
+          "end": 10.16
         },
         {
           "word": "una",
-          "start": 22.04,
-          "end": 22.22
+          "start": 10.16,
+          "end": 10.34
         },
         {
-          "word": "prueba",
-          "start": 22.22,
-          "end": 22.4
+          "word": "ansiedad",
+          "start": 10.34,
+          "end": 10.7
         },
         {
           "word": "de",
-          "start": 22.4,
-          "end": 22.6
+          "start": 10.7,
+          "end": 10.86
         },
         {
-          "word": "30",
-          "start": 22.6,
-          "end": 22.9
+          "word": "fondo",
+          "start": 10.86,
+          "end": 11.02
         },
         {
-          "word": "días.",
-          "start": 22.9,
-          "end": 23.22
+          "word": "que",
+          "start": 11.02,
+          "end": 11.26
+        },
+        {
+          "word": "te",
+          "start": 11.26,
+          "end": 11.38
+        },
+        {
+          "word": "roba",
+          "start": 11.38,
+          "end": 11.64
+        },
+        {
+          "word": "energía",
+          "start": 11.64,
+          "end": 11.98
+        },
+        {
+          "word": "todo",
+          "start": 11.98,
+          "end": 12.26
+        },
+        {
+          "word": "el",
+          "start": 12.26,
+          "end": 12.42
+        },
+        {
+          "word": "día.",
+          "start": 12.42,
+          "end": 12.64
         }
       ]
     },
     {
       "id": 4,
-      "start": 24.24,
-      "end": 28.32,
-      "text": "Elige una sola hábito, como leer 10 páginas o caminar 20 minutos al día.",
+      "start": 13.46,
+      "end": 15.1,
+      "text": "Es el costo oculto de la inacción.",
       "words": [
         {
-          "word": "Elige",
-          "start": 24.24,
-          "end": 24.58
+          "word": "Es",
+          "start": 13.46,
+          "end": 13.72
         },
         {
-          "word": "una",
-          "start": 24.58,
-          "end": 24.76
+          "word": "el",
+          "start": 13.72,
+          "end": 13.86
         },
         {
-          "word": "sola",
-          "start": 24.76,
-          "end": 24.98
+          "word": "costo",
+          "start": 13.86,
+          "end": 14.18
         },
         {
-          "word": "hábito,",
-          "start": 24.98,
-          "end": 25.36
+          "word": "oculto",
+          "start": 14.18,
+          "end": 14.6
         },
         {
-          "word": "como",
-          "start": 25.6,
-          "end": 25.78
+          "word": "de",
+          "start": 14.6,
+          "end": 14.68
         },
         {
-          "word": "leer",
-          "start": 25.78,
-          "end": 25.98
+          "word": "la",
+          "start": 14.68,
+          "end": 14.76
         },
         {
-          "word": "10",
-          "start": 25.98,
-          "end": 26.22
-        },
-        {
-          "word": "páginas",
-          "start": 26.22,
-          "end": 26.78
-        },
-        {
-          "word": "o",
-          "start": 26.78,
-          "end": 26.9
-        },
-        {
-          "word": "caminar",
-          "start": 26.9,
-          "end": 27.22
-        },
-        {
-          "word": "20",
-          "start": 27.22,
-          "end": 27.52
-        },
-        {
-          "word": "minutos",
-          "start": 27.52,
-          "end": 27.84
-        },
-        {
-          "word": "al",
-          "start": 27.84,
-          "end": 28.12
-        },
-        {
-          "word": "día.",
-          "start": 28.12,
-          "end": 28.32
+          "word": "inacción.",
+          "start": 14.76,
+          "end": 15.1
         }
       ]
     },
     {
       "id": 5,
-      "start": 29.2,
-      "end": 32.88,
-      "text": "Comprométete hacerlo durante un mes, sin importar como te sientas.",
+      "start": 16.16,
+      "end": 19.24,
+      "text": "La solución no es más fuerza de voluntad, es cambiar el estímulo.",
       "words": [
         {
-          "word": "Comprométete",
-          "start": 29.2,
-          "end": 29.8
+          "word": "La",
+          "start": 16.16,
+          "end": 16.3
         },
         {
-          "word": "hacerlo",
-          "start": 29.8,
-          "end": 30.18
+          "word": "solución",
+          "start": 16.3,
+          "end": 16.72
         },
         {
-          "word": "durante",
-          "start": 30.18,
-          "end": 30.52
+          "word": "no",
+          "start": 16.72,
+          "end": 16.88
         },
         {
-          "word": "un",
-          "start": 30.52,
-          "end": 30.76
+          "word": "es",
+          "start": 16.88,
+          "end": 17.0
         },
         {
-          "word": "mes,",
-          "start": 30.76,
-          "end": 31.0
+          "word": "más",
+          "start": 17.0,
+          "end": 17.18
         },
         {
-          "word": "sin",
-          "start": 31.32,
-          "end": 31.52
+          "word": "fuerza",
+          "start": 17.18,
+          "end": 17.48
         },
         {
-          "word": "importar",
-          "start": 31.52,
-          "end": 31.94
+          "word": "de",
+          "start": 17.48,
+          "end": 17.62
         },
         {
-          "word": "como",
-          "start": 31.94,
-          "end": 32.16
+          "word": "voluntad,",
+          "start": 17.62,
+          "end": 18.06
         },
         {
-          "word": "te",
-          "start": 32.16,
-          "end": 32.32
+          "word": "es",
+          "start": 18.26,
+          "end": 18.36
         },
         {
-          "word": "sientas.",
-          "start": 32.32,
-          "end": 32.88
+          "word": "cambiar",
+          "start": 18.36,
+          "end": 18.64
+        },
+        {
+          "word": "el",
+          "start": 18.64,
+          "end": 18.8
+        },
+        {
+          "word": "estímulo.",
+          "start": 18.8,
+          "end": 19.24
         }
       ]
     },
     {
       "id": 6,
-      "start": 33.76,
-      "end": 36.2,
-      "text": "No busques perfección, busca consistencia.",
+      "start": 20.04,
+      "end": 23.36,
+      "text": "En lugar de esperar a tener ganas, usa la regla de los tres segundos.",
       "words": [
         {
-          "word": "No",
-          "start": 33.76,
-          "end": 33.96
+          "word": "En",
+          "start": 20.04,
+          "end": 20.32
         },
         {
-          "word": "busques",
-          "start": 33.96,
-          "end": 34.26
+          "word": "lugar",
+          "start": 20.32,
+          "end": 20.52
         },
         {
-          "word": "perfección,",
-          "start": 34.26,
-          "end": 34.88
+          "word": "de",
+          "start": 20.52,
+          "end": 20.7
         },
         {
-          "word": "busca",
-          "start": 35.24,
-          "end": 35.42
+          "word": "esperar",
+          "start": 20.7,
+          "end": 20.94
         },
         {
-          "word": "consistencia.",
-          "start": 35.42,
-          "end": 36.2
+          "word": "a",
+          "start": 20.94,
+          "end": 21.06
+        },
+        {
+          "word": "tener",
+          "start": 21.06,
+          "end": 21.24
+        },
+        {
+          "word": "ganas,",
+          "start": 21.24,
+          "end": 21.7
+        },
+        {
+          "word": "usa",
+          "start": 21.9,
+          "end": 22.08
+        },
+        {
+          "word": "la",
+          "start": 22.08,
+          "end": 22.24
+        },
+        {
+          "word": "regla",
+          "start": 22.24,
+          "end": 22.5
+        },
+        {
+          "word": "de",
+          "start": 22.5,
+          "end": 22.62
+        },
+        {
+          "word": "los",
+          "start": 22.62,
+          "end": 22.76
+        },
+        {
+          "word": "tres",
+          "start": 22.76,
+          "end": 22.96
+        },
+        {
+          "word": "segundos.",
+          "start": 22.96,
+          "end": 23.36
         }
       ]
     },
     {
       "id": 7,
-      "start": 37.06,
-      "end": 42.32,
-      "text": "Al final de esos 30 días, tendrás datos reales sobre que funciona para ti, no teorías vacías.",
+      "start": 24.34,
+      "end": 29.62,
+      "text": "Cuando identifique su una tarea pequeña, cuenta 3, 2, 1 y actúa antes de que tu mente racional",
       "words": [
         {
-          "word": "Al",
-          "start": 37.06,
-          "end": 37.26
+          "word": "Cuando",
+          "start": 24.34,
+          "end": 24.68
         },
         {
-          "word": "final",
-          "start": 37.26,
-          "end": 37.5
+          "word": "identifique",
+          "start": 24.68,
+          "end": 25.18
+        },
+        {
+          "word": "su",
+          "start": 25.18,
+          "end": 25.4
+        },
+        {
+          "word": "una",
+          "start": 25.4,
+          "end": 25.52
+        },
+        {
+          "word": "tarea",
+          "start": 25.52,
+          "end": 25.7
+        },
+        {
+          "word": "pequeña,",
+          "start": 25.7,
+          "end": 26.16
+        },
+        {
+          "word": "cuenta",
+          "start": 26.44,
+          "end": 26.58
+        },
+        {
+          "word": "3,",
+          "start": 26.58,
+          "end": 26.92
+        },
+        {
+          "word": "2,",
+          "start": 27.18,
+          "end": 27.38
+        },
+        {
+          "word": "1",
+          "start": 27.7,
+          "end": 27.92
+        },
+        {
+          "word": "y",
+          "start": 27.92,
+          "end": 28.06
+        },
+        {
+          "word": "actúa",
+          "start": 28.06,
+          "end": 28.36
+        },
+        {
+          "word": "antes",
+          "start": 28.36,
+          "end": 28.64
         },
         {
           "word": "de",
-          "start": 37.5,
-          "end": 37.68
-        },
-        {
-          "word": "esos",
-          "start": 37.68,
-          "end": 37.84
-        },
-        {
-          "word": "30",
-          "start": 37.84,
-          "end": 38.14
-        },
-        {
-          "word": "días,",
-          "start": 38.14,
-          "end": 38.58
-        },
-        {
-          "word": "tendrás",
-          "start": 38.98,
-          "end": 39.24
-        },
-        {
-          "word": "datos",
-          "start": 39.24,
-          "end": 39.54
-        },
-        {
-          "word": "reales",
-          "start": 39.54,
-          "end": 39.96
-        },
-        {
-          "word": "sobre",
-          "start": 39.96,
-          "end": 40.1
+          "start": 28.64,
+          "end": 28.74
         },
         {
           "word": "que",
-          "start": 40.1,
-          "end": 40.26
+          "start": 28.74,
+          "end": 28.86
         },
         {
-          "word": "funciona",
-          "start": 40.26,
-          "end": 40.64
+          "word": "tu",
+          "start": 28.86,
+          "end": 28.98
         },
         {
-          "word": "para",
-          "start": 40.64,
-          "end": 40.92
+          "word": "mente",
+          "start": 28.98,
+          "end": 29.14
         },
         {
-          "word": "ti,",
-          "start": 40.92,
-          "end": 41.12
-        },
-        {
-          "word": "no",
-          "start": 41.44,
-          "end": 41.52
-        },
-        {
-          "word": "teorías",
-          "start": 41.52,
-          "end": 41.88
-        },
-        {
-          "word": "vacías.",
-          "start": 41.88,
-          "end": 42.32
+          "word": "racional",
+          "start": 29.14,
+          "end": 29.62
         }
       ]
     },
     {
       "id": 8,
-      "start": 43.36,
-      "end": 45.58,
-      "text": "La acción genera clareza, no al revés.",
+      "start": 29.62,
+      "end": 30.78,
+      "text": "encuentre una excusa.",
       "words": [
         {
-          "word": "La",
-          "start": 43.36,
-          "end": 43.52
+          "word": "encuentre",
+          "start": 29.62,
+          "end": 30.1
         },
         {
-          "word": "acción",
-          "start": 43.52,
-          "end": 43.76
+          "word": "una",
+          "start": 30.1,
+          "end": 30.24
         },
         {
-          "word": "genera",
-          "start": 43.76,
-          "end": 44.16
-        },
-        {
-          "word": "clareza,",
-          "start": 44.16,
-          "end": 44.64
-        },
-        {
-          "word": "no",
-          "start": 44.86,
-          "end": 45.02
-        },
-        {
-          "word": "al",
-          "start": 45.02,
-          "end": 45.16
-        },
-        {
-          "word": "revés.",
-          "start": 45.16,
-          "end": 45.58
+          "word": "excusa.",
+          "start": 30.24,
+          "end": 30.78
         }
       ]
     },
     {
       "id": 9,
-      "start": 46.44,
-      "end": 50.9,
-      "text": "Cada día que esperas a tener el plan ideal, estás eligiendo la comodidad sobre el crecimiento.",
+      "start": 31.74,
+      "end": 34.6,
+      "text": "No pienses en el resultado, solo en el movimiento inicial.",
       "words": [
         {
-          "word": "Cada",
-          "start": 46.44,
-          "end": 46.74
+          "word": "No",
+          "start": 31.5,
+          "end": 31.76
         },
         {
-          "word": "día",
-          "start": 46.74,
-          "end": 46.94
+          "word": "pienses",
+          "start": 31.76,
+          "end": 32.12
         },
         {
-          "word": "que",
-          "start": 46.94,
-          "end": 47.12
-        },
-        {
-          "word": "esperas",
-          "start": 47.12,
-          "end": 47.44
-        },
-        {
-          "word": "a",
-          "start": 47.44,
-          "end": 47.56
-        },
-        {
-          "word": "tener",
-          "start": 47.56,
-          "end": 47.74
+          "word": "en",
+          "start": 32.12,
+          "end": 32.3
         },
         {
           "word": "el",
-          "start": 47.74,
-          "end": 47.92
+          "start": 32.3,
+          "end": 32.42
         },
         {
-          "word": "plan",
-          "start": 47.92,
-          "end": 48.08
+          "word": "resultado,",
+          "start": 32.42,
+          "end": 32.84
         },
         {
-          "word": "ideal,",
-          "start": 48.08,
-          "end": 48.44
+          "word": "solo",
+          "start": 33.3,
+          "end": 33.54
         },
         {
-          "word": "estás",
-          "start": 48.7,
-          "end": 48.9
-        },
-        {
-          "word": "eligiendo",
-          "start": 48.9,
-          "end": 49.36
-        },
-        {
-          "word": "la",
-          "start": 49.36,
-          "end": 49.5
-        },
-        {
-          "word": "comodidad",
-          "start": 49.5,
-          "end": 49.94
-        },
-        {
-          "word": "sobre",
-          "start": 49.94,
-          "end": 50.24
+          "word": "en",
+          "start": 33.54,
+          "end": 33.68
         },
         {
           "word": "el",
-          "start": 50.24,
-          "end": 50.38
+          "start": 33.68,
+          "end": 33.78
         },
         {
-          "word": "crecimiento.",
-          "start": 50.38,
-          "end": 50.9
+          "word": "movimiento",
+          "start": 33.78,
+          "end": 34.08
+        },
+        {
+          "word": "inicial.",
+          "start": 34.08,
+          "end": 34.6
         }
       ]
     },
     {
       "id": 10,
-      "start": 51.76,
-      "end": 54.72,
-      "text": "Hoy mismo, define esa única acción pequeña y afla.",
+      "start": 35.56,
+      "end": 39.3,
+      "text": "Si necesitas enviar un correo, no lo redactes perfecto, solo abrelo.",
       "words": [
         {
-          "word": "Hoy",
-          "start": 51.76,
-          "end": 52.06
+          "word": "Si",
+          "start": 35.56,
+          "end": 35.74
         },
         {
-          "word": "mismo,",
-          "start": 52.06,
-          "end": 52.4
+          "word": "necesitas",
+          "start": 35.74,
+          "end": 36.22
         },
         {
-          "word": "define",
-          "start": 52.72,
-          "end": 53.04
+          "word": "enviar",
+          "start": 36.22,
+          "end": 36.52
         },
         {
-          "word": "esa",
-          "start": 53.04,
-          "end": 53.28
+          "word": "un",
+          "start": 36.52,
+          "end": 36.66
         },
         {
-          "word": "única",
-          "start": 53.28,
-          "end": 53.5
+          "word": "correo,",
+          "start": 36.66,
+          "end": 37.04
         },
         {
-          "word": "acción",
-          "start": 53.5,
-          "end": 53.82
+          "word": "no",
+          "start": 37.32,
+          "end": 37.42
         },
         {
-          "word": "pequeña",
-          "start": 53.82,
-          "end": 54.16
+          "word": "lo",
+          "start": 37.42,
+          "end": 37.54
         },
         {
-          "word": "y",
-          "start": 54.16,
-          "end": 54.42
+          "word": "redactes",
+          "start": 37.54,
+          "end": 37.96
         },
         {
-          "word": "afla.",
-          "start": 54.42,
-          "end": 54.72
+          "word": "perfecto,",
+          "start": 37.96,
+          "end": 38.48
+        },
+        {
+          "word": "solo",
+          "start": 38.7,
+          "end": 38.88
+        },
+        {
+          "word": "abrelo.",
+          "start": 38.88,
+          "end": 39.3
         }
       ]
     },
     {
       "id": 11,
-      "start": 55.72,
-      "end": 56.16,
-      "text": "No mañana.",
+      "start": 40.24,
+      "end": 43.44,
+      "text": "Si tienes que limpiar, no limpie todo, solo lava un plato.",
       "words": [
         {
-          "word": "No",
-          "start": 55.5,
-          "end": 55.78
+          "word": "Si",
+          "start": 40.24,
+          "end": 40.38
         },
         {
-          "word": "mañana.",
-          "start": 55.78,
-          "end": 56.16
+          "word": "tienes",
+          "start": 40.38,
+          "end": 40.62
+        },
+        {
+          "word": "que",
+          "start": 40.62,
+          "end": 40.84
+        },
+        {
+          "word": "limpiar,",
+          "start": 40.84,
+          "end": 41.26
+        },
+        {
+          "word": "no",
+          "start": 41.48,
+          "end": 41.58
+        },
+        {
+          "word": "limpie",
+          "start": 41.58,
+          "end": 41.86
+        },
+        {
+          "word": "todo,",
+          "start": 41.86,
+          "end": 42.12
+        },
+        {
+          "word": "solo",
+          "start": 42.54,
+          "end": 42.76
+        },
+        {
+          "word": "lava",
+          "start": 42.76,
+          "end": 42.98
+        },
+        {
+          "word": "un",
+          "start": 42.98,
+          "end": 43.12
+        },
+        {
+          "word": "plato.",
+          "start": 43.12,
+          "end": 43.44
         }
       ]
     },
     {
       "id": 12,
-      "start": 56.8,
-      "end": 60.94,
-      "text": "Ese pequeño movimiento rompe la inercia y protege tu inversión en tu propio futuro.",
+      "start": 44.3,
+      "end": 47.84,
+      "text": "A romper la inercia, la dopamina de la acción supera al miedo de la tarea.",
       "words": [
         {
-          "word": "Ese",
-          "start": 56.8,
-          "end": 57.36
+          "word": "A",
+          "start": 44.3,
+          "end": 44.5
         },
         {
-          "word": "pequeño",
-          "start": 57.36,
-          "end": 57.64
-        },
-        {
-          "word": "movimiento",
-          "start": 57.64,
-          "end": 58.08
-        },
-        {
-          "word": "rompe",
-          "start": 58.08,
-          "end": 58.54
+          "word": "romper",
+          "start": 44.5,
+          "end": 44.8
         },
         {
           "word": "la",
-          "start": 58.54,
-          "end": 58.66
+          "start": 44.8,
+          "end": 44.96
         },
         {
-          "word": "inercia",
-          "start": 58.66,
-          "end": 59.0
+          "word": "inercia,",
+          "start": 44.96,
+          "end": 45.34
         },
         {
-          "word": "y",
-          "start": 59.0,
-          "end": 59.14
+          "word": "la",
+          "start": 45.64,
+          "end": 45.74
         },
         {
-          "word": "protege",
-          "start": 59.14,
-          "end": 59.5
+          "word": "dopamina",
+          "start": 45.74,
+          "end": 46.14
         },
         {
-          "word": "tu",
-          "start": 59.5,
-          "end": 59.66
+          "word": "de",
+          "start": 46.14,
+          "end": 46.28
         },
         {
-          "word": "inversión",
-          "start": 59.66,
-          "end": 60.04
+          "word": "la",
+          "start": 46.28,
+          "end": 46.34
         },
         {
-          "word": "en",
-          "start": 60.04,
-          "end": 60.18
+          "word": "acción",
+          "start": 46.34,
+          "end": 46.6
         },
         {
-          "word": "tu",
-          "start": 60.18,
-          "end": 60.3
+          "word": "supera",
+          "start": 46.6,
+          "end": 47.04
         },
         {
-          "word": "propio",
-          "start": 60.3,
-          "end": 60.6
+          "word": "al",
+          "start": 47.04,
+          "end": 47.14
         },
         {
-          "word": "futuro.",
-          "start": 60.6,
-          "end": 60.94
+          "word": "miedo",
+          "start": 47.14,
+          "end": 47.28
+        },
+        {
+          "word": "de",
+          "start": 47.28,
+          "end": 47.48
+        },
+        {
+          "word": "la",
+          "start": 47.48,
+          "end": 47.58
+        },
+        {
+          "word": "tarea.",
+          "start": 47.58,
+          "end": 47.84
         }
       ]
     },
     {
       "id": 13,
-      "start": 61.8,
-      "end": 65.24,
-      "text": "Este es solo el primer paso de un sistema completo para dominar tu vida.",
+      "start": 48.8,
+      "end": 52.42,
+      "text": "Esto libera espacio mental y te permite enfocarte en lo que realmente importa.",
       "words": [
         {
-          "word": "Este",
-          "start": 61.8,
-          "end": 62.14
+          "word": "Esto",
+          "start": 48.8,
+          "end": 49.14
         },
         {
-          "word": "es",
-          "start": 62.14,
-          "end": 62.28
+          "word": "libera",
+          "start": 49.14,
+          "end": 49.48
         },
         {
-          "word": "solo",
-          "start": 62.28,
-          "end": 62.48
+          "word": "espacio",
+          "start": 49.48,
+          "end": 49.74
         },
         {
-          "word": "el",
-          "start": 62.48,
-          "end": 62.64
+          "word": "mental",
+          "start": 49.74,
+          "end": 50.1
         },
         {
-          "word": "primer",
-          "start": 62.64,
-          "end": 62.84
+          "word": "y",
+          "start": 50.1,
+          "end": 50.28
         },
         {
-          "word": "paso",
-          "start": 62.84,
-          "end": 63.16
+          "word": "te",
+          "start": 50.28,
+          "end": 50.36
         },
         {
-          "word": "de",
-          "start": 63.16,
-          "end": 63.32
+          "word": "permite",
+          "start": 50.36,
+          "end": 50.64
         },
         {
-          "word": "un",
-          "start": 63.32,
-          "end": 63.42
+          "word": "enfocarte",
+          "start": 50.64,
+          "end": 51.22
         },
         {
-          "word": "sistema",
-          "start": 63.42,
-          "end": 63.7
+          "word": "en",
+          "start": 51.22,
+          "end": 51.36
         },
         {
-          "word": "completo",
-          "start": 63.7,
-          "end": 64.18
+          "word": "lo",
+          "start": 51.36,
+          "end": 51.44
         },
         {
-          "word": "para",
-          "start": 64.18,
-          "end": 64.48
+          "word": "que",
+          "start": 51.44,
+          "end": 51.56
         },
         {
-          "word": "dominar",
-          "start": 64.48,
-          "end": 64.76
+          "word": "realmente",
+          "start": 51.56,
+          "end": 51.92
         },
         {
-          "word": "tu",
-          "start": 64.76,
-          "end": 64.98
-        },
-        {
-          "word": "vida.",
-          "start": 64.98,
-          "end": 65.24
+          "word": "importa.",
+          "start": 51.92,
+          "end": 52.42
         }
       ]
     },
     {
       "id": 14,
-      "start": 66.1,
-      "end": 71.72,
-      "text": "Encuentra el libro hábitos exitosos en el enlace de mi perfil para aprender a construir tu estructura de éxito paso a paso.",
+      "start": 53.38,
+      "end": 56.06,
+      "text": "No se trata de hacer más, se trata de empezar antes.",
       "words": [
         {
-          "word": "Encuentra",
-          "start": 66.1,
-          "end": 66.66
+          "word": "No",
+          "start": 53.38,
+          "end": 53.54
         },
         {
-          "word": "el",
-          "start": 66.66,
-          "end": 66.78
+          "word": "se",
+          "start": 53.54,
+          "end": 53.68
         },
         {
-          "word": "libro",
-          "start": 66.78,
-          "end": 66.94
-        },
-        {
-          "word": "hábitos",
-          "start": 66.94,
-          "end": 67.36
-        },
-        {
-          "word": "exitosos",
-          "start": 67.36,
-          "end": 67.76
-        },
-        {
-          "word": "en",
-          "start": 67.76,
-          "end": 67.98
-        },
-        {
-          "word": "el",
-          "start": 67.98,
-          "end": 68.1
-        },
-        {
-          "word": "enlace",
-          "start": 68.1,
-          "end": 68.38
+          "word": "trata",
+          "start": 53.68,
+          "end": 53.92
         },
         {
           "word": "de",
-          "start": 68.38,
-          "end": 68.54
+          "start": 53.92,
+          "end": 54.06
         },
         {
-          "word": "mi",
-          "start": 68.54,
-          "end": 68.64
+          "word": "hacer",
+          "start": 54.06,
+          "end": 54.24
         },
         {
-          "word": "perfil",
-          "start": 68.64,
-          "end": 69.0
+          "word": "más,",
+          "start": 54.24,
+          "end": 54.48
+        },
+        {
+          "word": "se",
+          "start": 54.92,
+          "end": 55.04
+        },
+        {
+          "word": "trata",
+          "start": 55.04,
+          "end": 55.28
+        },
+        {
+          "word": "de",
+          "start": 55.28,
+          "end": 55.44
+        },
+        {
+          "word": "empezar",
+          "start": 55.44,
+          "end": 55.72
+        },
+        {
+          "word": "antes.",
+          "start": 55.72,
+          "end": 56.06
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 56.66,
+      "end": 60.54,
+      "text": "Tu futuro depende de lo que haga soy, no de lo que planeas para el futuro.",
+      "words": [
+        {
+          "word": "Tu",
+          "start": 56.66,
+          "end": 57.22
+        },
+        {
+          "word": "futuro",
+          "start": 57.22,
+          "end": 57.52
+        },
+        {
+          "word": "depende",
+          "start": 57.52,
+          "end": 57.8
+        },
+        {
+          "word": "de",
+          "start": 57.8,
+          "end": 58.08
+        },
+        {
+          "word": "lo",
+          "start": 58.08,
+          "end": 58.18
+        },
+        {
+          "word": "que",
+          "start": 58.18,
+          "end": 58.3
+        },
+        {
+          "word": "haga",
+          "start": 58.3,
+          "end": 58.46
+        },
+        {
+          "word": "soy,",
+          "start": 58.46,
+          "end": 58.76
+        },
+        {
+          "word": "no",
+          "start": 59.02,
+          "end": 59.18
+        },
+        {
+          "word": "de",
+          "start": 59.18,
+          "end": 59.3
+        },
+        {
+          "word": "lo",
+          "start": 59.3,
+          "end": 59.38
+        },
+        {
+          "word": "que",
+          "start": 59.38,
+          "end": 59.5
+        },
+        {
+          "word": "planeas",
+          "start": 59.5,
+          "end": 59.94
         },
         {
           "word": "para",
-          "start": 69.0,
-          "end": 69.2
+          "start": 59.94,
+          "end": 60.12
         },
         {
-          "word": "aprender",
-          "start": 69.2,
-          "end": 69.5
+          "word": "el",
+          "start": 60.12,
+          "end": 60.24
         },
         {
-          "word": "a",
-          "start": 69.5,
-          "end": 69.6
+          "word": "futuro.",
+          "start": 60.24,
+          "end": 60.54
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 61.4,
+      "end": 65.36,
+      "text": "Este es solo un fragmento de un sistema completo para dominar tu tiempo y tu dinero.",
+      "words": [
+        {
+          "word": "Este",
+          "start": 61.4,
+          "end": 61.76
         },
         {
-          "word": "construir",
-          "start": 69.6,
-          "end": 70.02
+          "word": "es",
+          "start": 61.76,
+          "end": 61.96
         },
         {
-          "word": "tu",
-          "start": 70.02,
-          "end": 70.22
+          "word": "solo",
+          "start": 61.96,
+          "end": 62.08
         },
         {
-          "word": "estructura",
-          "start": 70.22,
-          "end": 70.68
+          "word": "un",
+          "start": 62.08,
+          "end": 62.24
+        },
+        {
+          "word": "fragmento",
+          "start": 62.24,
+          "end": 62.72
         },
         {
           "word": "de",
-          "start": 70.68,
-          "end": 70.82
+          "start": 62.72,
+          "end": 62.82
         },
         {
-          "word": "éxito",
-          "start": 70.82,
-          "end": 71.12
+          "word": "un",
+          "start": 62.82,
+          "end": 62.92
         },
         {
-          "word": "paso",
-          "start": 71.12,
-          "end": 71.36
+          "word": "sistema",
+          "start": 62.92,
+          "end": 63.2
         },
         {
-          "word": "a",
-          "start": 71.36,
+          "word": "completo",
+          "start": 63.2,
+          "end": 63.68
+        },
+        {
+          "word": "para",
+          "start": 63.68,
+          "end": 63.98
+        },
+        {
+          "word": "dominar",
+          "start": 63.98,
+          "end": 64.32
+        },
+        {
+          "word": "tu",
+          "start": 64.32,
+          "end": 64.5
+        },
+        {
+          "word": "tiempo",
+          "start": 64.5,
+          "end": 64.8
+        },
+        {
+          "word": "y",
+          "start": 64.8,
+          "end": 64.96
+        },
+        {
+          "word": "tu",
+          "start": 64.96,
+          "end": 65.08
+        },
+        {
+          "word": "dinero.",
+          "start": 65.08,
+          "end": 65.36
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 66.28,
+      "end": 69.8,
+      "text": "El método detallado y ordenado están en libro hábitos exitosos.",
+      "words": [
+        {
+          "word": "El",
+          "start": 66.28,
+          "end": 66.54
+        },
+        {
+          "word": "método",
+          "start": 66.54,
+          "end": 66.84
+        },
+        {
+          "word": "detallado",
+          "start": 66.84,
+          "end": 67.42
+        },
+        {
+          "word": "y",
+          "start": 67.42,
+          "end": 67.6
+        },
+        {
+          "word": "ordenado",
+          "start": 67.6,
+          "end": 68.06
+        },
+        {
+          "word": "están",
+          "start": 68.06,
+          "end": 68.42
+        },
+        {
+          "word": "en",
+          "start": 68.42,
+          "end": 68.6
+        },
+        {
+          "word": "libro",
+          "start": 68.6,
+          "end": 68.86
+        },
+        {
+          "word": "hábitos",
+          "start": 68.86,
+          "end": 69.28
+        },
+        {
+          "word": "exitosos.",
+          "start": 69.28,
+          "end": 69.8
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 70.76,
+      "end": 74.0,
+      "text": "Búscalo en el enlace de mi perfil y aplica esta regla hoy mismo.",
+      "words": [
+        {
+          "word": "Búscalo",
+          "start": 70.76,
+          "end": 71.28
+        },
+        {
+          "word": "en",
+          "start": 71.28,
+          "end": 71.4
+        },
+        {
+          "word": "el",
+          "start": 71.4,
           "end": 71.52
         },
         {
-          "word": "paso.",
+          "word": "enlace",
           "start": 71.52,
-          "end": 71.72
+          "end": 71.8
+        },
+        {
+          "word": "de",
+          "start": 71.8,
+          "end": 71.96
+        },
+        {
+          "word": "mi",
+          "start": 71.96,
+          "end": 72.06
+        },
+        {
+          "word": "perfil",
+          "start": 72.06,
+          "end": 72.44
+        },
+        {
+          "word": "y",
+          "start": 72.44,
+          "end": 72.58
+        },
+        {
+          "word": "aplica",
+          "start": 72.58,
+          "end": 72.92
+        },
+        {
+          "word": "esta",
+          "start": 72.92,
+          "end": 73.22
+        },
+        {
+          "word": "regla",
+          "start": 73.22,
+          "end": 73.52
+        },
+        {
+          "word": "hoy",
+          "start": 73.52,
+          "end": 73.66
+        },
+        {
+          "word": "mismo.",
+          "start": 73.66,
+          "end": 74.0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "start": 74.82,
+      "end": 75.98,
+      "text": "No te quedes a medias.",
+      "words": [
+        {
+          "word": "No",
+          "start": 74.82,
+          "end": 75.04
+        },
+        {
+          "word": "te",
+          "start": 75.04,
+          "end": 75.18
+        },
+        {
+          "word": "quedes",
+          "start": 75.18,
+          "end": 75.52
+        },
+        {
+          "word": "a",
+          "start": 75.52,
+          "end": 75.6
+        },
+        {
+          "word": "medias.",
+          "start": 75.6,
+          "end": 75.98
         }
       ]
     }
