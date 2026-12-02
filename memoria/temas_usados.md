@@ -32,3 +32,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-02 10:30 UTC] **La trampa del mínimo esfuerzo diario**: Aplicar la regla de la exposición mínima para vencer la resistencia inicial y establecer hábitos consistentes que mejoren la salud y el ahorro.
 - [2026-12-02 12:12 UTC] **El costo de la espera**: Aplicar la regla de los 3 segundos para eliminar la procrastinación microscópica y recuperar tiempo productivo diario.
 - [2026-12-02 12:31 UTC] **El hábito de la regla de 2 minutos**: Aplicar la regla de los 2 minutos para ejecutar tareas inmediatas y evitar la acumulación de pendientes.
+- [2026-12-02 13:10 UTC] **La trampa del domingo por la noche**: Implementar el protocolo de cierre del fin de semana para prevenir la ansiedad de inicio y asegurar el cumplimiento de metas semanales.
