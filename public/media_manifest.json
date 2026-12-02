@@ -1,9 +1,4 @@
 {
   "duracion_corte_seg": 2.8,
-  "items": [
-    {
-      "tipo": "imagen",
-      "archivo": "dibujos_ia/dibujo_0.jpg"
-    }
-  ]
+  "items": []
 }
