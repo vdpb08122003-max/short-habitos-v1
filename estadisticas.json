@@ -204,6 +204,19 @@
       "vistas": null,
       "retencion_pct": null,
       "completado_pct": null
+    },
+    {
+      "fecha_utc": "2026-12-02T02:01:07.465628+00:00",
+      "titulo": "Tu sueldo no es tuyo hasta que lo toques",
+      "resultados_publicacion": {
+        "youtube_shorts": "publicado (id=jFKqUclsN8k)",
+        "instagram_reels": "omitido (faltan IG_USER_ID / IG_ACCESS_TOKEN / IG_VIDEO_PUBLIC_URL)",
+        "facebook_page": "omitido (faltan FB_PAGE_ID / FB_PAGE_TOKEN / IG_VIDEO_PUBLIC_URL)",
+        "tiktok": "omitido (falta TIKTOK_ACCESS_TOKEN)"
+      },
+      "vistas": null,
+      "retencion_pct": null,
+      "completado_pct": null
     }
   ],
   "notas_rendimiento": "Sin estadísticas cargadas todavía; priorizar ganchos de alto contraste, ejemplos prácticos y retención temprana."
