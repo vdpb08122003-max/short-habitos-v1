@@ -125,8 +125,12 @@ def subir_youtube(video_path: Path, titulo: str, descripcion: str) -> str:
         },
         method="POST",
     )
-    with urllib.request.urlopen(req_up, timeout=180) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
+    try:
+      with urllib.request.urlopen(req_up, timeout=180) as resp:
+          res = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        detalle = e.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"YT HTTP {e.code}: {detalle}") from e
         return f"publicado (id={res.get('id', 'ok')})"
 
 
