@@ -36,3 +36,4 @@
 - [2026-12-02 13:34 UTC] `La trampa del gasto fantasma` | Voz: `es-AR-TomasNeural` | Duración: 72.28s | Auditoría: Duracion: 73.15s | Actividad de voz: 66.0%
 - [2026-12-02 13:56 UTC] `El error de la identidad que te empobrece` | Voz: `es-AR-TomasNeural` | Duración: 68.50s | Auditoría: Duracion: 69.43s | Actividad de voz: 69.9%
 - [2026-12-02 14:05 UTC] `El hábito de la regla del 50/25 que libera tu dinero` | Voz: `es-AR-TomasNeural` | Duración: 93.98s | Auditoría: Duracion: 95.02s | Actividad de voz: 66.1%
+- [2026-12-02 14:30 UTC] `El impuesto del caos` | Voz: `es-AR-TomasNeural` | Duración: 58.50s | Auditoría: Duracion: 59.40s | Actividad de voz: 66.6%
