@@ -3,15 +3,23 @@
   "items": [
     {
       "tipo": "imagen",
-      "archivo": "openverse/running_shoes_next_to_front_door_3.jpg"
+      "archivo": "dibujos_ia/dibujo_0.jpg"
     },
     {
       "tipo": "imagen",
-      "archivo": "openverse/running_shoes_next_to_front_door_2.jpg"
+      "archivo": "openverse/writing_goals_notebook_planning_5.jpg"
     },
     {
       "tipo": "imagen",
-      "archivo": "openverse/running_shoes_next_to_front_door_1.jpg"
+      "archivo": "openverse/writing_goals_notebook_planning_3.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/writing_goals_notebook_planning_4.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/writing_goals_notebook_planning_1.jpg"
     }
   ]
 }
