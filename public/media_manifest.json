@@ -1,4 +1,9 @@
 {
   "duracion_corte_seg": 2.8,
-  "items": []
+  "items": [
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/savings_jar_with_coins_on_desk_1.jpg"
+    }
+  ]
 }
