@@ -309,7 +309,7 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
       case 'tag': {
         return (
           <>
-            <path d="M420 800 L600 800 L720 920 L600 1040 L420 1040 Z" />
+            <path d="M420 800 L600 800 L720 920 L600 1040 L420 1040 Z" fill={`${color}14`} />
             <circle cx="485" cy="865" r="16" fill={`${color}44`} stroke="none" />
             <path d="M520 918 H640" />
           </>
@@ -318,7 +318,7 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
       case 'checklist': {
         return (
           <>
-            <rect x="420" y="760" width="240" height="300" rx="20" />
+            <rect x="420" y="760" width="240" height="300" rx="20" fill={`${color}12`} />
             <rect x="510" y="736" width="60" height="42" rx="14" fill="#1b1f2e" />
             <path d="M460 850 l14 14 26 -30" strokeWidth={9} />
             <path d="M520 864 H620" strokeWidth={6} />
@@ -351,7 +351,7 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
       case 'book': {
         return (
           <>
-            <path d="M540 800 Q470 772 400 800 V1058 Q470 1030 540 1062 Q610 1030 680 1058 V800 Q610 772 540 800 Z" />
+            <path d="M540 800 Q470 772 400 800 V1058 Q470 1030 540 1062 Q610 1030 680 1058 V800 Q610 772 540 800 Z" fill={`${color}14`} />
             <path d="M540 800 V1062" />
             <path d="M432 870 H505 M432 912 H505 M575 870 H648 M575 912 H648" strokeWidth={7} />
             <path d="M470 984 l26 26 60 -70" strokeWidth={12} />
@@ -361,7 +361,7 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
       case 'calendar': {
         return (
           <>
-            <rect x="400" y="800" width="280" height="250" rx="22" />
+            <rect x="400" y="800" width="280" height="250" rx="22" fill={`${color}12`} />
             <path d="M400 880 H680 M466 768 V820 M614 768 V820" />
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <rect
@@ -384,7 +384,15 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
   };
 
   return (
-    <g opacity={1} transform={base}>
+    <g
+      opacity={op}
+      transform={base}
+      fill="none"
+      stroke={color}
+      strokeWidth={8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <defs>
         <filter id="soft"><feGaussianBlur stdDeviation="8" /></filter>
       </defs>
@@ -458,7 +466,7 @@ const Captions = ({seconds, frame, pal}: {seconds: number; frame: number; pal: P
                 fontSize: font,
                 fontWeight: on ? 900 : 700,
                 letterSpacing: '-0.5px',
-                color: on ? '#fff' : seconds >= w.start ? `rgba(255,255,255,0.72)` : `rgba(255,255,255,0.42)`,
+                color: on ? pal.accent : seconds >= w.start ? `rgba(255,255,255,0.92)` : `rgba(255,255,255,0.55)`, textShadow: '0 2px 10px rgba(0,0,0,0.85)',
                 paddingBottom: 5,
               }}
             >
@@ -684,7 +692,7 @@ export const Short: React.FC = () => {
         <div style={{fontSize: 16, fontWeight: 900, letterSpacing: 5, color: pal.accent, marginBottom: 12, textTransform: 'uppercase'}}>
           {scene.kicker}
         </div>
-        <div style={{fontFamily: FONTS.display, fontSize: 48, fontWeight: 900, letterSpacing: 1.2, color: pal.text, lineHeight: 1.06, padding: '0 80px'}}>
+        <div style={{fontFamily: FONTS.display, fontSize: 54, fontWeight: 900, letterSpacing: 1.0, color: pal.text, lineHeight: 1.08, padding: '0 64px', textShadow: '0 4px 20px rgba(0,0,0,0.75)'}}>
           {scene.headline}
         </div>
       </div>

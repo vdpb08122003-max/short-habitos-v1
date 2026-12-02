@@ -569,8 +569,24 @@ def preparar_medios_mixtos(data, imgs_openverse):
     if imgs_openverse:
         ov = list(imgs_openverse)
         rng.shuffle(ov)
-        for p in ov[:4]:
-            extras.append(f"openverse/{os.path.basename(p)}")
+        seen_groups = set()
+        deferred = []
+        for path_item in ov:
+            base_name = os.path.splitext(os.path.basename(path_item))[0]
+            group_key = re.sub(r"[ _-]\d+$", "", base_name).lower()
+            rel_path = f"openverse/{os.path.basename(path_item)}"
+            if group_key not in seen_groups:
+                seen_groups.add(group_key)
+                extras.append(rel_path)
+            else:
+                deferred.append(rel_path)
+            if len(extras) >= 4:
+                break
+        for rel_path in deferred:
+            if len(extras) >= 4:
+                break
+            if rel_path not in extras:
+                extras.append(rel_path)
 
     items = []
     n_max = max(len(videos_rel), len(dibujos_rel), len(extras))
