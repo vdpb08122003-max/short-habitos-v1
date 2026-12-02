@@ -4,22 +4,6 @@
     {
       "tipo": "imagen",
       "archivo": "dibujos_ia/dibujo_0.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/person_starting_to_run_immediately_8.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/person_starting_to_run_immediately_3.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/clock_showing_three_seconds_passing_5.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/person_starting_to_run_immediately_2.jpg"
     }
   ]
 }
