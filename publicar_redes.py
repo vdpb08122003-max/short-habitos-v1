@@ -313,12 +313,19 @@ def main() -> int:
     meta = construir_metadata()
     print(f"Publicando: {meta['titulo']}")
 
-    resultados = {
-        "youtube_shorts": subir_youtube(video_path, meta["titulo"], meta["descripcion"]),
-        "instagram_reels": subir_instagram_reels(meta["titulo"], meta.get("hashtags")),
-        "facebook_page": subir_facebook_video(meta["titulo"], meta["descripcion"]),
-        "tiktok": subir_tiktok(video_path, meta["titulo"]),
+    skip_yt = os.getenv("SKIP_YOUTUBE", "").strip().lower() in ("1", "true", "yes")
+    tareas = {
+        "youtube_shorts": (lambda: "omitido (SKIP_YOUTUBE activo)" if skip_yt else subir_youtube(video_path, meta["titulo"], meta["descripcion"])),
+        "instagram_reels": (lambda: subir_instagram_reels(meta["titulo"], meta.get("hashtags"))),
+        "facebook_page": (lambda: subir_facebook_video(meta["titulo"], meta["descripcion"])),
+        "tiktok": (lambda: subir_tiktok(video_path, meta["titulo"])),
     }
+    resultados = {}
+    for red, fn in tareas.items():
+        try:
+            resultados[red] = fn()
+        except Exception as exc:
+            resultados[red] = f"error: {exc}"
 
     for red, estado in resultados.items():
         print(f" - {red}: {estado}")
