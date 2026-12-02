@@ -27,3 +27,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-01 21:55 UTC] **La regla del 10% que salva tu dinero**: Aplicar la regla del 10% para evitar la parálisis por la perfección y ejecutar mejoras financieras inmediatas sin agotamiento.
 - [2026-12-02 01:54 UTC] **Tu sueldo no es tuyo hasta que lo toques**: Aplicar la regla del pago a sí mismo primero para automatizar el ahorro y evitar la trampa del gasto residual mensual.
 - [2026-12-02 02:53 UTC] **No te falta disciplina, te sobra fricción**: Aplicar la fricción de 20 segundos para facilitar hábitos buenos y dificultar gastos o impulsos, protegiendo tiempo y dinero.
+- [2026-12-02 03:24 UTC] **El hábito del espejo que multiplica tu valor**: Aplicar la técnica del espejo matutino para reprogramar la autoimagen y mejorar el posicionamiento laboral y financiero.
