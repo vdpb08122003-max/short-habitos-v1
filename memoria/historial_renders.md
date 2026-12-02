@@ -31,3 +31,4 @@
 - [2026-12-02 06:07 UTC] `El error de la energía en horas bajas` | Voz: `es-AR-TomasNeural` | Duración: 76.22s | Auditoría: Duracion: 77.23s | Actividad de voz: 70.3%
 - [2026-12-02 10:30 UTC] `La trampa del mínimo esfuerzo diario` | Voz: `es-AR-TomasNeural` | Duración: 69.80s | Auditoría: Duracion: 70.68s | Actividad de voz: 68.8%
 - [2026-12-02 12:12 UTC] `El costo de la espera` | Voz: `es-AR-TomasNeural` | Duración: 85.28s | Auditoría: Duracion: 86.18s | Actividad de voz: 64.9%
+- [2026-12-02 12:31 UTC] `El hábito de la regla de 2 minutos` | Voz: `es-AR-TomasNeural` | Duración: 69.54s | Auditoría: Duracion: 70.42s | Actividad de voz: 66.8%

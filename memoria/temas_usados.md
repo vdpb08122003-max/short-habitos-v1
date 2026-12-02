@@ -31,3 +31,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-02 06:07 UTC] **El error de la energía en horas bajas**: Aplicar la regla de la ventana de energía para ejecutar tareas de alto impacto cuando el cerebro funciona mejor y evitar la procrastinación por fatiga cognitiva.
 - [2026-12-02 10:30 UTC] **La trampa del mínimo esfuerzo diario**: Aplicar la regla de la exposición mínima para vencer la resistencia inicial y establecer hábitos consistentes que mejoren la salud y el ahorro.
 - [2026-12-02 12:12 UTC] **El costo de la espera**: Aplicar la regla de los 3 segundos para eliminar la procrastinación microscópica y recuperar tiempo productivo diario.
+- [2026-12-02 12:31 UTC] **El hábito de la regla de 2 minutos**: Aplicar la regla de los 2 minutos para ejecutar tareas inmediatas y evitar la acumulación de pendientes.
