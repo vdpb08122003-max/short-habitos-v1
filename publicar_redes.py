@@ -172,7 +172,7 @@ def subir_instagram_reels(titulo: str, hashtags: list[str] | None = None) -> str
         time.sleep(5)
         st_url = (
             f"https://graph.facebook.com/v21.0/{container_id}"
-            f"?fields=status_code&access_token={urllib.parse.quote(ig_token)}"
+            f"?fields=status_code,status&access_token={urllib.parse.quote(ig_token)}"
         )
         with urllib.request.urlopen(st_url, timeout=30) as st_resp:
             st_data = json.loads(st_resp.read().decode("utf-8"))
@@ -331,6 +331,14 @@ def main() -> int:
         print(f" - {red}: {estado}")
 
     registrar_en_estadisticas(meta, resultados)
+
+    alguna_ok = any(
+        isinstance(v, str) and not v.startswith("error") and not v.startswith("omitido")
+        for v in resultados.values()
+    )
+    if not alguna_ok:
+        print("ERROR: Ninguna red logro publicar.")
+        return 1
 
     try:
         from reporte_telegram import analizar_y_reportar_estadisticas
