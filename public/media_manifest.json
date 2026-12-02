@@ -3,19 +3,7 @@
   "items": [
     {
       "tipo": "imagen",
-      "archivo": "openverse/mindful_decision_making_close_up_1.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/mindful_decision_making_close_up_5.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/walking_confidently_in_city_street_4.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/person_looking_in_mirror_with_determination_2.jpg"
+      "archivo": "dibujos_ia/dibujo_0.jpg"
     }
   ]
 }
