@@ -217,6 +217,19 @@
       "vistas": null,
       "retencion_pct": null,
       "completado_pct": null
+    },
+    {
+      "fecha_utc": "2026-12-02T13:15:25.932288+00:00",
+      "titulo": "La trampa del domingo por la noche",
+      "resultados_publicacion": {
+        "youtube_shorts": "error: YT HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+        "instagram_reels": "error (contenedor en estado ERROR: {'id': '17919685344518413', 'status_code': 'ERROR'})",
+        "facebook_page": "error: FB HTTP 400: {\"error\":{\"message\":\"Malformed access token EAAZAYux8CpZAMBTDO7neEhCinZBcEZBQv0qn23Fy2B3w42bUWV7eD5BZAffFsqEtPpW91QZCOR9xaP5N5aPZB0NmcAzhKz5UBihp7dOpBnjo8W2sCvcuVBwKgOY4qjvFBGqVKo6fuyPuCxCD6HIS3RMLVlZAA4JzpB9LzzIva4NSkr3CW1i7u7S6ZCZAVAjrX2ltrSLjdv8URSw6sZAgR8Qu2pUHX59kzjUGE8m763aH98VNSUZD\\\",\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AfRkRKfsVZru1pZY49ZOymc\"}}",
+        "tiktok": "omitido (falta TIKTOK_ACCESS_TOKEN)"
+      },
+      "vistas": null,
+      "retencion_pct": null,
+      "completado_pct": null
     }
   ],
   "notas_rendimiento": "Sin estadísticas cargadas todavía; priorizar ganchos de alto contraste, ejemplos prácticos y retención temprana."
