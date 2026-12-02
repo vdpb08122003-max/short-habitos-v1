@@ -10,13 +10,13 @@ permissions:
   actions: read
 
 jobs:
-  producir-short:
+  producir-y-publicar:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js y Python
+      - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -59,38 +59,6 @@ jobs:
             ultimo_short_meta.json
           retention-days: 7
 
-      - name: Enviar notificación a Telegram
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 enviar_telegram.py
-      - name: Guardar memoria y estadísticas actualizadas en el repo
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add memoria/ estadisticas.json 2>/dev/null || git add memoria/
-          git diff --staged --quiet || (git commit -m "chore: actualizar memoria y estadísticas del canal" && git add -A && (git diff --cached --quiet || git commit -m "chore: guardar cambios del pipeline")
-          git pull --rebase origin main
-          git push)
-
-  aprobar-y-publicar:
-    needs: producir-short
-    runs-on: ubuntu-latest
-    steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Descargar paquete del Short aprobado
-        uses: actions/download-artifact@v4
-        with:
-          name: short-paquete-${{ github.run_number }}-${{ github.run_attempt }}
-          path: .
-
       - name: Publicar MP4 temporal en Release para Meta API
         env:
           GH_TOKEN: ${{ github.token }}
@@ -98,7 +66,7 @@ jobs:
           gh release view latest-short >/dev/null 2>&1 || gh release create latest-short --title "Latest Short Asset" --notes "Asset temporal para publicacion en redes"
           gh release upload latest-short out/short.mp4 --clobber
 
-      - name: Publicar en redes sociales aprobadas
+      - name: Publicar en redes sociales
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -114,11 +82,19 @@ jobs:
         run: |
           python3 publicar_redes.py out/short.mp4
 
-      - name: Guardar registro de publicación en estadisticas.json
+      - name: Guardar memoria y estadísticas actualizadas en el repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add estadisticas.json
-          git diff --staged --quiet || (git commit -m "chore: registrar publicación aprobada" && git add -A && (git diff --cached --quiet || git commit -m "chore: guardar cambios del pipeline")
+          git add memoria/ estadisticas.json 2>/dev/null || git add memoria/
+          git diff --staged --quiet || (git commit -m "chore: actualizar memoria y estadisticas del canal" && git add -A && (git diff --cached --quiet || git commit -m "chore: guardar cambios del pipeline"))
           git pull --rebase origin main
-          git push)
+          git push
+
+      - name: Enviar video y metadatos a Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 enviar_telegram.py

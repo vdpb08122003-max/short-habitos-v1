@@ -18,19 +18,46 @@ if faltantes:
     print("Aviso: faltan en entorno ->", ", ".join(faltantes))
     sys.exit(0)
 
+meta = {}
+for meta_file in ["ultimo_short_meta.json", "out/ultimo_short_meta.json"]:
+    if os.path.isfile(meta_file):
+        try:
+            with open(meta_file, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    meta = loaded
+                    break
+        except Exception as e:
+            print("Aviso al leer metadata:", e)
+
+titulo = str(meta.get("titulo") or meta.get("title") or "").strip()
+descripcion = str(meta.get("descripcion") or meta.get("description") or "").strip()
+hashtags_raw = meta.get("hashtags") or meta.get("tags") or []
+
+if isinstance(hashtags_raw, list):
+    hashtags = " ".join(
+        h.strip() if str(h).strip().startswith("#") else f"#{str(h).strip()}"
+        for h in hashtags_raw
+        if str(h).strip()
+    )
+else:
+    hashtags = str(hashtags_raw).strip()
+
+lineas = ["Short procesado."]
+if titulo:
+    lineas.append(f"\n📌 Título: {titulo}")
+if descripcion:
+    lineas.append(f"\n📝 Descripción:\n{descripcion}")
+if hashtags:
+    lineas.append(f"\n🏷️ Hashtags:\n{hashtags}")
+
+caption = "\n".join(lineas)[:1020]
+
 videos = sorted(glob.glob("**/*.mp4", recursive=True))
 video_path = next((v for v in videos if v.endswith("out/short.mp4")), videos[0] if videos else None)
 
-reply_markup = json.dumps({
-    "inline_keyboard": [[
-        {"text": "Aprobar y publicar", "callback_data": "aprobar_short"},
-        {"text": "Rechazar", "callback_data": "rechazar_short"},
-    ]]
-})
-
 if video_path and os.path.isfile(video_path):
     boundary = uuid.uuid4().hex
-    caption = f"Nuevo Short listo para revisión.\nVideo: {video_path}"
 
     def field(name, value):
         return (
@@ -52,7 +79,6 @@ if video_path and os.path.isfile(video_path):
     body = (
         field("chat_id", chat_id)
         + field("caption", caption)
-        + field("reply_markup", reply_markup)
         + file_header
         + video_bytes
         + f"\r\n--{boundary}--\r\n".encode("utf-8")
@@ -65,10 +91,10 @@ if video_path and os.path.isfile(video_path):
         method="POST",
     )
 else:
+    extra_texto = f"\n\n{caption}" if len(caption) > 20 else ""
     payload = {
         "chat_id": chat_id,
-        "text": f"Nuevo Short listo para revisión.\nVideo detectado: {video_path or 'sin mp4 en carpeta'}",
-        "reply_markup": json.loads(reply_markup),
+        "text": f"Short procesado (sin mp4 en carpeta: {video_path or 'ninguno'}).{extra_texto}"[:4000],
     }
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage",
