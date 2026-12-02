@@ -28,3 +28,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-02 01:54 UTC] **Tu sueldo no es tuyo hasta que lo toques**: Aplicar la regla del pago a sí mismo primero para automatizar el ahorro y evitar la trampa del gasto residual mensual.
 - [2026-12-02 02:53 UTC] **No te falta disciplina, te sobra fricción**: Aplicar la fricción de 20 segundos para facilitar hábitos buenos y dificultar gastos o impulsos, protegiendo tiempo y dinero.
 - [2026-12-02 03:24 UTC] **El hábito del espejo que multiplica tu valor**: Aplicar la técnica del espejo matutino para reprogramar la autoimagen y mejorar el posicionamiento laboral y financiero.
+- [2026-12-02 06:07 UTC] **El error de la energía en horas bajas**: Aplicar la regla de la ventana de energía para ejecutar tareas de alto impacto cuando el cerebro funciona mejor y evitar la procrastinación por fatiga cognitiva.
