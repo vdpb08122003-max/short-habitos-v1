@@ -3,23 +3,15 @@
   "items": [
     {
       "tipo": "imagen",
-      "archivo": "dibujos_ia/dibujo_0.jpg"
+      "archivo": "openverse/running_shoes_next_to_front_door_3.jpg"
     },
     {
       "tipo": "imagen",
-      "archivo": "openverse/wallet_with_cash_and_coins_4.jpg"
+      "archivo": "openverse/running_shoes_next_to_front_door_2.jpg"
     },
     {
       "tipo": "imagen",
-      "archivo": "openverse/person_transferring_money_to_savings_account_1.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/wallet_with_cash_and_coins_1.jpg"
-    },
-    {
-      "tipo": "imagen",
-      "archivo": "openverse/wallet_with_cash_and_coins_2.jpg"
+      "archivo": "openverse/running_shoes_next_to_front_door_1.jpg"
     }
   ]
 }
