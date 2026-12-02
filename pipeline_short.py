@@ -470,7 +470,7 @@ def preparar_medios_mixtos(data, imgs_openverse):
     pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
 
     for q in queries:
-        if len(videos_rel) >= 4:
+        if len(videos_rel) >= 7:
             break
         idx = len(videos_rel)
         raw_mp4 = os.path.join(clips_dir, f"raw_{idx}.mp4")
@@ -548,7 +548,7 @@ def preparar_medios_mixtos(data, imgs_openverse):
     rng.shuffle(estilos)
 
     dibujos_rel = []
-    for idx in range(5):
+    for idx in range(7):
         tema = queries[idx % len(queries)]
         est = estilos[idx % len(estilos)]
         out_img = os.path.join(ia_dir, f"dibujo_{idx}.jpg")
@@ -580,7 +580,7 @@ def preparar_medios_mixtos(data, imgs_openverse):
                 extras.append(rel_path)
             else:
                 deferred.append(rel_path)
-            if len(extras) >= 4:
+            if len(extras) >= 6:
                 break
         for rel_path in deferred:
             if len(extras) >= 4:
