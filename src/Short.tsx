@@ -245,24 +245,6 @@ const enter = (frame: number, duration = 20) =>
     easing: Easing.out(Easing.cubic),
   });
 
-/* ------------------------------------------------------------------ */
-/* Silueta de fondo (persona, muy sutil)                              */
-/* ------------------------------------------------------------------ */
-
-const Silhouette = ({name, color, progress}: {name: Icon; color: string; progress: number}) => {
-  const op = interpolate(progress, [0, 1], [0, 0.10], {extrapolateLeft: 'clamp'});
-  return (
-    <g opacity={op} filter="url(#soft)" transform={`translate(540 1430) scale(1.55) translate(-540 -1430)`}>
-      <circle cx="0" cy="-64" r="44" fill={color} stroke="none"/>
-      <path d="M-100 52 C-100 -10 -45 -34 0 -34 C45 -34 100 -10 100 52 Z" fill={color} stroke="none"/>
-    </g>
-  );
-};
-
-/* ------------------------------------------------------------------ */
-/* Íconos centrados (línea limpia, sin círculos concéntricos genéricos)*/
-/* ------------------------------------------------------------------ */
-
 const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number}) => {
   const s = spring({frame, fps: 30, config: {damping: 13, stiffness: 150, mass: 0.6}});
   const scale = interpolate(s, [0, 1], [0.82, 1]);
@@ -401,21 +383,266 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
   );
 };
 
-/* ------------------------------------------------------------------ */
-/* Arte de escena (glow, silueta, ícono)                              */
-/* ------------------------------------------------------------------ */
+/* -------------------------------------------------------------------------- */
+/* Pizarra interactiva + Mini Presentador animado                             */
+/* -------------------------------------------------------------------------- */
 
-const Artwork = ({scene, frame, fps, pal}: {scene: Scene; frame: number; fps: number; pal: Palette}) => {
-  const local = frame - Math.round(scene.at * fps);
-  const entry = spring({frame: local, fps, config: {damping: 14, stiffness: 140, mass: 0.6}});
+const WhiteboardStage = ({
+  scene,
+  frame,
+  fps,
+  pal,
+}: {
+  scene: Scene;
+  frame: number;
+  fps: number;
+  pal: Palette;
+}) => {
+  const local = Math.max(0, frame - Math.round(scene.at * fps));
+  const boardSpring = spring({
+    frame: local,
+    fps,
+    config: {damping: 15, stiffness: 145, mass: 0.7},
+  });
+  const boardScale = interpolate(boardSpring, [0, 1], [0.92, 1]);
+  const boardOp = interpolate(local, [0, 10], [0, 1], {extrapolateRight: 'clamp'});
+
+  // Animación del mini presentador (respiración, asentimiento al hablar y brazo señalando)
+  const bobY = Math.sin(frame * 0.16) * 5;
+  const headTilt = Math.sin(frame * 0.22) * 4;
+  const blink = frame % 95 < 4 ? 0.12 : 1;
+
+  // Cada vez que aparece un tag (frames 0, 14, 28, 42...) el brazo hace gesto de señalar la pizarra
+  const activeStep = Math.min(scene.tags.length, Math.floor(local / 14));
+  const stepLocal = local - activeStep * 14;
+  const pointSpring = spring({
+    frame: Math.max(0, stepLocal),
+    fps,
+    config: {damping: 11, stiffness: 180, mass: 0.5},
+  });
+  const armAngle = interpolate(pointSpring, [0, 1], [-12, -34 + activeStep * 7]);
+
   return (
-    <g>
-      <circle cx="540" cy="900" r="520" fill="url(#glow)" opacity={0.5} />
-      <Silhouette name={scene.icon} color={pal.accent} progress={entry} />
-      <IconArt icon={scene.icon} color={pal.accent} frame={local} />
-    </g>
+    <div
+      style={{
+        position: 'absolute',
+        top: 430,
+        left: 0,
+        width: 1080,
+        height: 1120,
+        pointerEvents: 'none',
+      }}
+    >
+      {/* PIZARRA PRINCIPAL */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 20,
+          left: 195,
+          width: 825,
+          minHeight: 860,
+          borderRadius: 34,
+          background: 'linear-gradient(165deg, rgba(16, 22, 40, 0.92) 0%, rgba(9, 13, 25, 0.96) 100%)',
+          border: `3px solid ${withAlpha(pal.accent, 0.65)}`,
+          boxShadow: `0 24px 70px rgba(0,0,0,0.65), inset 0 0 40px ${withAlpha(pal.glow, 0.16)}`,
+          padding: '38px 44px 44px 44px',
+          boxSizing: 'border-box',
+          opacity: boardOp,
+          transform: `scale(${boardScale})`,
+          transformOrigin: 'center center',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+        }}
+      >
+        {/* Barra superior de la pizarra (estilo estudio) */}
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14}}>
+          <div style={{display: 'flex', gap: 10}}>
+            <span style={{width: 13, height: 13, borderRadius: '50%', background: pal.alert}} />
+            <span style={{width: 13, height: 13, borderRadius: '50%', background: pal.accent}} />
+            <span style={{width: 13, height: 13, borderRadius: '50%', background: withAlpha(pal.text, 0.35)}} />
+          </div>
+          <span
+            style={{
+              fontSize: 15,
+              fontWeight: 900,
+              letterSpacing: 3.5,
+              color: pal.accent,
+              textTransform: 'uppercase',
+            }}
+          >
+            {scene.kicker}
+          </span>
+        </div>
+
+        {/* Titular en la pizarra */}
+        <div
+          style={{
+            fontFamily: FONTS.display,
+            fontSize: 44,
+            fontWeight: 900,
+            lineHeight: 1.08,
+            color: pal.text,
+            textShadow: '0 3px 14px rgba(0,0,0,0.7)',
+            marginBottom: 12,
+          }}
+        >
+          {scene.headline}
+        </div>
+
+        {/* Diagrama / Ícono animado centrado dentro de la pizarra */}
+        <div style={{position: 'relative', width: '100%', height: 280, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <svg
+            width="360"
+            height="280"
+            viewBox="310 720 460 410"
+            style={{overflow: 'visible'}}
+          >
+            <IconArt icon={scene.icon} color={pal.accent} frame={local} />
+          </svg>
+        </div>
+
+        {/* Puntos clave que van brotando uno por uno en la pizarra */}
+        <div style={{display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8}}>
+          {scene.tags.map((tag, i) => {
+            const itemDelay = i * 14;
+            const itemSpring = spring({
+              frame: Math.max(0, local - itemDelay),
+              fps,
+              config: {damping: 12, stiffness: 190, mass: 0.55},
+            });
+            const visible = local >= itemDelay;
+            const sc = visible ? interpolate(itemSpring, [0, 1], [0.78, 1]) : 0;
+            const tx = visible ? interpolate(itemSpring, [0, 1], [-28, 0]) : -28;
+            return (
+              <div
+                key={tag.text}
+                style={{
+                  opacity: visible ? interpolate(itemSpring, [0, 1], [0, 1]) : 0,
+                  transform: `translateX(${tx}px) scale(${sc})`,
+                  transformOrigin: 'left center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 14,
+                  padding: '14px 22px',
+                  borderRadius: 18,
+                  background: withAlpha(pal.accent, 0.14),
+                  border: `1.5px solid ${withAlpha(pal.accent, 0.55)}`,
+                  color: pal.text,
+                  fontSize: 22,
+                  fontWeight: 900,
+                  letterSpacing: 0.8,
+                  textTransform: 'uppercase',
+                }}
+              >
+                <span
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: '50%',
+                    background: pal.accent,
+                    boxShadow: `0 0 12px ${pal.accent}`,
+                    flexShrink: 0,
+                  }}
+                />
+                <span>{tag.text}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* MINI PRESENTADOR ANIMADO (IZQUIERDA, EXPLICANDO Y SEÑALANDO) */}
+      <svg
+        width="340"
+        height="540"
+        viewBox="0 0 340 540"
+        style={{
+          position: 'absolute',
+          left: 12,
+          bottom: 95,
+          overflow: 'visible',
+          filter: 'drop-shadow(0 16px 28px rgba(0,0,0,0.65))',
+        }}
+      >
+        <g transform={`translate(115, ${245 + bobY})`}>
+          {/* Sombra en el piso */}
+          <ellipse cx="0" cy="245" rx="58" ry="12" fill="rgba(0,0,0,0.45)" />
+
+          {/* Piernas */}
+          <path d="M-18 135 L-24 235" stroke="#1e293b" strokeWidth="18" strokeLinecap="round" />
+          <path d="M18 135 L24 235" stroke="#1e293b" strokeWidth="18" strokeLinecap="round" />
+          {/* Zapatos */}
+          <ellipse cx="-20" cy="238" rx="18" ry="8" fill={pal.accent} />
+          <ellipse cx="28" cy="238" rx="18" ry="8" fill={pal.accent} />
+
+          {/* Torso / Camiseta */}
+          <path
+            d="M-42 35 C-42 15 42 15 42 35 L48 142 C48 152 -48 152 -48 142 Z"
+            fill="#0f172a"
+            stroke={pal.accent}
+            strokeWidth="4"
+          />
+          {/* Detalle corbata / acento */}
+          <path d="M0 30 L-8 85 L0 102 L8 85 Z" fill={pal.accent} />
+
+          {/* Brazo izquierdo (apoyado / gesto natural) */}
+          <path
+            d="M-42 48 Q-68 95 -46 135"
+            fill="none"
+            stroke="#f8fafc"
+            strokeWidth="15"
+            strokeLinecap="round"
+          />
+
+          {/* Brazo derecho + puntero señalando la pizarra */}
+          <g transform={`translate(38, 46) rotate(${armAngle})`}>
+            <path
+              d="M0 0 L88 0"
+              stroke="#f8fafc"
+              strokeWidth="15"
+              strokeLinecap="round"
+            />
+            <circle cx="92" cy="0" r="10" fill="#fde68a" />
+            {/* Puntero de expositor */}
+            <line
+              x1="96"
+              y1="0"
+              x2="175"
+              y2="-6"
+              stroke={pal.accent}
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <circle cx="177" cy="-6" r="6" fill={pal.alert} />
+          </g>
+
+          {/* Cabeza expresiva */}
+          <g transform={`translate(0, -34) rotate(${headTilt})`}>
+            <circle cx="0" cy="0" r="46" fill="#fde68a" stroke="#0f172a" strokeWidth="4" />
+            {/* Cabello estilizado */}
+            <path
+              d="M-46 -8 C-46 -46 46 -46 46 -8 C34 -24 -26 -26 -46 -8 Z"
+              fill="#0f172a"
+            />
+            {/* Ojos mirando hacia la pizarra */}
+            <ellipse cx="10" cy="-4" rx="5" ry={6 * blink} fill="#0f172a" />
+            <ellipse cx="30" cy="-4" rx="5" ry={6 * blink} fill="#0f172a" />
+            {/* Boca animada hablando */}
+            <ellipse
+              cx="20"
+              cy="17"
+              rx="10"
+              ry={3 + Math.abs(Math.sin(frame * 0.38)) * 6}
+              fill="#0f172a"
+            />
+          </g>
+        </g>
+      </svg>
+    </div>
   );
 };
+
 
 /* ------------------------------------------------------------------ */
 /* Subtítulos karaoke                                                 */
@@ -502,18 +729,31 @@ const Sfx: React.FC = () => {
   const {fps} = useVideoConfig();
   return (
     <>
+      {/* Whoosh al cambiar de pizarra/escena */}
       {SCENES.slice(1).map((scene, i) => (
-        <Sequence key={`whoosh-${i}`} from={Math.round(scene.at * fps)} durationInFrames={8}>
-          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.07} />
+        <Sequence key={`whoosh-${i}`} from={Math.round(scene.at * fps)} durationInFrames={10}>
+          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.22} />
         </Sequence>
       ))}
+      {/* Pop cada vez que el presentador saca un punto nuevo en la pizarra */}
+      {SCENES.map((scene, sIdx) =>
+        scene.tags.map((_, tIdx) => {
+          const startFrame = Math.round(scene.at * fps) + tIdx * 14;
+          return (
+            <Sequence key={`board-pop-${sIdx}-${tIdx}`} from={startFrame} durationInFrames={8}>
+              <Audio src={staticFile(tIdx === 0 ? 'sfx/click.wav' : 'sfx/pop.wav')} volume={0.20} />
+            </Sequence>
+          );
+        })
+      )}
+      {/* Acentos extra por palabras clave */}
       {SOUND_CUES.map((cue, i) => {
         const t = wordTime(cue.word);
         if (t === null) return null;
         const file = cue.type === 'typing' ? 'typing.wav' : cue.type === 'click' ? 'click.wav' : 'pop.wav';
         return (
-          <Sequence key={`sfx-${i}`} from={Math.round(t * fps)} durationInFrames={cue.type === 'typing' ? 12 : 5}>
-            <Audio src={staticFile(`sfx/${file}`)} volume={0.08} />
+          <Sequence key={`sfx-${i}`} from={Math.round(t * fps)} durationInFrames={cue.type === 'typing' ? 12 : 6}>
+            <Audio src={staticFile(`sfx/${file}`)} volume={0.18} />
           </Sequence>
         );
       })}
@@ -657,18 +897,6 @@ export const Short: React.FC = () => {
       })()}
       <ParticleField frame={frame} color={pal.text} accent={pal.accent} />
 
-      <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
-        <defs>
-          <radialGradient id="glow">
-            <stop stopColor={pal.glow} stopOpacity="0.42" />
-            <stop offset="1" stopColor={pal.glow} stopOpacity="0" />
-          </radialGradient>
-          <filter id="soft"><feGaussianBlur stdDeviation="10" /></filter>
-        </defs>
-        <circle cx="540" cy="900" r="520" fill="url(#glow)" opacity={0.35} />
-        <Artwork scene={scene} frame={frame} fps={fps} pal={pal} />
-      </svg>
-
       {/* Marca, arriba izquierda */}
       <div style={{position: 'absolute', top: 64, left: 70, display: 'flex', alignItems: 'center', gap: 12}}>
         <span style={{width: 10, height: 40, borderRadius: 9, background: `linear-gradient(180deg, ${pal.accent}, ${pal.alert})`}} />
@@ -677,55 +905,8 @@ export const Short: React.FC = () => {
         </span>
       </div>
 
-      {/* Kicker + titular conceptual (zona superior-central) */}
-      <div
-        key={`head-${scene.phase}`}
-        style={{
-          position: 'absolute',
-          top: 470,
-          width: 1080,
-          textAlign: 'center',
-          opacity: interpolate(motion, [0, 1], [0, 1]),
-          transform: `translateY(${interpolate(motion, [0, 1], [10, 0])}px)`,
-        }}
-      >
-        <div style={{fontSize: 16, fontWeight: 900, letterSpacing: 5, color: pal.accent, marginBottom: 12, textTransform: 'uppercase'}}>
-          {scene.kicker}
-        </div>
-        <div style={{fontFamily: FONTS.display, fontSize: 54, fontWeight: 900, letterSpacing: 1.0, color: pal.text, lineHeight: 1.08, padding: '0 64px', textShadow: '0 4px 20px rgba(0,0,0,0.75)'}}>
-          {scene.headline}
-        </div>
-      </div>
-
-      {/* Badges / etiquetas de concepto (centro) */}
-      <div style={{position: 'absolute', top: 1155, left: 0, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 15}}>
-        {scene.tags.map((tag, i) => {
-          const a = enter(local - i * 7, 16);
-          const pulse = Math.abs(Math.sin(frame * 0.05 + i)) * 12;
-          return (
-            <div key={tag.text} style={{opacity: a}}>
-              <div
-                style={{
-                  position: 'relative',
-                  padding: '13px 30px',
-                  borderRadius: 999,
-                  background: withAlpha(pal.accent, 0.14),
-                  border: `1.5px solid ${withAlpha(pal.accent, 0.6)}`,
-                  color: pal.text,
-                  fontSize: 21,
-                  fontWeight: 900,
-                  letterSpacing: 1.6,
-                  textTransform: 'uppercase',
-                  boxShadow: `0 0 ${10 + pulse}px ${withAlpha(pal.accent, 0.35)}`,
-                }}
-              >
-                <span style={{position: 'absolute', left: -12, top: '50%', transform: 'translateY(-50%)', width: 9, height: 9, borderRadius: '50%', background: pal.accent}} />
-                {tag.text}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      {/* Pizarra interactiva + Mini Presentador animado */}
+      <WhiteboardStage scene={scene} frame={frame} fps={fps} pal={pal} />
 
       {/* Subtítulos karaoke (zona superior) */}
       <Captions seconds={seconds} frame={frame} pal={pal} />
