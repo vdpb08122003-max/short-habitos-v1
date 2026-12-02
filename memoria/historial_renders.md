@@ -33,3 +33,4 @@
 - [2026-12-02 12:12 UTC] `El costo de la espera` | Voz: `es-AR-TomasNeural` | Duración: 85.28s | Auditoría: Duracion: 86.18s | Actividad de voz: 64.9%
 - [2026-12-02 12:31 UTC] `El hábito de la regla de 2 minutos` | Voz: `es-AR-TomasNeural` | Duración: 69.54s | Auditoría: Duracion: 70.42s | Actividad de voz: 66.8%
 - [2026-12-02 13:10 UTC] `La trampa del domingo por la noche` | Voz: `es-AR-TomasNeural` | Duración: 83.38s | Auditoría: Duracion: 84.24s | Actividad de voz: 67.2%
+- [2026-12-02 13:34 UTC] `La trampa del gasto fantasma` | Voz: `es-AR-TomasNeural` | Duración: 72.28s | Auditoría: Duracion: 73.15s | Actividad de voz: 66.0%
