@@ -4,6 +4,22 @@
     {
       "tipo": "imagen",
       "archivo": "dibujos_ia/dibujo_0.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/person_thinking_tired_at_desk_4.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/person_thinking_tired_at_desk_1.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/person_thinking_tired_at_desk_5.jpg"
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "openverse/man_putting_on_running_shoes_1.jpg"
     }
   ]
 }
