@@ -35,3 +35,4 @@ Regla: No repetir ángulos ni títulos ya registrados aquí.
 - [2026-12-02 13:10 UTC] **La trampa del domingo por la noche**: Implementar el protocolo de cierre del fin de semana para prevenir la ansiedad de inicio y asegurar el cumplimiento de metas semanales.
 - [2026-12-02 13:34 UTC] **La trampa del gasto fantasma**: Aplicar la regla de la suscripción cero y la auditoría trimestral para eliminar gastos recurrentes invisibles y recuperar flujo de caja efectivo.
 - [2026-12-02 13:56 UTC] **El error de la identidad que te empobrece**: Aplicar la técnica de la identidad no negociable para alinear decisiones diarias con el éxito financiero y evitar la autodestrucción por inconsistencia.
+- [2026-12-02 14:05 UTC] **El hábito de la regla del 50/25 que libera tu dinero**: Aplicar la regla del 50/25 para separar gastos fijos de variables y eliminar el gasto emocional impulsivo.
