@@ -25,3 +25,4 @@
 - [2026-12-01 19:58 UTC] `El hábito de las 3 preguntas` | Voz: `es-AR-TomasNeural` | Duración: 76.98s | Auditoría: Duracion: 77.88s | Actividad de voz: 67.8%
 - [2026-12-01 20:11 UTC] `El hábito del silencio estratégico` | Voz: `es-AR-TomasNeural` | Duración: 70.90s | Auditoría: Duracion: 71.78s | Actividad de voz: 68.2%
 - [2026-12-01 21:55 UTC] `La regla del 10% que salva tu dinero` | Voz: `es-AR-TomasNeural` | Duración: 90.18s | Auditoría: Duracion: 91.15s | Actividad de voz: 68.0%
+- [2026-12-02 01:54 UTC] `Tu sueldo no es tuyo hasta que lo toques` | Voz: `es-AR-TomasNeural` | Duración: 70.80s | Auditoría: Duracion: 71.69s | Actividad de voz: 63.5%
