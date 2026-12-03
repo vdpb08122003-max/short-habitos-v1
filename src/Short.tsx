@@ -20,24 +20,20 @@ type Word = {word: string; start: number; end: number};
 type Caption = {words: Word[]; start: number; end: number};
 type SceneTag = {text: string; cue?: string};
 type Icon =
-  | 'seed'
+  | 'money'
   | 'clock'
+  | 'piggy'
+  | 'invest'
+  | 'house'
+  | 'book'
+  | 'person'
+  | 'calendar'
+  | 'seed'
   | 'screens'
   | 'tag'
   | 'checklist'
   | 'path'
-  | 'shield'
-  | 'book'
-  | 'calendar'
-  | 'money'
-  | 'house'
-  | 'work'
-  | 'food'
-  | 'debt'
-  | 'gym'
-  | 'brain'
-  | 'target'
-  | 'distraction';
+  | 'shield';
 type SceneSpec = {
   fallback: number;
   cue?: string;
@@ -93,29 +89,53 @@ const isSpeakingAt = (sec: number): boolean => {
 };
 
 const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
-  const MAP: {icon: Icon; terms: string[]}[] = [
-    {icon: 'money', terms: ['dinero','plata','billete','billetes','ahorro','ahorros','ingreso','ingresos','ganar','gastar','gasto','costo','precio','inversion','capital','riqueza']},
-    {icon: 'debt', terms: ['deuda','deudas','factura','facturas','cuota','cuotas','pagar','pago','pendiente','moroso','prestamo','intereses']},
-    {icon: 'clock', terms: ['tiempo','hora','horas','minuto','minutos','segundo','segundos','reloj','tarde','temprano','rapido','lento','espera']},
-    {icon: 'house', terms: ['casa','casas','hogar','hogares','vivienda','alquiler','depto','departamento','habitacion']},
-    {icon: 'work', terms: ['trabajo','trabajar','trabajando','empleo','oficina','jefe','cliente','clientes','laboral','jornada','tarea','tareas']},
-    {icon: 'food', terms: ['comida','comidas','alimento','alimentos','comer','cenar','almorzar','desayuno','merienda','dieta','plato']},
-    {icon: 'gym', terms: ['gimnasio','gym','entrenar','entrenamiento','pesas','mancuerna','mancuernas','ejercicio','fisico','fuerza','musculo']},
-    {icon: 'book', terms: ['libro','libros','leer','lectura','aprender','estudio','estudiar','nota','notas','guia','pagina','conocimiento']},
-    {icon: 'calendar', terms: ['calendario','agenda','dia','dias','semana','semanas','mes','meses','fecha','turno','horario','cronograma','plazo']},
-    {icon: 'brain', terms: ['mente','mental','cerebro','pensar','pensamiento','idea','ideas','enfoque','foco','concentracion','decision','habito','habitos']},
-    {icon: 'target', terms: ['meta','metas','objetivo','objetivos','resultado','resultados','proposito','logro','logros','exito','avance','progreso']},
-    {icon: 'distraction', terms: ['distraccion','distracciones','ruido','caos','error','errores','falla','fallas','trampa','excusa','excusas','perder']},
-    {icon: 'screens', terms: ['celular','telefono','pantalla','pantallas','app','apps','notificacion','notificaciones','redes','video','scroll']},
-    {icon: 'path', terms: ['camino','caminos','rumbo','ruta','sendero','trayecto','seguir','continuar']},
-    {icon: 'shield', terms: ['escudo','proteccion','proteger','defensa','limite','limites','filtro','control']},
-    {icon: 'seed', terms: ['semilla','semillas','inicio','empezar','comenzar','origen','base','raiz','crecer']},
+  const RULES: {icon: Icon; exactWords: string[]}[] = [
+    {icon: 'piggy', exactWords: ['ahorro', 'ahorros', 'alcancia', 'ahorrar']},
+    {icon: 'invest', exactWords: ['inversion', 'inversiones', 'invertir', 'rendimiento']},
+    {icon: 'money', exactWords: ['dinero', 'plata', 'billete', 'billetes', 'moneda', 'monedas', 'pesos', 'dolares', 'guaranies', 'capital', 'ingreso', 'ingresos']},
+    {icon: 'clock', exactWords: ['reloj', 'tiempo', 'hora', 'horas', 'minuto', 'minutos', 'segundo', 'segundos']},
+    {icon: 'house', exactWords: ['casa', 'casas', 'hogar', 'hogares', 'vivienda']},
+    {icon: 'book', exactWords: ['libro', 'libros', 'leer', 'lectura', 'pagina', 'paginas']},
+    {icon: 'person', exactWords: ['persona', 'personas', 'gente', 'individuo', 'alguien', 'quien']},
+    {icon: 'calendar', exactWords: ['calendario', 'agenda', 'dia', 'dias', 'semana', 'semanas', 'mes', 'meses', 'fecha']},
+    {icon: 'screens', exactWords: ['pantalla', 'pantallas', 'celular', 'telefono', 'app', 'apps']},
+    {icon: 'seed', exactWords: ['semilla', 'semillas', 'planta', 'plantas', 'raiz', 'crecer']},
   ];
-  const matchText = (t: string): Icon | null => { const c = normalize(t); if (!c) return null; for (const e of MAP) for (const tm of e.terms) if (c.includes(normalize(tm))) return e.icon; return null; };
-  let best: Icon | null = null; let bestS = -1;
-  for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) for (const w of seg.words ?? []) if (sec >= Number(w.start) - 0.08 && sec <= Number(w.end) + 0.65 && Number(w.start) >= bestS) { const f = matchText(w.word); if (f) { best = f; bestS = Number(w.start); } }
-  if (best) return best;
-  return matchText(`${scene.headline ?? ''} ${scene.kicker ?? ''}`) ?? scene.icon;
+
+  const pickLiteral = (raw: string): Icon | null => {
+    const tokens = normalize(raw).split(/\s+/).filter(Boolean);
+    for (const rule of RULES) {
+      const targets = rule.exactWords.map(normalize);
+      if (tokens.some((tk) => targets.includes(tk))) {
+        return rule.icon;
+      }
+    }
+    return null;
+  };
+
+  // Primero palabra hablada exacta en el momento actual
+  let spokenMatch: Icon | null = null;
+  let latestStart = -1;
+  for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
+    for (const w of seg.words ?? []) {
+      const s0 = Number(w.start);
+      const s1 = Number(w.end);
+      if (sec >= s0 - 0.05 && sec <= s1 + 0.55 && s0 >= latestStart) {
+        const hit = pickLiteral(w.word);
+        if (hit) {
+          spokenMatch = hit;
+          latestStart = s0;
+        }
+      }
+    }
+  }
+  if (spokenMatch) return spokenMatch;
+
+  // Luego lectura literal del texto del recuadro actual
+  const boxHit = pickLiteral(`${scene.headline ?? ''} ${scene.kicker ?? ''}`);
+  if (boxHit) return boxHit;
+
+  return scene.icon;
 };
 
 const SCENE_SPECS: SceneSpec[] = [
@@ -315,6 +335,79 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
 
   const render = (icon: Icon) => {
     switch (icon) {
+        case 'money': {
+          return (
+            <>
+              <rect x="415" y="845" width="250" height="120" rx="14" fill={`${color}1f`} />
+              <rect x="430" y="832" width="250" height="120" rx="14" />
+              <circle cx="555" cy="892" r="32" />
+              <path d="M555 870 V914 M567 878 C567 871 543 871 543 884 C543 894 568 892 568 904 C568 914 543 913 543 906" />
+            </>
+          );
+        }
+        case 'clock': {
+          return (
+            <>
+              <circle cx="540" cy="900" r="115" fill={`${color}14`} />
+              <circle cx="540" cy="900" r="115" />
+              <path d="M540 900 V830 M540 900 L590 925" />
+              <circle cx="540" cy="900" r="9" fill={color} stroke="none" />
+            </>
+          );
+        }
+        case 'piggy': {
+          return (
+            <>
+              <ellipse cx="535" cy="915" rx="105" ry="72" fill={`${color}1f`} />
+              <ellipse cx="535" cy="915" rx="105" ry="72" />
+              <rect x="412" y="892" width="26" height="44" rx="8" />
+              <path d="M500 843 H570" strokeWidth={10} />
+              <circle cx="468" cy="895" r="7" fill={color} stroke="none" />
+              <path d="M475 987 V1015 M590 987 V1015" />
+            </>
+          );
+        }
+        case 'invest': {
+          return (
+            <>
+              <rect x="420" y="845" width="220" height="115" rx="14" fill={`${color}14`} />
+              <rect x="420" y="845" width="220" height="115" rx="14" />
+              <circle cx="530" cy="902" r="28" />
+              <path d="M445 935 L505 885 L545 910 L615 855 M615 855 H585 M615 855 V885" />
+            </>
+          );
+        }
+        case 'house': {
+          return (
+            <>
+              <polygon points="420,895 540,795 660,895" fill={`${color}1f`} />
+              <polygon points="420,895 540,795 660,895" />
+              <rect x="450" y="895" width="180" height="110" rx="8" />
+              <rect x="518" y="938" width="44" height="67" rx="5" />
+              <rect x="470" y="916" width="30" height="28" rx="4" />
+            </>
+          );
+        }
+        case 'book': {
+          return (
+            <>
+              <path d="M540 825 C495 815 445 820 415 835 V975 C445 960 495 955 540 965 C585 955 635 960 665 975 V835 C635 820 585 815 540 825 Z" fill={`${color}14`} />
+              <path d="M540 825 V965" />
+              <path d="M442 862 H512 M442 895 H512 M568 862 H638 M568 895 H638" />
+            </>
+          );
+        }
+        case 'person': {
+          return (
+            <>
+              <circle cx="540" cy="825" r="38" fill={`${color}1f`} />
+              <circle cx="540" cy="825" r="38" />
+              <path d="M455 1005 C455 925 625 925 625 1005" fill={`${color}14`} />
+              <path d="M455 1005 C455 925 625 925 625 1005" />
+            </>
+          );
+        }
+
       case 'seed': {
         return (
           <>
@@ -561,47 +654,8 @@ const WhiteboardStage = ({
             viewBox="310 720 460 410"
             style={{overflow: 'visible'}}
           >
-            {!['gym', 'calendar', 'money', 'book', 'brain', 'target', 'distraction', 'screens'].includes(detectSpokenProp(curSec, scene) as string) && (<IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />)}
-          
-      <IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />
-      {/* Acentos extra por palabras clave */}
-      {SOUND_CUES.map((cue, i) => {
-        const t = wordTime(cue.word);
-        if (t === null) return null;
-        const file = cue.type === 'typing' ? 'typing.wav' : cue.type === 'click' ? 'click.wav' : 'pop.wav';
-        return (
-          <Sequence key={`sfx-${i}`} from={Math.round(t * fps)} durationInFrames={cue.type === 'typing' ? 12 : 6}>
-            <Audio src={staticFile(`sfx/${file}`)} volume={0.18} />
-          </Sequence>
-        );
-      })}
-    </>
-  );
-};
-
-/* ------------------------------------------------------------------ */
-/* Partículas de fondo                                                */
-/* ------------------------------------------------------------------ */
-
-const ParticleField = ({frame, color, accent}: {frame: number; color: string; accent: string}) => {
-  return (
-    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-      {Array.from({length: 26}, (_, i) => {
-        const x = (i * 191 + 79) % 1080;
-        const y = ((i * 311 + frame * (0.07 + (i % 3) * 0.018)) % 1990) - 40;
-        const tw = Math.abs(Math.sin((frame * 0.03) + i)) ;
-        return (
-          <circle
-            key={i}
-            cx={x}
-            cy={y}
-            r={i % 4 === 0 ? 2.2 : 1.4}
-            fill={i % 2 === 0 ? accent : color}
-            opacity={0.06 + tw * 0.14}
-          />
-        );
-      })}
-    </svg>
+          <IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />
+        </svg>
   );
 };
 
