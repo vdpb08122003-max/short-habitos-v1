@@ -28,7 +28,16 @@ type Icon =
   | 'path'
   | 'shield'
   | 'book'
-  | 'calendar';
+  | 'calendar'
+  | 'money'
+  | 'house'
+  | 'work'
+  | 'food'
+  | 'debt'
+  | 'gym'
+  | 'brain'
+  | 'target'
+  | 'distraction';
 type SceneSpec = {
   fallback: number;
   cue?: string;
@@ -52,7 +61,7 @@ const wordTime = (token: string): number | null => {
   return null;
 };
 
-type PropKind = 'gym' | 'shovel' | 'money' | 'clock' | 'path' | 'brain' | 'target' | 'distraction' | 'key' | 'seed' | 'screens' | 'tag' | 'checklist' | 'shield' | 'book' | 'calendar';
+type PropKind = Icon;
 
 const PROP_KEYWORDS: {kind: PropKind; words: string[]}[] = [
   {kind: 'calendar', words: ['calendario', 'agenda', 'dia', 'dias', 'semana', 'semanas', 'mes', 'meses', 'fecha', 'turno', 'horario', 'cronograma', 'plazo']},
@@ -84,38 +93,30 @@ const isSpeakingAt = (sec: number): boolean => {
 };
 
 const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
-  let bestKind: PropKind | null = null;
-  let bestStart = -1;
-  const gymStems = ['gimnas', 'gimnac', 'mancuern', 'pesa', 'entren', 'muscul', 'braz', 'fuerz'];
-
-  const matchesList = (nw: string, list: string[]) =>
-    list.some((item) => nw === item || (item.length >= 4 && nw.startsWith(item)));
-
-  for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
-    for (const w of seg.words ?? []) {
-      if (w.start <= sec + 0.08 && sec - w.end <= 0.65) {
-        const nw = normalize(w.word);
-        if (!nw) continue;
-        if (matchesList(nw, gymStems) && w.start >= bestStart) {
-          bestStart = w.start;
-          bestKind = 'gym' as PropKind;
-        }
-        for (const e of PROP_KEYWORDS) {
-          if (matchesList(nw, e.words) && w.start >= bestStart) {
-            bestStart = w.start;
-            bestKind = e.kind;
-          }
-        }
-      }
-    }
-  }
-  if (bestKind) return bestKind;
-  return scene.icon;
+  const MAP: {icon: Icon; terms: string[]}[] = [
+    {icon: 'money', terms: ['dinero','plata','billete','billetes','ahorro','ahorros','ingreso','ingresos','ganar','gastar','gasto','costo','precio','inversion','capital','riqueza']},
+    {icon: 'debt', terms: ['deuda','deudas','factura','facturas','cuota','cuotas','pagar','pago','pendiente','moroso','prestamo','intereses']},
+    {icon: 'clock', terms: ['tiempo','hora','horas','minuto','minutos','segundo','segundos','reloj','tarde','temprano','rapido','lento','espera']},
+    {icon: 'house', terms: ['casa','casas','hogar','hogares','vivienda','alquiler','depto','departamento','habitacion']},
+    {icon: 'work', terms: ['trabajo','trabajar','trabajando','empleo','oficina','jefe','cliente','clientes','laboral','jornada','tarea','tareas']},
+    {icon: 'food', terms: ['comida','comidas','alimento','alimentos','comer','cenar','almorzar','desayuno','merienda','dieta','plato']},
+    {icon: 'gym', terms: ['gimnasio','gym','entrenar','entrenamiento','pesas','mancuerna','mancuernas','ejercicio','fisico','fuerza','musculo']},
+    {icon: 'book', terms: ['libro','libros','leer','lectura','aprender','estudio','estudiar','nota','notas','guia','pagina','conocimiento']},
+    {icon: 'calendar', terms: ['calendario','agenda','dia','dias','semana','semanas','mes','meses','fecha','turno','horario','cronograma','plazo']},
+    {icon: 'brain', terms: ['mente','mental','cerebro','pensar','pensamiento','idea','ideas','enfoque','foco','concentracion','decision','habito','habitos']},
+    {icon: 'target', terms: ['meta','metas','objetivo','objetivos','resultado','resultados','proposito','logro','logros','exito','avance','progreso']},
+    {icon: 'distraction', terms: ['distraccion','distracciones','ruido','caos','error','errores','falla','fallas','trampa','excusa','excusas','perder']},
+    {icon: 'screens', terms: ['celular','telefono','pantalla','pantallas','app','apps','notificacion','notificaciones','redes','video','scroll']},
+    {icon: 'path', terms: ['camino','caminos','rumbo','ruta','sendero','trayecto','seguir','continuar']},
+    {icon: 'shield', terms: ['escudo','proteccion','proteger','defensa','limite','limites','filtro','control']},
+    {icon: 'seed', terms: ['semilla','semillas','inicio','empezar','comenzar','origen','base','raiz','crecer']},
+  ];
+  const matchText = (t: string): Icon | null => { const c = normalize(t); if (!c) return null; for (const e of MAP) for (const tm of e.terms) if (c.includes(normalize(tm))) return e.icon; return null; };
+  let best: Icon | null = null; let bestS = -1;
+  for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) for (const w of seg.words ?? []) if (sec >= Number(w.start) - 0.08 && sec <= Number(w.end) + 0.65 && Number(w.start) >= bestS) { const f = matchText(w.word); if (f) { best = f; bestS = Number(w.start); } }
+  if (best) return best;
+  return matchText(`${scene.headline ?? ''} ${scene.kicker ?? ''}`) ?? scene.icon;
 };
-
-/* ------------------------------------------------------------------ */
-/* Escenas                                                            */
-/* ------------------------------------------------------------------ */
 
 const SCENE_SPECS: SceneSpec[] = [
   // --- 0-10s: gancho de contraste (fría) ----------------------------
