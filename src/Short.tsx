@@ -75,7 +75,7 @@ const isSpeakingAt = (sec: number): boolean => {
 };
 
 const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
-  const R: [Icon, string[]][] = [
+  const RULES: [Icon, string[]][] = [
     ['money', ['dinero','plata','billete','moneda','ahorro','ahorrar','inversion','invertir','ganar','gastar','gasto','ingreso','deuda','pagar','pago','precio','costo']],
     ['clock', ['reloj','tiempo','hora','minuto','segundo','tarde','temprano','rapido','lento']],
     ['house', ['casa','hogar','vivienda','habitacion','cuarto','departamento','alquiler']],
@@ -89,12 +89,18 @@ const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
     ['shield', ['escudo','proteger','limite','filtro','control','defensa']],
     ['seed', ['semilla','empezar','comenzar','inicio','origen','base','crecer']],
   ];
-  const hit = (t: string): Icon | null => { const n = normalize(t); for (const [ic, ws] of R) if (ws.some((w) => n.includes(w))) return ic; return null; };
-  const active: string[] = [];
+  const pick = (txt: string): Icon | null => {
+    const n = normalize(txt);
+    for (const [ic, ws] of RULES) if (ws.some((w) => n.includes(w))) return ic;
+    return null;
+  };
+  const phrase: string[] = [];
   for (const seg of subtitleJson.segments as {start?: number; end?: number; text?: string; words?: {word: string; start: number; end: number}[]}[]) {
-    if ((seg.words ?? []).some((w) => sec >= Number(w.start) - 0.1 && sec <= Number(w.end) + 0.6)) active.push(seg.text ?? '');
+    if ((seg.words ?? []).some((w) => sec >= Number(w.start) - 0.1 && sec <= Number(w.end) + 0.6)) {
+      if (seg.text) phrase.push(seg.text);
+    }
   }
-  return hit(active.join(' ')) ?? hit(`${scene.headline ?? ''} ${scene.kicker ?? ''}`) ?? scene.icon;
+  return pick(phrase.join(' ')) ?? pick(`${scene.headline ?? ''} ${scene.kicker ?? ''}`) ?? scene.icon;
 };
 
 const matchMeaning = (text: string): Icon | null => {
