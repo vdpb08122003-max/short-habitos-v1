@@ -51,44 +51,48 @@ const wordTime = (token: string): number | null => {
   }
   return null;
 };
+
 type PropKind = 'shovel' | 'money' | 'clock' | 'path' | 'brain' | 'target' | 'distraction' | 'key' | 'seed' | 'screens' | 'tag' | 'checklist' | 'shield' | 'book' | 'calendar';
 
 const PROP_KEYWORDS: {kind: PropKind; words: string[]}[] = [
   {kind: 'shovel', words: ['pala', 'palas', 'cavar', 'excavar', 'tierra', 'pozo', 'hoyo']},
-  {kind: 'money', words: ['dinero', 'plata', 'billete', 'ahorro', 'ahorrar', 'ganar', 'invertir']},
-  {kind: 'clock', words: ['tiempo', 'hora', 'horas', 'minutos', 'tarde', 'pronto', 'rapido', 'lento', 'reloj']},
-  {kind: 'path', words: ['camino', 'ruta', 'sendero', 'avanzar', 'avanza', 'seguir', 'segui', 'rumbo']},
-  {kind: 'brain', words: ['mente', 'mental', 'cerebro', 'pensar', 'piensa', 'idea', 'foco', 'atencion']},
-  {kind: 'target', words: ['meta', 'metas', 'objetivo', 'logro', 'lograr', 'resultado', 'resultados']},
-  {kind: 'distraction', words: ['distraccion', 'distracciones', 'distrae', 'ruido', 'excusa', 'trampa']},
-  {kind: 'key', words: ['clave', 'llave', 'solucion', 'abrir', 'puerta', 'secreto']},
-  {kind: 'seed', words: ['semilla', 'empezar', 'empezas', 'comenzar', 'origen', 'raiz']},
-  {kind: 'checklist', words: ['habito', 'habitos', 'paso', 'pasos', 'sistema', 'rutina', 'disciplina']},
+  {kind: 'money', words: ['dinero', 'plata', 'billete', 'billetes', 'ahorro', 'ahorrar', 'ganar', 'invertir', 'precio', 'costo']},
+  {kind: 'clock', words: ['tiempo', 'hora', 'horas', 'minutos', 'tarde', 'pronto', 'rapido', 'lento', 'reloj', 'espera']},
+  {kind: 'path', words: ['camino', 'ruta', 'sendero', 'avanzar', 'avanza', 'seguir', 'segui', 'rumbo', 'viaje']},
+  {kind: 'brain', words: ['mente', 'mental', 'cerebro', 'pensar', 'piensa', 'idea', 'ideas', 'enfoque', 'foco', 'atencion']},
+  {kind: 'target', words: ['meta', 'metas', 'objetivo', 'objetivos', 'blanco', 'logro', 'lograr', 'resultado', 'resultados']},
+  {kind: 'distraction', words: ['distraccion', 'distracciones', 'distrae', 'ruido', 'excusa', 'excusas', 'trampa']},
+  {kind: 'key', words: ['clave', 'llave', 'solucion', 'abrir', 'puerta', 'secreto', 'desbloquear', 'escalera']},
+  {kind: 'seed', words: ['semilla', 'semillas', 'empezar', 'empezas', 'comenzar', 'origen', 'raiz', 'brotar']},
+  {kind: 'checklist', words: ['habito', 'habitos', 'paso', 'pasos', 'sistema', 'rutina', 'disciplina', 'esfuerzo', 'orden']},
+  {kind: 'shield', words: ['proteger', 'defensa', 'limite', 'limites', 'resistir', 'firme']},
+  {kind: 'book', words: ['aprender', 'leer', 'leccion', 'sabiduria', 'historia', 'libro', 'libreta']},
+  {kind: 'calendar', words: ['dia', 'dias', 'diario', 'todos', 'semana', 'constancia', 'mes']},
 ];
 
 const isSpeakingAt = (sec: number): boolean => {
-  for (const seg of subtitleJson.segments as {start?: number; end?: number; words?: {start: number; end: number}[]}[]) {
+  for (const seg of subtitleJson.segments as {start?: number; end?: number; words?: {word: string; start: number; end: number}[]}[]) {
     if (seg.words?.length) {
       for (const w of seg.words) if (sec >= w.start - 0.04 && sec <= w.end + 0.06) return true;
-    } else if (typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start && sec <= seg.end) {
-      return true;
-    }
+    } else if (typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start && sec <= seg.end) return true;
   }
   return false;
 };
 
-const detectSpokenProp = (sec: number, fallbackIcon: Icon): PropKind => {
+const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
   for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
     for (const w of seg.words ?? []) {
-      if (w.start <= sec + 0.05 && w.end >= sec - 2.2) {
+      if (w.start <= sec + 0.05 && w.end >= sec - 2.0) {
         const nw = normalize(w.word);
-        for (const item of PROP_KEYWORDS) if (item.words.includes(nw)) return item.kind;
+        for (const e of PROP_KEYWORDS) if (e.words.includes(nw)) return e.kind;
       }
     }
   }
-  return fallbackIcon;
+  for (const tok of `${scene.headline} ${scene.kicker} ${scene.tags.map((t) => t.text).join(' ')}`.split(/\s+/).map(normalize)) {
+    for (const e of PROP_KEYWORDS) if (e.words.includes(tok)) return e.kind;
+  }
+  return scene.icon;
 };
-
 
 /* ------------------------------------------------------------------ */
 /* Escenas                                                            */
@@ -784,6 +788,27 @@ const Sfx: React.FC = () => {
           );
         })
       )}
+      {/* Sonido al aparecer un dibujo nuevo por palabra clave */}
+      {(() => {
+        const seen = new Set<PropKind>([SCENES[0].icon as PropKind]);
+        const hits: number[] = [];
+        for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
+          for (const w of seg.words ?? []) {
+            const nw = normalize(w.word);
+            for (const e of PROP_KEYWORDS) {
+              if (e.words.includes(nw) && !seen.has(e.kind)) {
+                seen.add(e.kind);
+                hits.push(Math.round(w.start * fps));
+              }
+            }
+          }
+        }
+        return hits.map((fr, idx) => (
+          <Sequence key={`prop-sfx-${idx}`} from={fr} durationInFrames={7}>
+            <Audio src={staticFile(idx % 2 === 0 ? 'sfx/pop.wav' : 'sfx/click.wav')} volume={0.22} />
+          </Sequence>
+        ));
+      })()}
       {/* Acentos extra por palabras clave */}
       {SOUND_CUES.map((cue, i) => {
         const t = wordTime(cue.word);
@@ -944,7 +969,7 @@ export const Short: React.FC = () => {
       </div>
 
       {/* Pizarra interactiva + Mini Presentador animado */}
-      <WhiteboardStage scene={scene} frame={frame} fps={fps} pal={pal} />
+      <WhiteboardStage scene={scene} frame={frame} seconds={seconds} fps={fps} pal={pal} />
 
       {/* Subtítulos karaoke (zona superior) */}
       <Captions seconds={seconds} frame={frame} pal={pal} />
