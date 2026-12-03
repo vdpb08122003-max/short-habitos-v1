@@ -51,90 +51,44 @@ const wordTime = (token: string): number | null => {
   }
   return null;
 };
-
-type PropKind =
-  | 'shovel'
-  | 'money'
-  | 'clock'
-  | 'path'
-  | 'brain'
-  | 'target'
-  | 'distraction'
-  | 'key'
-  | 'seed'
-  | 'screens'
-  | 'tag'
-  | 'checklist'
-  | 'shield'
-  | 'book'
-  | 'calendar';
+type PropKind = 'shovel' | 'money' | 'clock' | 'path' | 'brain' | 'target' | 'distraction' | 'key' | 'seed' | 'screens' | 'tag' | 'checklist' | 'shield' | 'book' | 'calendar';
 
 const PROP_KEYWORDS: {kind: PropKind; words: string[]}[] = [
   {kind: 'shovel', words: ['pala', 'palas', 'cavar', 'excavar', 'tierra', 'pozo', 'hoyo']},
-  {kind: 'money', words: ['dinero', 'plata', 'billete', 'billetes', 'ahorro', 'ahorrar', 'ganar', 'invertir', 'precio', 'costo']},
-  {kind: 'clock', words: ['tiempo', 'hora', 'horas', 'minutos', 'tarde', 'pronto', 'rapido', 'lento', 'reloj', 'espera']},
-  {kind: 'path', words: ['camino', 'ruta', 'sendero', 'avanzar', 'avanza', 'seguir', 'segui', 'rumbo', 'viaje']},
-  {kind: 'brain', words: ['mente', 'mental', 'cerebro', 'pensar', 'piensa', 'idea', 'ideas', 'enfoque', 'foco', 'atencion']},
-  {kind: 'target', words: ['meta', 'metas', 'objetivo', 'objetivos', 'blanco', 'logro', 'lograr', 'resultado', 'resultados']},
-  {kind: 'distraction', words: ['distraccion', 'distracciones', 'distrae', 'ruido', 'excusa', 'excusas', 'trampa']},
-  {kind: 'key', words: ['clave', 'llave', 'solucion', 'abrir', 'puerta', 'secreto', 'desbloquear']},
-  {kind: 'seed', words: ['semilla', 'semillas', 'empezar', 'empezas', 'comenzar', 'origen', 'raiz', 'brotar']},
-  {kind: 'checklist', words: ['habito', 'habitos', 'paso', 'pasos', 'sistema', 'rutina', 'disciplina', 'orden']},
-  {kind: 'shield', words: ['proteger', 'defensa', 'limite', 'limites', 'resistir', 'firme']},
-  {kind: 'book', words: ['aprender', 'leer', 'leccion', 'sabiduria', 'historia', 'libro']},
-  {kind: 'calendar', words: ['dia', 'dias', 'diario', 'todos', 'semana', 'constancia', 'mes']},
+  {kind: 'money', words: ['dinero', 'plata', 'billete', 'ahorro', 'ahorrar', 'ganar', 'invertir']},
+  {kind: 'clock', words: ['tiempo', 'hora', 'horas', 'minutos', 'tarde', 'pronto', 'rapido', 'lento', 'reloj']},
+  {kind: 'path', words: ['camino', 'ruta', 'sendero', 'avanzar', 'avanza', 'seguir', 'segui', 'rumbo']},
+  {kind: 'brain', words: ['mente', 'mental', 'cerebro', 'pensar', 'piensa', 'idea', 'foco', 'atencion']},
+  {kind: 'target', words: ['meta', 'metas', 'objetivo', 'logro', 'lograr', 'resultado', 'resultados']},
+  {kind: 'distraction', words: ['distraccion', 'distracciones', 'distrae', 'ruido', 'excusa', 'trampa']},
+  {kind: 'key', words: ['clave', 'llave', 'solucion', 'abrir', 'puerta', 'secreto']},
+  {kind: 'seed', words: ['semilla', 'empezar', 'empezas', 'comenzar', 'origen', 'raiz']},
+  {kind: 'checklist', words: ['habito', 'habitos', 'paso', 'pasos', 'sistema', 'rutina', 'disciplina']},
 ];
 
 const isSpeakingAt = (sec: number): boolean => {
-  for (const segment of subtitleJson.segments as {
-    start?: number;
-    end?: number;
-    words?: {word: string; start: number; end: number}[];
-  }[]) {
-    if (segment.words && segment.words.length > 0) {
-      for (const w of segment.words) {
-        if (sec >= w.start - 0.04 && sec <= w.end + 0.06) return true;
-      }
-    } else if (typeof segment.start === 'number' && typeof segment.end === 'number') {
-      if (sec >= segment.start && sec <= segment.end) return true;
+  for (const seg of subtitleJson.segments as {start?: number; end?: number; words?: {start: number; end: number}[]}[]) {
+    if (seg.words?.length) {
+      for (const w of seg.words) if (sec >= w.start - 0.04 && sec <= w.end + 0.06) return true;
+    } else if (typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start && sec <= seg.end) {
+      return true;
     }
   }
   return false;
 };
 
-const activeSpokenWord = (sec: number): string | null => {
-  for (const segment of subtitleJson.segments as {
-    words?: {word: string; start: number; end: number}[];
-  }[]) {
-    for (const w of segment.words ?? []) {
-      if (sec >= w.start - 0.03 && sec <= w.end + 0.08) {
-        return normalize(w.word);
-      }
-    }
-  }
-  return null;
-};
-
 const detectSpokenProp = (sec: number, fallbackIcon: Icon): PropKind => {
-  // Busca en ventana reciente de los últimos 2.2s de audio hablado
-  const recentWords: string[] = [];
-  for (const segment of subtitleJson.segments as {
-    words?: {word: string; start: number; end: number}[];
-  }[]) {
-    for (const w of segment.words ?? []) {
+  for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
+    for (const w of seg.words ?? []) {
       if (w.start <= sec + 0.05 && w.end >= sec - 2.2) {
-        recentWords.push(normalize(w.word));
+        const nw = normalize(w.word);
+        for (const item of PROP_KEYWORDS) if (item.words.includes(nw)) return item.kind;
       }
-    }
-  }
-  for (let i = recentWords.length - 1; i >= 0; i--) {
-    const nw = recentWords[i];
-    for (const entry of PROP_KEYWORDS) {
-      if (entry.words.includes(nw)) return entry.kind;
     }
   }
   return fallbackIcon;
 };
+
 
 /* ------------------------------------------------------------------ */
 /* Escenas                                                            */
@@ -471,143 +425,14 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
 /* Pizarra interactiva + Mini Presentador animado                             */
 /* -------------------------------------------------------------------------- */
 
-const PropArt = ({kind, color, frame}: {kind: PropKind; color: string; frame: number}) => {
-  const pulse = 1 + Math.sin(frame * 0.14) * 0.035;
-  const wiggle = Math.sin(frame * 0.18) * 4;
-  return (
-    <g
-      transform={`translate(540, 925) scale(${pulse}) rotate(${wiggle})`}
-      fill="none"
-      stroke={color}
-      strokeWidth="9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {kind === 'shovel' && (
-        <g transform="rotate(-24)">
-          {/* Mango de madera/trazo */}
-          <line x1="-85" y1="85" x2="55" y2="-55" strokeWidth="10" />
-          {/* Empuñadura en D */}
-          <path d="M45 -65 L75 -95 L95 -75 L65 -45" strokeWidth="9" />
-          {/* Cabeza de pala */}
-          <path d="M-125 65 L-55 55 L-45 125 L-95 145 L-135 105 Z" fill={withAlpha(color, 0.22)} />
-        </g>
-      )}
-      {kind === 'money' && (
-        <g>
-          <rect x="-125" y="-65" width="250" height="130" rx="18" fill={withAlpha(color, 0.16)} />
-          <circle cx="0" cy="0" r="38" />
-          <path d="M-12 -18 C-12 -28 12 -28 12 -16 C12 -4 -12 -2 -12 12 C-12 24 12 24 12 14" />
-          <line x1="0" y1="-28" x2="0" y2="28" strokeWidth="6" />
-        </g>
-      )}
-      {kind === 'clock' && (
-        <g>
-          <circle cx="0" cy="0" r="105" fill={withAlpha(color, 0.12)} />
-          <line x1="0" y1="0" x2="0" y2="-62" />
-          <line x1="0" y1="0" x2="48" y2="24" />
-          <circle cx="0" cy="0" r="8" fill={color} />
-        </g>
-      )}
-      {kind === 'path' && (
-        <g>
-          <path d="M-120 95 C-60 40 60 40 0 -10 C-60 -60 60 -95 120 -115" strokeDasharray="18 14" />
-          <circle cx="-120" cy="95" r="12" fill={color} />
-          <polygon points="120,-115 92,-118 108,-88" fill={color} />
-        </g>
-      )}
-      {kind === 'brain' && (
-        <g>
-          <path
-            d="M-10 85 L-10 25 C-65 25 -95 -10 -88 -55 C-82 -92 -42 -108 -5 -95 C32 -108 78 -90 86 -52 C95 -8 62 25 12 25 L12 85 Z"
-            fill={withAlpha(color, 0.15)}
-          />
-          <path d="M-45 -45 C-25 -55 -15 -30 -35 -18" strokeWidth="6" />
-          <path d="M35 -48 C55 -35 45 -12 25 -22" strokeWidth="6" />
-        </g>
-      )}
-      {kind === 'target' && (
-        <g>
-          <circle cx="0" cy="0" r="105" />
-          <circle cx="0" cy="0" r="68" />
-          <circle cx="0" cy="0" r="32" fill={withAlpha(color, 0.25)} />
-          <line x1="75" y1="-75" x2="15" y2="-15" />
-          <polygon points="15,-15 22,-42 42,-22" fill={color} />
-        </g>
-      )}
-      {kind === 'distraction' && (
-        <g>
-          <rect x="-110" y="-75" width="220" height="150" rx="18" />
-          <line x1="-55" y1="-35" x2="55" y2="35" />
-          <line x1="55" y1="-35" x2="-55" y2="35" />
-        </g>
-      )}
-      {kind === 'key' && (
-        <g transform="rotate(-20)">
-          <circle cx="-65" cy="0" r="46" fill={withAlpha(color, 0.16)} />
-          <line x1="-19" y1="0" x2="115" y2="0" />
-          <line x1="75" y1="0" x2="75" y2="34" />
-          <line x1="105" y1="0" x2="105" y2="34" />
-        </g>
-      )}
-      {kind === 'seed' && (
-        <g>
-          <path d="M0 95 C-75 45 -70 -45 0 -105 C70 -45 75 45 0 95 Z" fill={withAlpha(color, 0.18)} />
-          <line x1="0" y1="85" x2="0" y2="-75" strokeWidth="6" />
-        </g>
-      )}
-      {kind === 'checklist' && (
-        <g>
-          <rect x="-95" y="-105" width="190" height="210" rx="18" />
-          <polyline points="-62,-48 -46,-32 -20,-64" />
-          <line x1="5" y1="-48" x2="65" y2="-48" />
-          <polyline points="-62,8 -46,24 -20,-8" />
-          <line x1="5" y1="8" x2="65" y2="8" />
-          <line x1="-62" y1="62" x2="65" y2="62" />
-        </g>
-      )}
-      {kind === 'shield' && (
-        <g>
-          <path d="M0 -105 L95 -65 C90 25 48 85 0 110 C-48 85 -90 25 -95 -65 Z" fill={withAlpha(color, 0.16)} />
-          <polyline points="-35,4 -10,28 38,-24" />
-        </g>
-      )}
-      {kind === 'book' && (
-        <g>
-          <path d="M0 -70 C-45 -95 -95 -90 -115 -75 L-115 78 C-90 62 -42 65 0 90 C42 65 90 62 115 78 L115 -75 C95 -90 45 -95 0 -70 Z" />
-          <line x1="0" y1="-70" x2="0" y2="90" />
-        </g>
-      )}
-      {kind === 'calendar' && (
-        <g>
-          <rect x="-95" y="-85" width="190" height="185" rx="18" />
-          <line x1="-95" y1="-35" x2="95" y2="-35" />
-          <line x1="-50" y1="-105" x2="-50" y2="-65" />
-          <line x1="50" y1="-105" x2="50" y2="-65" />
-          <circle cx="0" cy="30" r="24" fill={withAlpha(color, 0.25)} />
-        </g>
-      )}
-      {(kind === 'screens' || kind === 'tag') && (
-        <g>
-          <rect x="-105" y="-75" width="210" height="140" rx="16" />
-          <line x1="-45" y1="90" x2="45" y2="90" />
-          <line x1="0" y1="65" x2="0" y2="90" />
-        </g>
-      )}
-    </g>
-  );
-};
-
 const WhiteboardStage = ({
   scene,
   frame,
-  seconds,
   fps,
   pal,
 }: {
   scene: Scene;
   frame: number;
-  seconds: number;
   fps: number;
   pal: Palette;
 }) => {
@@ -617,51 +442,23 @@ const WhiteboardStage = ({
     fps,
     config: {damping: 15, stiffness: 145, mass: 0.7},
   });
-  const boardScale = interpolate(boardSpring, [0, 1], [0.94, 1]);
+  const boardScale = interpolate(boardSpring, [0, 1], [0.92, 1]);
   const boardOp = interpolate(local, [0, 10], [0, 1], {extrapolateRight: 'clamp'});
 
-  // Dibujo dinámico según lo que se dice en el audio
-  const propKind = detectSpokenProp(seconds, scene.icon);
-  const propChangeTick = Math.floor(seconds * 2.2) + (activeSpokenWord(seconds)?.length ?? 0);
-  const propSpring = spring({
-    frame: local % 12,
+  // Animación del mini presentador (respiración, asentimiento al hablar y brazo señalando)
+  const bobY = Math.sin(frame * 0.16) * 5;
+  const headTilt = Math.sin(frame * 0.22) * 4;
+  const blink = frame % 95 < 4 ? 0.12 : 1;
+
+  // Cada vez que aparece un tag (frames 0, 14, 28, 42...) el brazo hace gesto de señalar la pizarra
+  const activeStep = Math.min(scene.tags.length, Math.floor(local / 14));
+  const stepLocal = local - activeStep * 14;
+  const pointSpring = spring({
+    frame: Math.max(0, stepLocal),
     fps,
-    config: {damping: 12, stiffness: 185, mass: 0.5},
+    config: {damping: 11, stiffness: 180, mass: 0.5},
   });
-
-  // Boca sincronizada solo cuando el narrador está hablando
-  const speaking = isSpeakingAt(seconds);
-  const mouthOpen = speaking ? 0.35 + Math.abs(Math.sin(frame * 0.45)) * 0.65 : 0;
-  const headNod = speaking ? Math.sin(frame * 0.28) * 5 : Math.sin(frame * 0.06) * 1.5;
-  const bobY = Math.sin(frame * 0.14) * 5;
-  const blink = frame % 105 < 4 ? 0.1 : 1;
-
-  // Movimiento libre del muñeco alrededor de la pizarra (cambia de lugar suavemente)
-  const movePhase = Math.floor(seconds / 2.6) + scene.phase * 3;
-  const freeTargetX = 110 + ((movePhase * 173 + Math.round(Math.sin(movePhase * 1.7) * 260) + 600) % 680);
-  const freeTargetY = 560 + ((movePhase * 137 + Math.round(Math.cos(movePhase * 2.1) * 220) + 600) % 520);
-
-  const posXSpring = spring({
-    frame: Math.max(0, frame - Math.floor(seconds / 2.6) * Math.round(fps * 2.6)),
-    fps,
-    config: {damping: 16, stiffness: 95, mass: 0.9},
-  });
-  const charX = interpolate(posXSpring, [0, 1], [
-    110 + (((movePhase - 1) * 173 + Math.round(Math.sin((movePhase - 1) * 1.7) * 260) + 600) % 680),
-    freeTargetX,
-  ]);
-  const charY = interpolate(posXSpring, [0, 1], [
-    560 + (((movePhase - 1) * 137 + Math.round(Math.cos((movePhase - 1) * 2.1) * 220) + 600) % 520),
-    freeTargetY,
-  ]);
-
-  // Centro aproximado de la pizarra para que el muñeco siempre apunte hacia ella
-  const boardCenterX = 540;
-  const boardCenterY = 900;
-  const shoulderX = charX;
-  const shoulderY = charY + bobY + 42;
-  const angleToBoardDeg = (Math.atan2(boardCenterY - shoulderY, boardCenterX - shoulderX) * 180) / Math.PI;
-  const pointPulse = Math.sin(frame * 0.22) * 5;
+  const armAngle = interpolate(pointSpring, [0, 1], [-12, -34 + activeStep * 7]);
 
   return (
     <div
@@ -670,25 +467,23 @@ const WhiteboardStage = ({
         top: 430,
         left: 0,
         width: 1080,
-        height: 1140,
+        height: 1120,
         pointerEvents: 'none',
       }}
     >
-      {/* PIZARRA DE ESTUDIO */}
+      {/* PIZARRA PRINCIPAL */}
       <div
-        key={`board-${scene.phase}`}
         style={{
           position: 'absolute',
-          top: 24,
-          left: 145,
-          width: 790,
+          top: 20,
+          left: 195,
+          width: 825,
           minHeight: 860,
           borderRadius: 34,
-          background:
-            'linear-gradient(165deg, rgba(16, 22, 40, 0.92) 0%, rgba(9, 13, 25, 0.96) 100%)',
+          background: 'linear-gradient(165deg, rgba(16, 22, 40, 0.92) 0%, rgba(9, 13, 25, 0.96) 100%)',
           border: `3px solid ${withAlpha(pal.accent, 0.65)}`,
           boxShadow: `0 24px 70px rgba(0,0,0,0.65), inset 0 0 40px ${withAlpha(pal.glow, 0.16)}`,
-          padding: '36px 42px 42px 42px',
+          padding: '38px 44px 44px 44px',
           boxSizing: 'border-box',
           opacity: boardOp,
           transform: `scale(${boardScale})`,
@@ -698,8 +493,8 @@ const WhiteboardStage = ({
           justifyContent: 'space-between',
         }}
       >
-        {/* Cabecera de la pizarra */}
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12}}>
+        {/* Barra superior de la pizarra (estilo estudio) */}
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14}}>
           <div style={{display: 'flex', gap: 10}}>
             <span style={{width: 13, height: 13, borderRadius: '50%', background: pal.alert}} />
             <span style={{width: 13, height: 13, borderRadius: '50%', background: pal.accent}} />
@@ -718,41 +513,35 @@ const WhiteboardStage = ({
           </span>
         </div>
 
-        {/* Titular de la escena */}
+        {/* Titular en la pizarra */}
         <div
           style={{
             fontFamily: FONTS.display,
-            fontSize: 42,
+            fontSize: 44,
             fontWeight: 900,
             lineHeight: 1.08,
             color: pal.text,
             textShadow: '0 3px 14px rgba(0,0,0,0.7)',
-            marginBottom: 8,
+            marginBottom: 12,
           }}
         >
           {scene.headline}
         </div>
 
-        {/* Ilustración dinámica según lo que dice el narrador */}
-        <div
-          key={`prop-${propKind}-${Math.floor(propChangeTick / 4)}`}
-          style={{
-            position: 'relative',
-            width: '100%',
-            height: 300,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            transform: `scale(${interpolate(propSpring, [0, 1], [0.85, 1])})`,
-          }}
-        >
-          <svg width="380" height="300" viewBox="360 740 360 360" style={{overflow: 'visible'}}>
-            <PropArt kind={propKind} color={pal.accent} frame={local} />
+        {/* Diagrama / Ícono animado centrado dentro de la pizarra */}
+        <div style={{position: 'relative', width: '100%', height: 280, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <svg
+            width="360"
+            height="280"
+            viewBox="310 720 460 410"
+            style={{overflow: 'visible'}}
+          >
+            <IconArt icon={scene.icon} color={pal.accent} frame={local} />
           </svg>
         </div>
 
-        {/* Etiquetas clave de la escena */}
-        <div style={{display: 'flex', flexDirection: 'column', gap: 12, marginTop: 8}}>
+        {/* Puntos clave que van brotando uno por uno en la pizarra */}
+        <div style={{display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8}}>
           {scene.tags.map((tag, i) => {
             const itemDelay = i * 14;
             const itemSpring = spring({
@@ -762,7 +551,7 @@ const WhiteboardStage = ({
             });
             const visible = local >= itemDelay;
             const sc = visible ? interpolate(itemSpring, [0, 1], [0.78, 1]) : 0;
-            const tx = visible ? interpolate(itemSpring, [0, 1], [-24, 0]) : -24;
+            const tx = visible ? interpolate(itemSpring, [0, 1], [-28, 0]) : -28;
             return (
               <div
                 key={tag.text}
@@ -773,12 +562,12 @@ const WhiteboardStage = ({
                   display: 'flex',
                   alignItems: 'center',
                   gap: 14,
-                  padding: '13px 20px',
+                  padding: '14px 22px',
                   borderRadius: 18,
                   background: withAlpha(pal.accent, 0.14),
                   border: `1.5px solid ${withAlpha(pal.accent, 0.55)}`,
                   color: pal.text,
-                  fontSize: 21,
+                  fontSize: 22,
                   fontWeight: 900,
                   letterSpacing: 0.8,
                   textTransform: 'uppercase',
@@ -801,56 +590,88 @@ const WhiteboardStage = ({
         </div>
       </div>
 
-      {/* MUÑECO DE MOVIMIENTO LIBRE APUNTANDO SIEMPRE A LA PIZARRA */}
+      {/* MINI PRESENTADOR ANIMADO (IZQUIERDA, EXPLICANDO Y SEÑALANDO) */}
       <svg
-        width="320"
-        height="460"
-        viewBox="-160 -160 320 320"
+        width="340"
+        height="540"
+        viewBox="0 0 340 540"
         style={{
           position: 'absolute',
-          left: charX - 160,
-          top: charY - 160,
+          left: 12,
+          bottom: 95,
           overflow: 'visible',
-          filter: 'drop-shadow(0 14px 24px rgba(0,0,0,0.65))',
+          filter: 'drop-shadow(0 16px 28px rgba(0,0,0,0.65))',
         }}
       >
-        <g transform={`translate(0, ${bobY})`}>
-          {/* Sombra base */}
-          <ellipse cx="0" cy="118" rx="46" ry="10" fill="rgba(0,0,0,0.45)" />
+        <g transform={`translate(115, ${245 + bobY})`}>
+          {/* Sombra en el piso */}
+          <ellipse cx="0" cy="245" rx="58" ry="12" fill="rgba(0,0,0,0.45)" />
 
           {/* Piernas */}
-          <path d="M-15 62 L-20 112" stroke="#1e293b" strokeWidth="15" strokeLinecap="round" />
-          <path d="M15 62 L20 112" stroke="#1e293b" strokeWidth="15" strokeLinecap="round" />
-          <ellipse cx="-20" cy="114" rx="15" ry="7" fill={pal.accent} />
-          <ellipse cx="22" cy="114" rx="15" ry="7" fill={pal.accent} />
+          <path d="M-18 135 L-24 235" stroke="#1e293b" strokeWidth="18" strokeLinecap="round" />
+          <path d="M18 135 L24 235" stroke="#1e293b" strokeWidth="18" strokeLinecap="round" />
+          {/* Zapatos */}
+          <ellipse cx="-20" cy="238" rx="18" ry="8" fill={pal.accent} />
+          <ellipse cx="28" cy="238" rx="18" ry="8" fill={pal.accent} />
 
-          {/* Torso */}
+          {/* Torso / Camiseta */}
           <path
-            d="M-34 10 C-34 -8 34 -8 34 10 L40 68 C40 76 -40 76 -40 68 Z"
+            d="M-42 35 C-42 15 42 15 42 35 L48 142 C48 152 -48 152 -48 142 Z"
             fill="#0f172a"
             stroke={pal.accent}
-            strokeWidth="3.5"
+            strokeWidth="4"
+          />
+          {/* Detalle corbata / acento */}
+          <path d="M0 30 L-8 85 L0 102 L8 85 Z" fill={pal.accent} />
+
+          {/* Brazo izquierdo (apoyado / gesto natural) */}
+          <path
+            d="M-42 48 Q-68 95 -46 135"
+            fill="none"
+            stroke="#f8fafc"
+            strokeWidth="15"
+            strokeLinecap="round"
           />
 
-          {/* Brazo y puntero orientados siempre hacia el centro de la pizarra */}
-          <g transform={`translate(0, 24) rotate(${angleToBoardDeg + pointPulse * 0.4})`}>
-            <path d="M0 0 L76 0" stroke="#f8fafc" strokeWidth="13" strokeLinecap="round" />
-            <circle cx="80" cy="0" r="8.5" fill="#fde68a" />
-            <line x1="84" y1="0" x2="152" y2="0" stroke={pal.accent} strokeWidth="4.5" strokeLinecap="round" />
-            <circle cx="155" cy="0" r="5.5" fill={pal.alert} />
+          {/* Brazo derecho + puntero señalando la pizarra */}
+          <g transform={`translate(38, 46) rotate(${armAngle})`}>
+            <path
+              d="M0 0 L88 0"
+              stroke="#f8fafc"
+              strokeWidth="15"
+              strokeLinecap="round"
+            />
+            <circle cx="92" cy="0" r="10" fill="#fde68a" />
+            {/* Puntero de expositor */}
+            <line
+              x1="96"
+              y1="0"
+              x2="175"
+              y2="-6"
+              stroke={pal.accent}
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <circle cx="177" cy="-6" r="6" fill={pal.alert} />
           </g>
 
-          {/* Cabeza con boca sincronizada a la voz */}
-          <g transform={`translate(0, -34) rotate(${headNod})`}>
-            <circle cx="0" cy="0" r="38" fill="#fde68a" stroke="#0f172a" strokeWidth="3.5" />
-            <path d="M-38 -6 C-38 -38 38 -38 38 -6 C26 -20 -22 -22 -38 -6 Z" fill="#0f172a" />
-            <ellipse cx="-11" cy="-3" rx="4.5" ry={5.5 * blink} fill="#0f172a" />
-            <ellipse cx="11" cy="-3" rx="4.5" ry={5.5 * blink} fill="#0f172a" />
+          {/* Cabeza expresiva */}
+          <g transform={`translate(0, -34) rotate(${headTilt})`}>
+            <circle cx="0" cy="0" r="46" fill="#fde68a" stroke="#0f172a" strokeWidth="4" />
+            {/* Cabello estilizado */}
+            <path
+              d="M-46 -8 C-46 -46 46 -46 46 -8 C34 -24 -26 -26 -46 -8 Z"
+              fill="#0f172a"
+            />
+            {/* Ojos mirando hacia la pizarra */}
+            <ellipse cx="10" cy="-4" rx="5" ry={6 * blink} fill="#0f172a" />
+            <ellipse cx="30" cy="-4" rx="5" ry={6 * blink} fill="#0f172a" />
+            {/* Boca animada hablando */}
             <ellipse
-              cx="0"
-              cy="15"
-              rx={speaking ? 9 : 7}
-              ry={speaking ? 2 + mouthOpen * 7 : 1.5}
+              cx="20"
+              cy="17"
+              rx="10"
+              ry={3 + Math.abs(Math.sin(frame * 0.38)) * 6}
               fill="#0f172a"
             />
           </g>
@@ -963,29 +784,6 @@ const Sfx: React.FC = () => {
           );
         })
       )}
-      {/* Pop cuando aparece un dibujo nuevo según lo que dice la voz */}
-      {(() => {
-        const seenKinds = new Set<PropKind>([SCENES[0].icon as PropKind]);
-        const hits: {frame: number; kind: PropKind}[] = [];
-        for (const segment of subtitleJson.segments as {
-          words?: {word: string; start: number; end: number}[];
-        }[]) {
-          for (const w of segment.words ?? []) {
-            const nw = normalize(w.word);
-            for (const entry of PROP_KEYWORDS) {
-              if (entry.words.includes(nw) && !seenKinds.has(entry.kind)) {
-                seenKinds.add(entry.kind);
-                hits.push({frame: Math.round(w.start * fps), kind: entry.kind});
-              }
-            }
-          }
-        }
-        return hits.map((h, idx) => (
-          <Sequence key={`prop-sfx-${idx}`} from={h.frame} durationInFrames={7}>
-            <Audio src={staticFile('sfx/pop.wav')} volume={0.22} />
-          </Sequence>
-        ));
-      })()}
       {/* Acentos extra por palabras clave */}
       {SOUND_CUES.map((cue, i) => {
         const t = wordTime(cue.word);
@@ -1146,7 +944,7 @@ export const Short: React.FC = () => {
       </div>
 
       {/* Pizarra interactiva + Mini Presentador animado */}
-      <WhiteboardStage scene={scene} frame={frame} seconds={seconds} fps={fps} pal={pal} />
+      <WhiteboardStage scene={scene} frame={frame} fps={fps} pal={pal} />
 
       {/* Subtítulos karaoke (zona superior) */}
       <Captions seconds={seconds} frame={frame} pal={pal} />
