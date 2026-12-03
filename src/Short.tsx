@@ -139,6 +139,42 @@ const phraseMeaning = matchMeaning(activePhraseParts.join(' '));
   return scene.icon;
 };
 
+const matchMeaning = (text: string): Icon | null => {
+    const norm = normalize(text);
+    if (!norm) return null;
+    for (const rule of SEMANTIC_RULES) {
+      for (const pat of rule.patterns) {
+        const np = normalize(pat);
+        if (np.length >= 3 && norm.includes(np)) {
+          return rule.icon;
+        }
+      }
+    }
+    return null;
+  };
+// Construir la frase hablada activa alrededor del segundo actual
+  const activePhraseParts: string[] = [];
+  for (const seg of subtitleJson.segments as {start?: number; end?: number; text?: string; words?: {word: string; start: number; end: number}[]}[]) {
+    const segWords = seg.words ?? [];
+    const wordHit = segWords.some((w) => sec >= Number(w.start) - 0.1 && sec <= Number(w.end) + 0.6);
+    const segHit = typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start - 0.1 && sec <= seg.end + 0.5;
+    if (wordHit || segHit) {
+      if (typeof seg.text === 'string' && seg.text.trim()) {
+        activePhraseParts.push(seg.text);
+      } else if (segWords.length > 0) {
+        activePhraseParts.push(segWords.map((w) => w.word).join(' '));
+      }
+    }
+  }
+const phraseMeaning = matchMeaning(activePhraseParts.join(' '));
+  if (phraseMeaning) return phraseMeaning;
+
+  const sceneMeaning = matchMeaning(`${scene.headline ?? ''} ${scene.kicker ?? ''}`);
+  if (sceneMeaning) return sceneMeaning;
+
+  return scene.icon;
+};
+
 const SCENE_SPECS: SceneSpec[] = [
   // --- 0-10s: gancho de contraste (fría) ----------------------------
   {
