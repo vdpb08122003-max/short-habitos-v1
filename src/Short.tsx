@@ -553,9 +553,9 @@ const WhiteboardStage = ({
             viewBox="310 720 460 410"
             style={{overflow: 'visible'}}
           >
-            <IconArt icon={scene.icon} color={pal.accent} frame={local} />
+            <IconArt icon={detectSpokenProp(seconds, scene)} color={pal.accent} frame={local} />
           
-        {scene.icon === ('gym' as PropKind) && (<g transform="translate(540, 925) rotate(-22)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><line x1="-85" y1="0" x2="85" y2="0" strokeWidth="11" /><rect x="-95" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="71" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="-64" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /><rect x="48" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /></g>)}
+        {detectSpokenProp(seconds, scene) === ('gym' as PropKind) && (<g transform="translate(540, 925) rotate(-22)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><line x1="-85" y1="0" x2="85" y2="0" strokeWidth="11" /><rect x="-95" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="71" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="-64" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /><rect x="48" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /></g>)}
       </svg>
         </div>
 
@@ -690,7 +690,7 @@ const WhiteboardStage = ({
               cx="20"
               cy="17"
               rx="10"
-              ry={3 + Math.abs(Math.sin(frame * 0.38)) * 6}
+              ry={isSpeakingAt(seconds) ? 1.5 + Math.abs(Math.sin(frame * 0.42)) * 6.5 : 0.6}
               fill="#0f172a"
             />
           </g>
