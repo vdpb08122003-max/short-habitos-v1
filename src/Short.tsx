@@ -86,18 +86,22 @@ const isSpeakingAt = (sec: number): boolean => {
 const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
   let bestKind: PropKind | null = null;
   let bestStart = -1;
+  const gymStems = ['gimnas', 'gimnac', 'mancuern', 'pesa', 'entren', 'muscul', 'braz', 'fuerz'];
+
+  const matchesList = (nw: string, list: string[]) =>
+    list.some((item) => nw === item || (item.length >= 4 && nw.startsWith(item)));
+
   for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
     for (const w of seg.words ?? []) {
-      if (w.start <= sec + 0.02 && sec - w.end <= 1.6) {
+      if (w.start <= sec + 0.08 && sec - w.end <= 0.65) {
         const nw = normalize(w.word);
-        if (['gimnasio', 'gimnacio', 'mancuerna', 'mancuernas', 'pesa', 'pesas', 'entrenar', 'entreno', 'musculo', 'musculos', 'brazo', 'brazos', 'fuerza'].includes(nw)) {
-          if (w.start >= bestStart) {
-            bestStart = w.start;
-            bestKind = 'gym' as PropKind;
-          }
+        if (!nw) continue;
+        if (matchesList(nw, gymStems) && w.start >= bestStart) {
+          bestStart = w.start;
+          bestKind = 'gym' as PropKind;
         }
         for (const e of PROP_KEYWORDS) {
-          if (e.words.includes(nw) && w.start >= bestStart) {
+          if (matchesList(nw, e.words) && w.start >= bestStart) {
             bestStart = w.start;
             bestKind = e.kind;
           }
