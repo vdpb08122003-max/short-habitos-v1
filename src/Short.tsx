@@ -52,7 +52,7 @@ const wordTime = (token: string): number | null => {
   return null;
 };
 
-type PropKind = 'shovel' | 'money' | 'clock' | 'path' | 'brain' | 'target' | 'distraction' | 'key' | 'seed' | 'screens' | 'tag' | 'checklist' | 'shield' | 'book' | 'calendar';
+type PropKind = 'gym' | 'shovel' | 'money' | 'clock' | 'path' | 'brain' | 'target' | 'distraction' | 'key' | 'seed' | 'screens' | 'tag' | 'checklist' | 'shield' | 'book' | 'calendar';
 
 const PROP_KEYWORDS: {kind: PropKind; words: string[]}[] = [
   {kind: 'calendar', words: ['calendario', 'agenda', 'dia', 'dias', 'semana', 'semanas', 'mes', 'meses', 'fecha', 'turno', 'horario', 'cronograma', 'plazo']},
@@ -560,7 +560,7 @@ const WhiteboardStage = ({
             viewBox="310 720 460 410"
             style={{overflow: 'visible'}}
           >
-            <IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />
+            {!['gym', 'calendar', 'money', 'book', 'brain', 'target', 'distraction', 'screens'].includes(detectSpokenProp(curSec, scene) as string) && (<IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />)}
           
         {(() => {
           const activeProp = detectSpokenProp(curSec, scene) as string;
