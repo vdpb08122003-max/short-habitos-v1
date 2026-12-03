@@ -18,6 +18,30 @@ def save(name,samples):
         f.setnchannels(1);f.setsampwidth(2);f.setframerate(RATE)
         f.writeframes(b''.join(int(max(-1,min(1,x*factor))*32767).to_bytes(2,'little',signed=True) for x in samples))
 
+
+def impact():
+    rng = random.Random(17)
+    low = 0.0
+    out = []
+    n = int(0.18 * RATE)
+    for i in range(n):
+        t = i / RATE
+        low += 0.18 * (rng.uniform(-1, 1) - low)
+        env = math.exp(-t * 24) * (1 - math.exp(-t * 900))
+        freq = 125 * math.exp(-t * 6)
+        out.append(0.32 * env * math.sin(2 * math.pi * freq * t) + 0.16 * env * low)
+    save('impact.wav', out)
+
+def chime():
+    out = []
+    n = int(0.24 * RATE)
+    for i in range(n):
+        t = i / RATE
+        env = math.exp(-t * 15) * (1 - math.exp(-t * 600))
+        sig = 0.22 * math.sin(2 * math.pi * 660 * t) + 0.14 * math.sin(2 * math.pi * 990 * t)
+        out.append(env * sig)
+    save('chime.wav', out)
+
 def whoosh():
     rng=random.Random(24);low=0.0;out=[];n=int(.26*RATE)
     for i in range(n):
@@ -50,5 +74,5 @@ def typing():
             out[ix]+=.2*env*low
     save('typing.wav',out)
 
-whoosh();pop();click();typing()
+whoosh();pop();click();typing();impact();chime()
 print('Listo: voz y SFX quedaron en public/.')

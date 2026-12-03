@@ -74,7 +74,7 @@ const isSpeakingAt = (sec: number): boolean => {
   for (const seg of subtitleJson.segments as {start?: number; end?: number; words?: {word: string; start: number; end: number}[]}[]) {
     if (seg.words && seg.words.length > 0) {
       for (const w of seg.words) {
-        if (sec >= w.start && sec <= w.end + 0.02) return true;
+        if (sec >= w.start && sec <= w.end) return true;
       }
     }
   }
@@ -86,7 +86,7 @@ const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
   let bestStart = -1;
   for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
     for (const w of seg.words ?? []) {
-      if (w.start <= sec + 0.03 && sec - w.end <= 1.8) {
+      if (w.start <= sec + 0.02 && sec - w.end <= 1.6) {
         const nw = normalize(w.word);
         if (['gimnasio', 'gimnacio', 'mancuerna', 'mancuernas', 'pesa', 'pesas', 'entrenar', 'entreno', 'musculo', 'musculos', 'brazo', 'brazos', 'fuerza'].includes(nw)) {
           if (w.start >= bestStart) {
@@ -453,6 +453,7 @@ const WhiteboardStage = ({
   fps: number;
   pal: Palette;
 }) => {
+  const curSec = frame / fps;
   const local = Math.max(0, frame - Math.round(scene.at * fps));
   const boardSpring = spring({
     frame: local,
@@ -553,9 +554,9 @@ const WhiteboardStage = ({
             viewBox="310 720 460 410"
             style={{overflow: 'visible'}}
           >
-            <IconArt icon={detectSpokenProp(seconds, scene)} color={pal.accent} frame={local} />
+            <IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />
           
-        {detectSpokenProp(seconds, scene) === ('gym' as PropKind) && (<g transform="translate(540, 925) rotate(-22)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><line x1="-85" y1="0" x2="85" y2="0" strokeWidth="11" /><rect x="-95" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="71" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="-64" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /><rect x="48" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /></g>)}
+        {detectSpokenProp(curSec, scene) === ('gym' as PropKind) && (<g transform="translate(540, 925) rotate(-22)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><line x1="-85" y1="0" x2="85" y2="0" strokeWidth="11" /><rect x="-95" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="71" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="-64" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /><rect x="48" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /></g>)}
       </svg>
         </div>
 
@@ -690,7 +691,7 @@ const WhiteboardStage = ({
               cx="20"
               cy="17"
               rx="10"
-              ry={isSpeakingAt(seconds) ? 1.5 + Math.abs(Math.sin(frame * 0.42)) * 6.5 : 0.6}
+              ry={isSpeakingAt(curSec) ? 1.8 + Math.abs(Math.sin(frame * 0.48)) * 6.2 : 0}
               fill="#0f172a"
             />
           </g>
@@ -820,7 +821,7 @@ const Sfx: React.FC = () => {
         }
         return hits.map((fr, idx) => (
           <Sequence key={`prop-sfx-${idx}`} from={fr} durationInFrames={7}>
-            <Audio src={staticFile(idx % 2 === 0 ? 'sfx/pop.wav' : 'sfx/click.wav')} volume={0.22} />
+            <Audio src={staticFile(idx % 4 === 0 ? 'sfx/impact.wav' : idx % 4 === 1 ? 'sfx/chime.wav' : idx % 2 === 0 ? 'sfx/pop.wav' : 'sfx/click.wav')} volume={0.22} />
           </Sequence>
         ));
       })()}
