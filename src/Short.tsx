@@ -80,14 +80,22 @@ const isSpeakingAt = (sec: number): boolean => {
 };
 
 const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
+  let bestKind: PropKind | null = null;
+  let bestStart = -1;
   for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
     for (const w of seg.words ?? []) {
-      if (w.start <= sec + 0.05 && w.end >= sec - 2.0) {
+      if (w.start <= sec + 0.05 && sec - w.start <= 2.5) {
         const nw = normalize(w.word);
-        for (const e of PROP_KEYWORDS) if (e.words.includes(nw)) return e.kind;
+        for (const e of PROP_KEYWORDS) {
+          if (e.words.includes(nw) && w.start >= bestStart) {
+            bestStart = w.start;
+            bestKind = e.kind;
+          }
+        }
       }
     }
   }
+  if (bestKind) return bestKind;
   for (const tok of `${scene.headline} ${scene.kicker} ${scene.tags.map((t) => t.text).join(' ')}`.split(/\s+/).map(normalize)) {
     for (const e of PROP_KEYWORDS) if (e.words.includes(tok)) return e.kind;
   }
