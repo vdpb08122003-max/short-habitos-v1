@@ -55,19 +55,21 @@ const wordTime = (token: string): number | null => {
 type PropKind = 'shovel' | 'money' | 'clock' | 'path' | 'brain' | 'target' | 'distraction' | 'key' | 'seed' | 'screens' | 'tag' | 'checklist' | 'shield' | 'book' | 'calendar';
 
 const PROP_KEYWORDS: {kind: PropKind; words: string[]}[] = [
-  {kind: 'shovel', words: ['pala', 'palas', 'cavar', 'excavar', 'tierra', 'pozo', 'hoyo']},
-  {kind: 'money', words: ['dinero', 'plata', 'billete', 'billetes', 'ahorro', 'ahorrar', 'ganar', 'invertir', 'precio', 'costo']},
-  {kind: 'clock', words: ['tiempo', 'hora', 'horas', 'minutos', 'tarde', 'pronto', 'rapido', 'lento', 'reloj', 'espera']},
-  {kind: 'path', words: ['camino', 'ruta', 'sendero', 'avanzar', 'avanza', 'seguir', 'segui', 'rumbo', 'viaje']},
-  {kind: 'brain', words: ['mente', 'mental', 'cerebro', 'pensar', 'piensa', 'idea', 'ideas', 'enfoque', 'foco', 'atencion']},
-  {kind: 'target', words: ['meta', 'metas', 'objetivo', 'objetivos', 'blanco', 'logro', 'lograr', 'resultado', 'resultados']},
-  {kind: 'distraction', words: ['distraccion', 'distracciones', 'distrae', 'ruido', 'excusa', 'excusas', 'trampa']},
-  {kind: 'key', words: ['clave', 'llave', 'solucion', 'abrir', 'puerta', 'secreto', 'desbloquear', 'escalera']},
-  {kind: 'seed', words: ['semilla', 'semillas', 'empezar', 'empezas', 'comenzar', 'origen', 'raiz', 'brotar']},
-  {kind: 'checklist', words: ['habito', 'habitos', 'paso', 'pasos', 'sistema', 'rutina', 'disciplina', 'esfuerzo', 'orden']},
-  {kind: 'shield', words: ['proteger', 'defensa', 'limite', 'limites', 'resistir', 'firme']},
-  {kind: 'book', words: ['aprender', 'leer', 'leccion', 'sabiduria', 'historia', 'libro', 'libreta']},
-  {kind: 'calendar', words: ['dia', 'dias', 'diario', 'todos', 'semana', 'constancia', 'mes']},
+  {kind: 'calendar', words: ['calendario', 'agenda', 'dia', 'dias', 'semana', 'semanas', 'mes', 'meses', 'fecha', 'turno', 'horario', 'cronograma', 'plazo']},
+  {kind: 'clock', words: ['hora', 'horas', 'minuto', 'minutos', 'segundo', 'segundos', 'tiempo', 'reloj', 'tarde', 'temprano', 'rapido', 'lento', 'espera']},
+  {kind: 'money', words: ['dinero', 'plata', 'ahorro', 'ahorros', 'ingreso', 'ingresos', 'ganar', 'gastar', 'gasto', 'costo', 'precio', 'valor', 'inversion', 'capital', 'riqueza']},
+  {kind: 'book', words: ['libro', 'libros', 'leer', 'lectura', 'aprender', 'estudio', 'estudiar', 'nota', 'notas', 'guia', 'pagina', 'paginas', 'conocimiento']},
+  {kind: 'brain', words: ['mente', 'mental', 'cerebro', 'pensar', 'pensamiento', 'idea', 'ideas', 'enfoque', 'foco', 'concentracion', 'decision', 'decisiones', 'habito', 'habitos']},
+  {kind: 'target', words: ['meta', 'metas', 'objetivo', 'objetivos', 'resultado', 'resultados', 'proposito', 'logro', 'logros', 'exito', 'avance', 'progreso']},
+  {kind: 'distraction', words: ['distraccion', 'distracciones', 'ruido', 'caos', 'error', 'errores', 'falla', 'fallas', 'trampa', 'excusa', 'excusas', 'perder', 'perdida']},
+  {kind: 'screens', words: ['celular', 'telefono', 'pantalla', 'pantallas', 'app', 'apps', 'notificacion', 'notificaciones', 'redes', 'video', 'videos', 'scroll']},
+  {kind: 'checklist', words: ['lista', 'listas', 'check', 'tarea', 'tareas', 'paso', 'pasos', 'orden', 'sistema', 'rutina', 'cumplir', 'completar']},
+  {kind: 'path', words: ['camino', 'caminos', 'rumbo', 'ruta', 'sendero', 'trayecto', 'via', 'avance', 'continuar', 'seguir']},
+  {kind: 'key', words: ['clave', 'claves', 'llave', 'secreto', 'solucion', 'respuesta', 'acceso', 'abrir']},
+  {kind: 'shield', words: ['escudo', 'proteccion', 'proteger', 'defensa', 'limite', 'limites', 'filtro', 'seguro', 'control']},
+  {kind: 'seed', words: ['semilla', 'semillas', 'inicio', 'empezar', 'comenzar', 'origen', 'base', 'raiz', 'crecer', 'cultivar']},
+  {kind: 'shovel', words: ['pala', 'cavar', 'construir', 'esfuerzo', 'trabajo', 'picar', 'piedra', 'cimientos']},
+  {kind: 'tag', words: ['etiqueta', 'marca', 'identidad', 'tipo', 'categoria', 'senal', 'senales']},
 ];
 
 const isSpeakingAt = (sec: number): boolean => {
@@ -556,275 +558,97 @@ const WhiteboardStage = ({
           >
             <IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />
           
-        {detectSpokenProp(curSec, scene) === ('gym' as PropKind) && (<g transform="translate(540, 925) rotate(-22)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><line x1="-85" y1="0" x2="85" y2="0" strokeWidth="11" /><rect x="-95" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="71" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="-64" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /><rect x="48" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /></g>)}
-      </svg>
-        </div>
-
-        {/* Puntos clave que van brotando uno por uno en la pizarra */}
-        <div style={{display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8}}>
-          {scene.tags.map((tag, i) => {
-            const itemDelay = i * 14;
-            const itemSpring = spring({
-              frame: Math.max(0, local - itemDelay),
-              fps,
-              config: {damping: 12, stiffness: 190, mass: 0.55},
-            });
-            const visible = local >= itemDelay;
-            const sc = visible ? interpolate(itemSpring, [0, 1], [0.78, 1]) : 0;
-            const tx = visible ? interpolate(itemSpring, [0, 1], [-28, 0]) : -28;
+        {(() => {
+          const activeProp = detectSpokenProp(curSec, scene) as string;
+          if (activeProp === 'gym') {
             return (
-              <div
-                key={tag.text}
-                style={{
-                  opacity: visible ? interpolate(itemSpring, [0, 1], [0, 1]) : 0,
-                  transform: `translateX(${tx}px) scale(${sc})`,
-                  transformOrigin: 'left center',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 14,
-                  padding: '14px 22px',
-                  borderRadius: 18,
-                  background: withAlpha(pal.accent, 0.14),
-                  border: `1.5px solid ${withAlpha(pal.accent, 0.55)}`,
-                  color: pal.text,
-                  fontSize: 22,
-                  fontWeight: 900,
-                  letterSpacing: 0.8,
-                  textTransform: 'uppercase',
-                }}
-              >
-                <span
-                  style={{
-                    width: 12,
-                    height: 12,
-                    borderRadius: '50%',
-                    background: pal.accent,
-                    boxShadow: `0 0 12px ${pal.accent}`,
-                    flexShrink: 0,
-                  }}
-                />
-                <span>{tag.text}</span>
-              </div>
+              <g transform="translate(540, 925) rotate(-18)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="-85" y1="0" x2="85" y2="0" strokeWidth="11" />
+                <rect x="-95" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} />
+                <rect x="71" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} />
+                <rect x="-64" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} />
+                <rect x="48" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} />
+              </g>
             );
-          })}
-        </div>
-      </div>
-
-      {/* MINI PRESENTADOR ANIMADO (IZQUIERDA, EXPLICANDO Y SEÑALANDO) */}
-      <svg
-        width="340"
-        height="540"
-        viewBox="0 0 340 540"
-        style={{
-          position: 'absolute',
-          left: 12,
-          bottom: 95,
-          overflow: 'visible',
-          filter: 'drop-shadow(0 16px 28px rgba(0,0,0,0.65))',
-        }}
-      >
-        <g transform={`translate(115, ${245 + bobY})`}>
-          {/* Sombra en el piso */}
-          <ellipse cx="0" cy="245" rx="58" ry="12" fill="rgba(0,0,0,0.45)" />
-
-          {/* Piernas */}
-          <path d="M-18 135 L-24 235" stroke="#1e293b" strokeWidth="18" strokeLinecap="round" />
-          <path d="M18 135 L24 235" stroke="#1e293b" strokeWidth="18" strokeLinecap="round" />
-          {/* Zapatos */}
-          <ellipse cx="-20" cy="238" rx="18" ry="8" fill={pal.accent} />
-          <ellipse cx="28" cy="238" rx="18" ry="8" fill={pal.accent} />
-
-          {/* Torso / Camiseta */}
-          <path
-            d="M-42 35 C-42 15 42 15 42 35 L48 142 C48 152 -48 152 -48 142 Z"
-            fill="#0f172a"
-            stroke={pal.accent}
-            strokeWidth="4"
-          />
-          {/* Detalle corbata / acento */}
-          <path d="M0 30 L-8 85 L0 102 L8 85 Z" fill={pal.accent} />
-
-          {/* Brazo izquierdo (apoyado / gesto natural) */}
-          <path
-            d="M-42 48 Q-68 95 -46 135"
-            fill="none"
-            stroke="#f8fafc"
-            strokeWidth="15"
-            strokeLinecap="round"
-          />
-
-          {/* Brazo derecho + puntero señalando la pizarra */}
-          <g transform={`translate(38, 46) rotate(${armAngle})`}>
-            <path
-              d="M0 0 L88 0"
-              stroke="#f8fafc"
-              strokeWidth="15"
-              strokeLinecap="round"
-            />
-            <circle cx="92" cy="0" r="10" fill="#fde68a" />
-            {/* Puntero de expositor */}
-            <line
-              x1="96"
-              y1="0"
-              x2="175"
-              y2="-6"
-              stroke={pal.accent}
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-            <circle cx="177" cy="-6" r="6" fill={pal.alert} />
-          </g>
-
-          {/* Cabeza expresiva */}
-          <g transform={`translate(0, -34) rotate(${headTilt})`}>
-            <circle cx="0" cy="0" r="46" fill="#fde68a" stroke="#0f172a" strokeWidth="4" />
-            {/* Cabello estilizado */}
-            <path
-              d="M-46 -8 C-46 -46 46 -46 46 -8 C34 -24 -26 -26 -46 -8 Z"
-              fill="#0f172a"
-            />
-            {/* Ojos mirando hacia la pizarra */}
-            <ellipse cx="10" cy="-4" rx="5" ry={6 * blink} fill="#0f172a" />
-            <ellipse cx="30" cy="-4" rx="5" ry={6 * blink} fill="#0f172a" />
-            {/* Boca animada hablando */}
-            <ellipse
-              cx="20"
-              cy="17"
-              rx="10"
-              ry={isSpeakingAt(curSec) ? 1.8 + Math.abs(Math.sin(frame * 0.48)) * 6.2 : 0}
-              fill="#0f172a"
-            />
-          </g>
-        </g>
-      </svg>
-    </div>
-  );
-};
-
-
-/* ------------------------------------------------------------------ */
-/* Subtítulos karaoke                                                 */
-/* ------------------------------------------------------------------ */
-
-const Captions = ({seconds, frame, pal}: {seconds: number; frame: number; pal: Palette}) => {
-  const caption = CAPTIONS.find((c) => seconds >= c.start && seconds <= c.end);
-  if (!caption) return null;
-  const active = caption.words.findIndex((w) => seconds >= w.start && seconds < w.end);
-  const fill = clamp((seconds - caption.start) / Math.max(0.001, caption.end - caption.start));
-  const entry = spring({
-    frame: frame - Math.round(caption.start * 30),
-    fps: 30,
-    config: {damping: 20, stiffness: 160, mass: 0.6},
-  });
-  const font = caption.words.map((w) => w.word.length).join('').length > 22 ? 44 : 50;
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 150,
-        left: 80,
-        width: 920,
-        minHeight: 125,
-        padding: '20px 26px',
-        boxSizing: 'border-box',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderRadius: 24,
-        background: `rgba(10, 14, 28, 0.62)`,
-        border: `1px solid ${withAlpha(pal.accent, 0.45)}`,
-        opacity: entry,
-        transform: `translateY(${interpolate(entry, [0, 1], [14, 0])}px)`,
-        fontFamily: FONTS.body,
-      }}
-    >
-      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 11, rowGap: 2, textAlign: 'center', lineHeight: 1.3}}>
-        {caption.words.map((w, i) => {
-          const on = i === active;
-          return (
-            <span
-              key={`${w.start}-${i}`}
-              style={{
-                position: 'relative',
-                whiteSpace: 'pre',
-                fontFamily: FONTS.body,
-                fontSize: font,
-                fontWeight: on ? 900 : 700,
-                letterSpacing: '-0.5px',
-                color: on ? pal.accent : seconds >= w.start ? `rgba(255,255,255,0.92)` : `rgba(255,255,255,0.55)`, textShadow: '0 2px 10px rgba(0,0,0,0.85)',
-                paddingBottom: 5,
-              }}
-            >
-              {w.word}
-              {on && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: 1,
-                    right: 1,
-                    bottom: 0,
-                    height: 5,
-                    borderRadius: 3,
-                    background: `linear-gradient(90deg, ${pal.accent}, ${pal.alert})`,
-                    transform: `scaleX(${0.15 + 0.85 * fill})`,
-                    transformOrigin: 'left',
-                  }}
-                />
-              )}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------ */
-/* Efectos de sonido                                                  */
-/* ------------------------------------------------------------------ */
-
-const Sfx: React.FC = () => {
-  const {fps} = useVideoConfig();
-  return (
-    <>
-      {/* Whoosh al cambiar de pizarra/escena */}
-      {SCENES.slice(1).map((scene, i) => (
-        <Sequence key={`whoosh-${i}`} from={Math.round(scene.at * fps)} durationInFrames={10}>
-          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.22} />
-        </Sequence>
-      ))}
-      {/* Pop cada vez que el presentador saca un punto nuevo en la pizarra */}
-      {SCENES.map((scene, sIdx) =>
-        scene.tags.map((_, tIdx) => {
-          const startFrame = Math.round(scene.at * fps) + tIdx * 14;
-          return (
-            <Sequence key={`board-pop-${sIdx}-${tIdx}`} from={startFrame} durationInFrames={8}>
-              <Audio src={staticFile(tIdx === 0 ? 'sfx/click.wav' : 'sfx/pop.wav')} volume={0.20} />
-            </Sequence>
-          );
-        })
-      )}
-      {/* Sonido al aparecer un dibujo nuevo por palabra clave */}
-      {(() => {
-        const seen = new Set<PropKind>([SCENES[0].icon as PropKind]);
-        const hits: number[] = [];
-        for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
-          for (const w of seg.words ?? []) {
-            const nw = normalize(w.word);
-            for (const e of PROP_KEYWORDS) {
-              if (e.words.includes(nw) && !seen.has(e.kind)) {
-                seen.add(e.kind);
-                hits.push(Math.round(w.start * fps));
-              }
-            }
           }
-        }
-        return hits.map((fr, idx) => (
-          <Sequence key={`prop-sfx-${idx}`} from={fr} durationInFrames={7}>
-            <Audio src={staticFile(idx % 4 === 0 ? 'sfx/impact.wav' : idx % 4 === 1 ? 'sfx/chime.wav' : idx % 2 === 0 ? 'sfx/pop.wav' : 'sfx/click.wav')} volume={0.22} />
-          </Sequence>
-        ));
-      })()}
+          if (activeProp === 'calendar') {
+            return (
+              <g transform="translate(540, 925)" fill="none" stroke={pal.accent} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="-82" y="-74" width="164" height="156" rx="18" fill={withAlpha(pal.accent, 0.12)} />
+                <line x1="-82" y1="-26" x2="82" y2="-26" />
+                <line x1="-44" y1="-92" x2="-44" y2="-56" strokeWidth="10" />
+                <line x1="44" y1="-92" x2="44" y2="-56" strokeWidth="10" />
+                <circle cx="-36" cy="14" r="10" fill={pal.accent} />
+                <circle cx="0" cy="14" r="10" fill={withAlpha(pal.accent, 0.45)} />
+                <circle cx="36" cy="14" r="10" fill={withAlpha(pal.accent, 0.45)} />
+                <circle cx="-36" cy="50" r="10" fill={withAlpha(pal.accent, 0.45)} />
+                <circle cx="0" cy="50" r="10" fill={pal.accent} />
+              </g>
+            );
+          }
+          if (activeProp === 'money') {
+            return (
+              <g transform="translate(540, 925)" fill="none" stroke={pal.accent} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="-96" y="-56" width="192" height="112" rx="16" fill={withAlpha(pal.accent, 0.14)} />
+                <circle cx="0" cy="0" r="30" fill={withAlpha(pal.accent, 0.22)} />
+                <path d="M 10 -16 C 4 -22 -10 -20 -10 -10 C -10 -2 12 -2 12 8 C 12 18 -4 20 -12 14" />
+              </g>
+            );
+          }
+          if (activeProp === 'book') {
+            return (
+              <g transform="translate(540, 925)" fill="none" stroke={pal.accent} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 0 -58 C -28 -74 -68 -74 -92 -60 L -92 56 C -68 42 -28 42 0 58 C 28 42 68 42 92 56 L 92 -60 C 68 -74 28 -74 0 -58 Z" fill={withAlpha(pal.accent, 0.14)} />
+                <line x1="0" y1="-58" x2="0" y2="58" />
+                <line x1="-66" y1="-26" x2="-24" y2="-26" />
+                <line x1="-66" y1="0" x2="-24" y2="0" />
+                <line x1="24" y1="-26" x2="66" y2="-26" />
+                <line x1="24" y1="0" x2="66" y2="0" />
+              </g>
+            );
+          }
+          if (activeProp === 'brain') {
+            return (
+              <g transform="translate(540, 925)" fill="none" stroke={pal.accent} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M -8 68 C -46 68 -76 42 -76 8 C -76 -14 -64 -32 -46 -40 C -44 -64 -22 -80 0 -80 C 22 -80 44 -64 46 -40 C 64 -32 76 -14 76 8 C 76 42 46 68 8 68 Z" fill={withAlpha(pal.accent, 0.14)} />
+                <line x1="0" y1="-76" x2="0" y2="66" />
+                <path d="M -42 -12 C -24 -12 -18 4 -34 14" />
+                <path d="M 42 -12 C 24 -12 18 4 34 14" />
+              </g>
+            );
+          }
+          if (activeProp === 'target') {
+            return (
+              <g transform="translate(540, 925)" fill="none" stroke={pal.accent} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="0" cy="0" r="78" />
+                <circle cx="0" cy="0" r="48" fill={withAlpha(pal.accent, 0.12)} />
+                <circle cx="0" cy="0" r="18" fill={pal.accent} />
+                <line x1="56" y1="-56" x2="12" y2="-12" strokeWidth="9" />
+                <polyline points="36,-56 56,-56 56,-36" />
+              </g>
+            );
+          }
+          if (activeProp === 'distraction') {
+            return (
+              <g transform="translate(540, 925)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="0,-78 86,66 -86,66" fill={withAlpha(pal.accent, 0.14)} />
+                <line x1="0" y1="-26" x2="0" y2="20" strokeWidth="11" />
+                <circle cx="0" cy="42" r="6" fill={pal.accent} />
+              </g>
+            );
+          }
+          if (activeProp === 'screens') {
+            return (
+              <g transform="translate(540, 925)" fill="none" stroke={pal.accent} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="-52" y="-82" width="104" height="164" rx="18" fill={withAlpha(pal.accent, 0.14)} />
+                <line x1="-24" y1="-62" x2="24" y2="-62" />
+                <circle cx="0" cy="60" r="7" fill={pal.accent} />
+                <circle cx="28" cy="-42" r="14" fill={pal.accent} stroke="none" />
+              </g>
+            );
+          }
+          return null;
+        })()}
       {/* Acentos extra por palabras clave */}
       {SOUND_CUES.map((cue, i) => {
         const t = wordTime(cue.word);
