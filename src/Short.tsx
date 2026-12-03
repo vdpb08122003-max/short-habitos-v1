@@ -72,9 +72,11 @@ const PROP_KEYWORDS: {kind: PropKind; words: string[]}[] = [
 
 const isSpeakingAt = (sec: number): boolean => {
   for (const seg of subtitleJson.segments as {start?: number; end?: number; words?: {word: string; start: number; end: number}[]}[]) {
-    if (seg.words?.length) {
-      for (const w of seg.words) if (sec >= w.start - 0.04 && sec <= w.end + 0.06) return true;
-    } else if (typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start && sec <= seg.end) return true;
+    if (seg.words && seg.words.length > 0) {
+      for (const w of seg.words) {
+        if (sec >= w.start && sec <= w.end + 0.02) return true;
+      }
+    }
   }
   return false;
 };
@@ -84,8 +86,14 @@ const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
   let bestStart = -1;
   for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
     for (const w of seg.words ?? []) {
-      if (w.start <= sec + 0.05 && sec - w.start <= 2.5) {
+      if (w.start <= sec + 0.03 && sec - w.end <= 1.8) {
         const nw = normalize(w.word);
+        if (['gimnasio', 'gimnacio', 'mancuerna', 'mancuernas', 'pesa', 'pesas', 'entrenar', 'entreno', 'musculo', 'musculos', 'brazo', 'brazos', 'fuerza'].includes(nw)) {
+          if (w.start >= bestStart) {
+            bestStart = w.start;
+            bestKind = 'gym' as PropKind;
+          }
+        }
         for (const e of PROP_KEYWORDS) {
           if (e.words.includes(nw) && w.start >= bestStart) {
             bestStart = w.start;
@@ -96,9 +104,6 @@ const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
     }
   }
   if (bestKind) return bestKind;
-  for (const tok of `${scene.headline} ${scene.kicker} ${scene.tags.map((t) => t.text).join(' ')}`.split(/\s+/).map(normalize)) {
-    for (const e of PROP_KEYWORDS) if (e.words.includes(tok)) return e.kind;
-  }
   return scene.icon;
 };
 
@@ -549,7 +554,9 @@ const WhiteboardStage = ({
             style={{overflow: 'visible'}}
           >
             <IconArt icon={scene.icon} color={pal.accent} frame={local} />
-          </svg>
+          
+        {kind === ('gym' as PropKind) && (<g transform="translate(540, 925) rotate(-22)" fill="none" stroke={pal.accent} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><line x1="-85" y1="0" x2="85" y2="0" strokeWidth="11" /><rect x="-95" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="71" y="-44" width="24" height="88" rx="8" fill={withAlpha(pal.accent, 0.22)} /><rect x="-64" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /><rect x="48" y="-30" width="16" height="60" rx="6" fill={withAlpha(pal.accent, 0.14)} /></g>)}
+      </svg>
         </div>
 
         {/* Puntos clave que van brotando uno por uno en la pizarra */}
