@@ -22,18 +22,18 @@ type SceneTag = {text: string; cue?: string};
 type Icon =
   | 'money'
   | 'clock'
-  | 'piggy'
-  | 'invest'
   | 'house'
+  | 'food'
+  | 'work'
   | 'book'
   | 'person'
   | 'calendar'
-  | 'seed'
   | 'screens'
-  | 'tag'
-  | 'checklist'
   | 'path'
-  | 'shield';
+  | 'shield'
+  | 'seed'
+  | 'tag'
+  | 'checklist';
 type SceneSpec = {
   fallback: number;
   cue?: string;
@@ -89,51 +89,52 @@ const isSpeakingAt = (sec: number): boolean => {
 };
 
 const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
-  const RULES: {icon: Icon; exactWords: string[]}[] = [
-    {icon: 'piggy', exactWords: ['ahorro', 'ahorros', 'alcancia', 'ahorrar']},
-    {icon: 'invest', exactWords: ['inversion', 'inversiones', 'invertir', 'rendimiento']},
-    {icon: 'money', exactWords: ['dinero', 'plata', 'billete', 'billetes', 'moneda', 'monedas', 'pesos', 'dolares', 'guaranies', 'capital', 'ingreso', 'ingresos']},
-    {icon: 'clock', exactWords: ['reloj', 'tiempo', 'hora', 'horas', 'minuto', 'minutos', 'segundo', 'segundos']},
-    {icon: 'house', exactWords: ['casa', 'casas', 'hogar', 'hogares', 'vivienda']},
-    {icon: 'book', exactWords: ['libro', 'libros', 'leer', 'lectura', 'pagina', 'paginas']},
-    {icon: 'person', exactWords: ['persona', 'personas', 'gente', 'individuo', 'alguien', 'quien']},
-    {icon: 'calendar', exactWords: ['calendario', 'agenda', 'dia', 'dias', 'semana', 'semanas', 'mes', 'meses', 'fecha']},
-    {icon: 'screens', exactWords: ['pantalla', 'pantallas', 'celular', 'telefono', 'app', 'apps']},
-    {icon: 'seed', exactWords: ['semilla', 'semillas', 'planta', 'plantas', 'raiz', 'crecer']},
+  const SEMANTIC_RULES: {icon: Icon; patterns: string[]}[] = [
+    {icon: 'money', patterns: ['dinero', 'plata', 'billete', 'billetes', 'moneda', 'monedas', 'ahorro', 'ahorros', 'ahorrar', 'inversion', 'invertir', 'ganar', 'gastar', 'gasto', 'ingreso', 'ingresos', 'deuda', 'deudas', 'pagar', 'pago', 'precio', 'costo', 'capital']},
+    {icon: 'clock', patterns: ['reloj', 'tiempo', 'hora', 'horas', 'minuto', 'minutos', 'segundo', 'segundos', 'tarde', 'temprano', 'rapido', 'lento', 'esperar']},
+    {icon: 'house', patterns: ['casa', 'casas', 'hogar', 'hogares', 'vivienda', 'habitacion', 'cuarto', 'departamento', 'alquiler']},
+    {icon: 'food', patterns: ['comida', 'comidas', 'alimento', 'alimentos', 'comer', 'comiendo', 'desayuno', 'almuerzo', 'cena', 'merienda', 'plato', 'dieta']},
+    {icon: 'work', patterns: ['trabajo', 'trabajar', 'trabajando', 'empleo', 'oficina', 'tarea', 'tareas', 'labor', 'laboral', 'cliente', 'clientes', 'jefe']},
+    {icon: 'book', patterns: ['libro', 'libros', 'leer', 'leyendo', 'lectura', 'estudiar', 'estudio', 'pagina', 'paginas', 'aprender']},
+    {icon: 'person', patterns: ['persona', 'personas', 'gente', 'individuo', 'alguien', 'quien', 'cuerpo', 'mente']},
+    {icon: 'calendar', patterns: ['calendario', 'agenda', 'dia', 'dias', 'semana', 'semanas', 'mes', 'meses', 'fecha', 'rutina']},
+    {icon: 'screens', patterns: ['pantalla', 'pantallas', 'celular', 'telefono', 'app', 'apps', 'redes', 'video', 'notificacion']},
+    {icon: 'path', patterns: ['camino', 'caminos', 'ruta', 'rumbo', 'avanzar', 'seguir', 'continuar', 'meta', 'objetivo']},
+    {icon: 'shield', patterns: ['escudo', 'proteger', 'proteccion', 'limite', 'limites', 'filtro', 'control', 'defensa']},
+    {icon: 'seed', patterns: ['semilla', 'semillas', 'empezar', 'comenzar', 'inicio', 'origen', 'base', 'crecer', 'raiz']},
   ];
-
-  const pickLiteral = (raw: string): Icon | null => {
-    const tokens = normalize(raw).split(/\s+/).filter(Boolean);
-    for (const rule of RULES) {
-      const targets = rule.exactWords.map(normalize);
-      if (tokens.some((tk) => targets.includes(tk))) {
-        return rule.icon;
+const matchMeaning = (text: string): Icon | null => {
+    const norm = normalize(text);
+    if (!norm) return null;
+    for (const rule of SEMANTIC_RULES) {
+      for (const pat of rule.patterns) {
+        const np = normalize(pat);
+        if (np.length >= 3 && norm.includes(np)) {
+          return rule.icon;
+        }
       }
     }
     return null;
   };
-
-  // Primero palabra hablada exacta en el momento actual
-  let spokenMatch: Icon | null = null;
-  let latestStart = -1;
-  for (const seg of subtitleJson.segments as {words?: {word: string; start: number; end: number}[]}[]) {
-    for (const w of seg.words ?? []) {
-      const s0 = Number(w.start);
-      const s1 = Number(w.end);
-      if (sec >= s0 - 0.05 && sec <= s1 + 0.55 && s0 >= latestStart) {
-        const hit = pickLiteral(w.word);
-        if (hit) {
-          spokenMatch = hit;
-          latestStart = s0;
-        }
+// Construir la frase hablada activa alrededor del segundo actual
+  const activePhraseParts: string[] = [];
+  for (const seg of subtitleJson.segments as {start?: number; end?: number; text?: string; words?: {word: string; start: number; end: number}[]}[]) {
+    const segWords = seg.words ?? [];
+    const wordHit = segWords.some((w) => sec >= Number(w.start) - 0.1 && sec <= Number(w.end) + 0.6);
+    const segHit = typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start - 0.1 && sec <= seg.end + 0.5;
+    if (wordHit || segHit) {
+      if (typeof seg.text === 'string' && seg.text.trim()) {
+        activePhraseParts.push(seg.text);
+      } else if (segWords.length > 0) {
+        activePhraseParts.push(segWords.map((w) => w.word).join(' '));
       }
     }
   }
-  if (spokenMatch) return spokenMatch;
+const phraseMeaning = matchMeaning(activePhraseParts.join(' '));
+  if (phraseMeaning) return phraseMeaning;
 
-  // Luego lectura literal del texto del recuadro actual
-  const boxHit = pickLiteral(`${scene.headline ?? ''} ${scene.kicker ?? ''}`);
-  if (boxHit) return boxHit;
+  const sceneMeaning = matchMeaning(`${scene.headline ?? ''} ${scene.kicker ?? ''}`);
+  if (sceneMeaning) return sceneMeaning;
 
   return scene.icon;
 };
