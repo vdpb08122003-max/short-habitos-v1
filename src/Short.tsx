@@ -19,21 +19,7 @@ import {PALETTES, mixPalette, Palette, PaletteName, FONTS, withAlpha} from './th
 type Word = {word: string; start: number; end: number};
 type Caption = {words: Word[]; start: number; end: number};
 type SceneTag = {text: string; cue?: string};
-type Icon =
-  | 'money'
-  | 'clock'
-  | 'house'
-  | 'food'
-  | 'work'
-  | 'book'
-  | 'person'
-  | 'calendar'
-  | 'screens'
-  | 'path'
-  | 'shield'
-  | 'seed'
-  | 'tag'
-  | 'checklist';
+type Icon = 'money'|'clock'|'house'|'food'|'work'|'book'|'person'|'calendar'|'screens'|'path'|'shield'|'seed'|'tag'|'checklist';
 type SceneSpec = {
   fallback: number;
   cue?: string;
@@ -89,20 +75,28 @@ const isSpeakingAt = (sec: number): boolean => {
 };
 
 const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
-  const SEMANTIC_RULES: {icon: Icon; patterns: string[]}[] = [
-    {icon: 'money', patterns: ['dinero', 'plata', 'billete', 'billetes', 'moneda', 'monedas', 'ahorro', 'ahorros', 'ahorrar', 'inversion', 'invertir', 'ganar', 'gastar', 'gasto', 'ingreso', 'ingresos', 'deuda', 'deudas', 'pagar', 'pago', 'precio', 'costo', 'capital']},
-    {icon: 'clock', patterns: ['reloj', 'tiempo', 'hora', 'horas', 'minuto', 'minutos', 'segundo', 'segundos', 'tarde', 'temprano', 'rapido', 'lento', 'esperar']},
-    {icon: 'house', patterns: ['casa', 'casas', 'hogar', 'hogares', 'vivienda', 'habitacion', 'cuarto', 'departamento', 'alquiler']},
-    {icon: 'food', patterns: ['comida', 'comidas', 'alimento', 'alimentos', 'comer', 'comiendo', 'desayuno', 'almuerzo', 'cena', 'merienda', 'plato', 'dieta']},
-    {icon: 'work', patterns: ['trabajo', 'trabajar', 'trabajando', 'empleo', 'oficina', 'tarea', 'tareas', 'labor', 'laboral', 'cliente', 'clientes', 'jefe']},
-    {icon: 'book', patterns: ['libro', 'libros', 'leer', 'leyendo', 'lectura', 'estudiar', 'estudio', 'pagina', 'paginas', 'aprender']},
-    {icon: 'person', patterns: ['persona', 'personas', 'gente', 'individuo', 'alguien', 'quien', 'cuerpo', 'mente']},
-    {icon: 'calendar', patterns: ['calendario', 'agenda', 'dia', 'dias', 'semana', 'semanas', 'mes', 'meses', 'fecha', 'rutina']},
-    {icon: 'screens', patterns: ['pantalla', 'pantallas', 'celular', 'telefono', 'app', 'apps', 'redes', 'video', 'notificacion']},
-    {icon: 'path', patterns: ['camino', 'caminos', 'ruta', 'rumbo', 'avanzar', 'seguir', 'continuar', 'meta', 'objetivo']},
-    {icon: 'shield', patterns: ['escudo', 'proteger', 'proteccion', 'limite', 'limites', 'filtro', 'control', 'defensa']},
-    {icon: 'seed', patterns: ['semilla', 'semillas', 'empezar', 'comenzar', 'inicio', 'origen', 'base', 'crecer', 'raiz']},
+  const R: [Icon, string[]][] = [
+    ['money', ['dinero','plata','billete','moneda','ahorro','ahorrar','inversion','invertir','ganar','gastar','gasto','ingreso','deuda','pagar','pago','precio','costo']],
+    ['clock', ['reloj','tiempo','hora','minuto','segundo','tarde','temprano','rapido','lento']],
+    ['house', ['casa','hogar','vivienda','habitacion','cuarto','departamento','alquiler']],
+    ['food', ['comida','alimento','comer','desayuno','almuerzo','cena','merienda','plato','dieta']],
+    ['work', ['trabajo','trabajar','empleo','oficina','tarea','labor','cliente','jefe']],
+    ['book', ['libro','leer','lectura','estudiar','estudio','pagina','aprender']],
+    ['person', ['persona','gente','individuo','alguien','quien','cerebro','mente','cuerpo']],
+    ['calendar', ['calendario','agenda','dia','semana','mes','fecha','rutina']],
+    ['screens', ['pantalla','celular','telefono','app','redes','video','notificacion']],
+    ['path', ['camino','ruta','rumbo','avanzar','seguir','meta','objetivo']],
+    ['shield', ['escudo','proteger','limite','filtro','control','defensa']],
+    ['seed', ['semilla','empezar','comenzar','inicio','origen','base','crecer']],
   ];
+  const hit = (t: string): Icon | null => { const n = normalize(t); for (const [ic, ws] of R) if (ws.some((w) => n.includes(w))) return ic; return null; };
+  const active: string[] = [];
+  for (const seg of subtitleJson.segments as {start?: number; end?: number; text?: string; words?: {word: string; start: number; end: number}[]}[]) {
+    if ((seg.words ?? []).some((w) => sec >= Number(w.start) - 0.1 && sec <= Number(w.end) + 0.6)) active.push(seg.text ?? '');
+  }
+  return hit(active.join(' ')) ?? hit(`${scene.headline ?? ''} ${scene.kicker ?? ''}`) ?? scene.icon;
+};
+
 const matchMeaning = (text: string): Icon | null => {
     const norm = normalize(text);
     if (!norm) return null;
