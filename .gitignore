@@ -6,3 +6,5 @@ __pycache__/
 .env
 .npm-cache/
 .env_telegram
+out/
+aprobaciones_telegram.json
