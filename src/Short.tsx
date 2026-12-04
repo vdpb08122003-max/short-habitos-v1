@@ -525,11 +525,13 @@ const IconArt = ({icon, color, frame}: {icon: Icon; color: string; frame: number
 const WhiteboardStage = ({
   scene,
   frame,
+  seconds,
   fps,
   pal,
 }: {
   scene: Scene;
   frame: number;
+  seconds: number;
   fps: number;
   pal: Palette;
 }) => {
@@ -569,14 +571,15 @@ const WhiteboardStage = ({
         pointerEvents: 'none',
       }}
     >
+<svg width={300} height={520} viewBox="0 0 300 520" style={{position:"absolute",left:16,bottom:90,transform:`translate3d(0,${bobY}px,0)`,overflow:"visible",zIndex:12}}><ellipse cx={135} cy={502} rx={72} ry={14} fill="rgba(0,0,0,0.38)"/><path d="M112 365 L102 492 M156 365 L168 492" stroke={pal.text} strokeWidth={16} strokeLinecap="round"/><rect x={96} y={235} width={78} height={138} rx={34} fill={withAlpha(pal.accent,0.25)} stroke={pal.accent} strokeWidth={8}/><path d="M102 268 L62 342 L94 370" fill="none" stroke={pal.text} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round"/><g transform={`translate(168,265) rotate(${armAngle})`}><path d="M0 0 L78 -26 L128 -36" fill="none" stroke={pal.alert} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round"/><circle cx={134} cy={-38} r={11} fill={pal.alert}/></g><g transform={`translate(135,148) rotate(${headTilt})`}><circle cx={0} cy={0} r={66} fill="#141c2f" stroke={pal.text} strokeWidth={8}/><g transform={`scale(1,${blink})`}><circle cx={-22} cy={-8} r={8} fill={pal.text}/><circle cx={22} cy={-8} r={8} fill={pal.text}/></g><ellipse cx={4} cy={24} rx={isSpeakingAt(seconds)?14:10} ry={isSpeakingAt(seconds)?Math.max(4,7+Math.sin(frame*0.55)*3.5):4} fill={pal.accent}/></g></svg>
       {/* PIZARRA PRINCIPAL */}
       <div
         style={{
           position: 'absolute',
           top: 20,
-          left: 195,
-          width: 825,
-          minHeight: 860,
+          left: 245,
+          width: 785,
+          minHeight: 840,
           borderRadius: 34,
           background: 'linear-gradient(165deg, rgba(16, 22, 40, 0.92) 0%, rgba(9, 13, 25, 0.96) 100%)',
           border: `3px solid ${withAlpha(pal.accent, 0.65)}`,
@@ -708,66 +711,22 @@ const ParticleField: React.FC<{ frame: number; color: string; accent: string }> 
   );
 };
 
-const Captions: React.FC<{ seconds: number; color: string; accent: string }> = ({
-  seconds,
-  color,
-  accent,
-}) => {
-  const segs = ((subtitleJson as any)?.segments ?? []) as {
-    start?: number;
-    end?: number;
-    text?: string;
-    words?: { word: string; start: number; end: number }[];
-  }[];
-
-  const activeSeg = segs.find(
-    (s) =>
-      typeof s.start === "number" &&
-      typeof s.end === "number" &&
-      seconds >= s.start - 0.15 &&
-      seconds <= s.end + 0.25
-  );
-
+const Captions: React.FC<{seconds: number; frame: number; pal: Palette}> = ({seconds, frame, pal}) => {
+  const {fps} = useVideoConfig();
+  const segs = ((subtitleJson as any)?.segments ?? []) as {start?: number; end?: number; text?: string; words?: {word: string; start: number; end: number}[]}[];
+  const activeSeg = segs.find((s) => typeof s.start === "number" && typeof s.end === "number" && seconds >= s.start - 0.12 && seconds <= s.end + 0.2);
   if (!activeSeg) return null;
-
   const words = activeSeg.words ?? [];
+  const segFrame = Math.max(0, frame - Math.round((activeSeg.start ?? 0) * fps));
+  const boxScale = interpolate(spring({frame: segFrame, fps, config: {damping: 12, stiffness: 190, mass: 0.55}}), [0, 1], [0.94, 1]);
   return (
-    <div
-      style={{
-        position: "absolute",
-        bottom: 230,
-        left: 60,
-        right: 60,
-        textAlign: "center",
-        padding: "16px 24px",
-        borderRadius: 18,
-        background: "rgba(8, 12, 20, 0.78)",
-        fontSize: 42,
-        fontWeight: 800,
-        lineHeight: 1.25,
-        color,
-        zIndex: 30,
-      }}
-    >
-      {words.length > 0 ? (
-        words.map((w, i) => {
-          const isActive = seconds >= w.start - 0.05 && seconds <= w.end + 0.12;
-          return (
-            <span
-              key={i}
-              style={{
-                color: isActive ? accent : color,
-                marginRight: 10,
-                display: "inline-block",
-              }}
-            >
-              {w.word}
-            </span>
-          );
-        })
-      ) : (
-        <span>{activeSeg.text ?? ""}</span>
-      )}
+    <div style={{position: "absolute", bottom: 225, left: 48, right: 48, textAlign: "center", padding: "18px 26px", borderRadius: 24, background: "linear-gradient(180deg, rgba(10,15,28,0.88), rgba(6,9,18,0.94))", border: `2px solid ${withAlpha(pal.accent, 0.55)}`, boxShadow: `0 14px 36px rgba(0,0,0,0.65), 0 0 24px ${withAlpha(pal.accent, 0.2)}`, transform: `scale(${boxScale})`, fontFamily: FONTS.display, fontSize: 44, fontWeight: 900, lineHeight: 1.2, color: pal.text, zIndex: 30}}>
+      {words.length > 0 ? words.map((w, i) => {
+        const act = seconds >= w.start - 0.04 && seconds <= w.end + 0.1;
+        const wf = Math.max(0, Math.round((seconds - w.start) * fps));
+        const sc = act ? interpolate(spring({frame: wf, fps, config: {damping: 10, stiffness: 220, mass: 0.45}}), [0, 1], [1.0, 1.16]) : 1;
+        return <span key={i} style={{color: act ? pal.alert : pal.text, textShadow: act ? `0 0 18px ${withAlpha(pal.alert, 0.75)}, 0 3px 10px rgba(0,0,0,0.9)` : "0 3px 10px rgba(0,0,0,0.85)", transform: `scale(${sc}) translateY(${act ? -3 : 0}px)`, marginRight: 12, display: "inline-block"}}>{w.word}</span>;
+      }) : <span>{activeSeg.text ?? ""}</span>}
     </div>
   );
 };
@@ -810,7 +769,19 @@ export const Short: React.FC = () => {
         if (items.length === 0) return null;
         const cutSec = Math.max(1.8, Number((mediaManifest as any)?.duracion_corte_seg) || 2.5);
         const slot = Math.floor(seconds / cutSec);
-        const current = items[slot % items.length];
+        const segsNow = ((subtitleJson as any)?.segments ?? []) as {start?: number; end?: number; text?: string}[];
+        const spokenNow = segsNow.filter((sg) => typeof sg.start === "number" && typeof sg.end === "number" && seconds >= sg.start - 0.2 && seconds <= sg.end + 0.3).map((sg) => sg.text ?? "").join(" ");
+        const spokenToks = spokenNow.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((t) => t.length >= 4);
+        let bestIdx = slot % items.length, bestScore = -1;
+        for (let i = 0; i < items.length; i++) {
+          const kws = Array.isArray(items[i]?.keywords) ? items[i].keywords : [];
+          const hay = `${items[i]?.archivo ?? ""} ${kws.join(" ")}`.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          let sc = 0;
+          for (const tk of spokenToks) if (hay.includes(tk)) sc += 2;
+          if (i === slot % items.length) sc += 0.5;
+          if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+        }
+        const current = items[bestIdx];
         const cutFrames = Math.max(1, Math.round(cutSec * fps));
         const localFrame = frame - slot * cutFrames;
         const p = interpolate(localFrame, [0, cutFrames], [0, 1], {

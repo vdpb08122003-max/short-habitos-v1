@@ -547,12 +547,15 @@ def preparar_medios_mixtos(data, imgs_openverse):
     ]
     rng.shuffle(estilos)
 
+    guion_txt = str(data.get("guion", "") or "")
+    frases_g = [x.strip() for x in re.split(r"[.!?;\n]+", guion_txt) if len(x.strip()) > 8] or [data.get("titulo", "habitos diarios")]
     dibujos_rel = []
     for idx in range(7):
-        tema = queries[idx % len(queries)]
+        tema = queries[idx % len(queries)] if queries else "habits"
+        fr_ref = frases_g[idx % len(frases_g)][:110]
         est = estilos[idx % len(estilos)]
         out_img = os.path.join(ia_dir, f"dibujo_{idx}.jpg")
-        prompt = f"{est}, about {tema} and daily habits, vertical 9:16, no text"
+        prompt = f"{est}, illustrating {fr_ref} ({tema}), vertical 9:16, no text"
         try:
             u = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}?width=768&height=1344&nologo=true&seed={rng.randint(1, 999999)}"
             req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
@@ -561,7 +564,8 @@ def preparar_medios_mixtos(data, imgs_openverse):
             if raw_img and len(raw_img) > 4096:
                 with open(out_img, "wb") as f:
                     f.write(raw_img)
-                dibujos_rel.append(f"dibujos_ia/dibujo_{idx}.jpg")
+                kws = [tema] + [w.lower() for w in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{4,}", fr_ref)][:6]
+                dibujos_rel.append({"archivo": f"dibujos_ia/dibujo_{idx}.jpg", "keywords": kws})
         except Exception as e:
             print(f"Aviso IA #{idx} ({tema}): {e}")
 
@@ -594,7 +598,9 @@ def preparar_medios_mixtos(data, imgs_openverse):
         if i < len(videos_rel):
             items.append({"tipo": "video", "archivo": videos_rel[i]})
         if i < len(dibujos_rel):
-            items.append({"tipo": "imagen", "archivo": dibujos_rel[i]})
+            d_it = dibujos_rel[i]
+            if isinstance(d_it, dict): items.append({"tipo": "imagen", "archivo": d_it["archivo"], "keywords": d_it.get("keywords", [])})
+            else: items.append({"tipo": "imagen", "archivo": d_it, "keywords": []})
         if i < len(extras):
             items.append({"tipo": "imagen", "archivo": extras[i]})
 
