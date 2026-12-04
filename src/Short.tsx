@@ -103,77 +103,6 @@ const detectSpokenProp = (sec: number, scene: Scene): PropKind => {
   return pick(phrase.join(' ')) ?? pick(`${scene.headline ?? ''} ${scene.kicker ?? ''}`) ?? scene.icon;
 };
 
-const matchMeaning = (text: string): Icon | null => {
-    const norm = normalize(text);
-    if (!norm) return null;
-    for (const rule of SEMANTIC_RULES) {
-      for (const pat of rule.patterns) {
-        const np = normalize(pat);
-        if (np.length >= 3 && norm.includes(np)) {
-          return rule.icon;
-        }
-      }
-    }
-    return null;
-  };
-// Construir la frase hablada activa alrededor del segundo actual
-  const activePhraseParts: string[] = [];
-  for (const seg of subtitleJson.segments as {start?: number; end?: number; text?: string; words?: {word: string; start: number; end: number}[]}[]) {
-    const segWords = seg.words ?? [];
-    const wordHit = segWords.some((w) => sec >= Number(w.start) - 0.1 && sec <= Number(w.end) + 0.6);
-    const segHit = typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start - 0.1 && sec <= seg.end + 0.5;
-    if (wordHit || segHit) {
-      if (typeof seg.text === 'string' && seg.text.trim()) {
-        activePhraseParts.push(seg.text);
-      } else if (segWords.length > 0) {
-        activePhraseParts.push(segWords.map((w) => w.word).join(' '));
-      }
-    }
-  }
-const phraseMeaning = matchMeaning(activePhraseParts.join(' '));
-  if (phraseMeaning) return phraseMeaning;
-
-  const sceneMeaning = matchMeaning(`${scene.headline ?? ''} ${scene.kicker ?? ''}`);
-  if (sceneMeaning) return sceneMeaning;
-
-  return scene.icon;
-};
-
-const matchMeaning = (text: string): Icon | null => {
-    const norm = normalize(text);
-    if (!norm) return null;
-    for (const rule of SEMANTIC_RULES) {
-      for (const pat of rule.patterns) {
-        const np = normalize(pat);
-        if (np.length >= 3 && norm.includes(np)) {
-          return rule.icon;
-        }
-      }
-    }
-    return null;
-  };
-// Construir la frase hablada activa alrededor del segundo actual
-  const activePhraseParts: string[] = [];
-  for (const seg of subtitleJson.segments as {start?: number; end?: number; text?: string; words?: {word: string; start: number; end: number}[]}[]) {
-    const segWords = seg.words ?? [];
-    const wordHit = segWords.some((w) => sec >= Number(w.start) - 0.1 && sec <= Number(w.end) + 0.6);
-    const segHit = typeof seg.start === 'number' && typeof seg.end === 'number' && sec >= seg.start - 0.1 && sec <= seg.end + 0.5;
-    if (wordHit || segHit) {
-      if (typeof seg.text === 'string' && seg.text.trim()) {
-        activePhraseParts.push(seg.text);
-      } else if (segWords.length > 0) {
-        activePhraseParts.push(segWords.map((w) => w.word).join(' '));
-      }
-    }
-  }
-const phraseMeaning = matchMeaning(activePhraseParts.join(' '));
-  if (phraseMeaning) return phraseMeaning;
-
-  const sceneMeaning = matchMeaning(`${scene.headline ?? ''} ${scene.kicker ?? ''}`);
-  if (sceneMeaning) return sceneMeaning;
-
-  return scene.icon;
-};
 
 const SCENE_SPECS: SceneSpec[] = [
   // --- 0-10s: gancho de contraste (fría) ----------------------------
@@ -302,11 +231,25 @@ const SCENE_SPECS: SceneSpec[] = [
   },
 ];
 
-const SCENES: Scene[] = SCENE_SPECS.map(
-  (scene, phase) => ({...scene, phase, at: scene.cue ? (wordTime(scene.cue) ?? scene.fallback) : scene.fallback})
-).sort((a, b) => a.at - b.at).map((scene, phase) => ({...scene, phase}));
+const spokenSegments = ((subtitleJson.segments ?? []) as {text?: string}[])
+  .map((s) => (typeof s.text === "string" ? s.text.trim() : ""))
+  .filter(Boolean);
 
-/* ------------------------------------------------------------------ */
+const SCENES: Scene[] = SCENE_SPECS.map((scene, phase) => {
+  const segText = spokenSegments.length
+    ? spokenSegments[Math.min(spokenSegments.length - 1, Math.floor((phase / Math.max(1, SCENE_SPECS.length)) * spokenSegments.length))]
+    : "";
+  const dynamicHeadline = segText
+    ? segText.replace(/[.!?]+$/, "").slice(0, 42).toUpperCase()
+    : scene.headline;
+  return {
+    ...scene,
+    headline: dynamicHeadline,
+    phase,
+    at: scene.cue ? (wordTime(scene.cue) ?? scene.fallback) : scene.fallback,
+  };
+}).sort((a, b) => a.at - b.at).map((scene, phase) => ({...scene, phase}));
+
 /* Sonido                                                             */
 /* ------------------------------------------------------------------ */
 
@@ -693,12 +636,141 @@ const WhiteboardStage = ({
           >
           <IconArt icon={detectSpokenProp(curSec, scene)} color={pal.accent} frame={local} />
         </svg>
+        </div>
+      </div>
+    </div>
   );
 };
 
 /* ------------------------------------------------------------------ */
 /* Componente principal                                               */
 /* ------------------------------------------------------------------ */
+
+const Sfx: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <>
+      {SOUND_CUES.map((cue, idx) => {
+        const t = wordTime(cue.word);
+        if (typeof t !== "number") return null;
+        const fromFrame = Math.max(0, Math.round(t * fps));
+        const file =
+          cue.type === "click"
+            ? "sfx/click.wav"
+            : cue.type === "typing"
+            ? "sfx/typing.wav"
+            : "sfx/pop.wav";
+        return (
+          <Sequence key={`${cue.word}-${idx}`} from={fromFrame} durationInFrames={Math.round(fps * 1.2)}>
+            <Audio src={staticFile(file)} volume={0.14} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
+const ParticleField: React.FC<{ frame: number; color: string; accent: string }> = ({
+  frame,
+  color,
+  accent,
+}) => {
+  const dots = Array.from({ length: 18 }, (_, i) => {
+    const x = ((i * 97 + frame * (0.4 + (i % 4) * 0.2)) % 1080 + 1080) % 1080;
+    const y = ((i * 173 - frame * (0.3 + (i % 3) * 0.15)) % 1920 + 1920) % 1920;
+    const size = 3 + (i % 3) * 2;
+    const fill = i % 3 === 0 ? accent : color;
+    return (
+      <circle
+        key={i}
+        cx={x}
+        cy={y}
+        r={size}
+        fill={fill}
+        opacity={0.14}
+      />
+    );
+  });
+
+  return (
+    <svg
+      width={1080}
+      height={1920}
+      viewBox="0 0 1080 1920"
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+      }}
+    >
+      {dots}
+    </svg>
+  );
+};
+
+const Captions: React.FC<{ seconds: number; color: string; accent: string }> = ({
+  seconds,
+  color,
+  accent,
+}) => {
+  const segs = ((subtitleJson as any)?.segments ?? []) as {
+    start?: number;
+    end?: number;
+    text?: string;
+    words?: { word: string; start: number; end: number }[];
+  }[];
+
+  const activeSeg = segs.find(
+    (s) =>
+      typeof s.start === "number" &&
+      typeof s.end === "number" &&
+      seconds >= s.start - 0.15 &&
+      seconds <= s.end + 0.25
+  );
+
+  if (!activeSeg) return null;
+
+  const words = activeSeg.words ?? [];
+  return (
+    <div
+      style={{
+        position: "absolute",
+        bottom: 230,
+        left: 60,
+        right: 60,
+        textAlign: "center",
+        padding: "16px 24px",
+        borderRadius: 18,
+        background: "rgba(8, 12, 20, 0.78)",
+        fontSize: 42,
+        fontWeight: 800,
+        lineHeight: 1.25,
+        color,
+        zIndex: 30,
+      }}
+    >
+      {words.length > 0 ? (
+        words.map((w, i) => {
+          const isActive = seconds >= w.start - 0.05 && seconds <= w.end + 0.12;
+          return (
+            <span
+              key={i}
+              style={{
+                color: isActive ? accent : color,
+                marginRight: 10,
+                display: "inline-block",
+              }}
+            >
+              {w.word}
+            </span>
+          );
+        })
+      ) : (
+        <span>{activeSeg.text ?? ""}</span>
+      )}
+    </div>
+  );
+};
 
 export const Short: React.FC = () => {
   const frame = useCurrentFrame();
