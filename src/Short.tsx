@@ -239,9 +239,7 @@ const SCENES: Scene[] = SCENE_SPECS.map((scene, phase) => {
   const segText = spokenSegments.length
     ? spokenSegments[Math.min(spokenSegments.length - 1, Math.floor((phase / Math.max(1, SCENE_SPECS.length)) * spokenSegments.length))]
     : "";
-  const dynamicHeadline = segText
-    ? segText.replace(/[.!?]+$/, "").slice(0, 42).toUpperCase()
-    : scene.headline;
+  const cleanWords = (segText || "").replace(/[.!?]+$/g, "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean); const shortWords = cleanWords.slice(0, 5); let acc = ""; for (const w of shortWords) { if ((acc + " " + w).trim().length > 42) break; acc = (acc + " " + w).trim(); } const dynamicHeadline = acc ? acc.toUpperCase() : scene.headline;
   return {
     ...scene,
     headline: dynamicHeadline,

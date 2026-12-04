@@ -225,7 +225,7 @@ Devuelve EXCLUSIVAMENTE un JSON con estas claves exactas:
   "titulo": "Título corto atractivo del Short",
   "tema_resumen": "Resumen de 1 línea para registrar en temas_usados.md",
   "voz": "es-AR-TomasNeural",
-  "guion": "Texto completo limpio para locución, usando puntos y comas para pausas naturales, sin emojis ni etiquetas entre corchetes.",
+  "guion": "Texto limpio de 125 a 145 palabras (unos 50 a 55 segundos locutados), sin repetir frases ni muletillas, usando puntos y comas para pausas naturales y sin emojis.",
   "queries_openverse": ["english visual query 1", "english visual query 2", "english visual query 3", "english visual query 4"],
   "hashtags": ["#habitos", "#productividad", "#crecimientopersonal", "#shorts"]
 }}
